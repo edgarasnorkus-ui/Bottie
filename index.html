@@ -168,6 +168,14 @@ body.disp header,body.disp #tabs,body.disp main>p.meta{display:none}
 body.disp main{max-width:none;padding:18px 22px}
 body.disp #dexit{display:flex;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;z-index:5;min-height:36px;width:36px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;opacity:.55;background:transparent;color:var(--muted);border:2px solid var(--line)}
 #v-disp.on{display:grid;grid-template-columns:1fr;gap:16px}
+#v-disp2{display:none}
+body.disp #v-disp2.on{display:block;position:fixed;inset:0;z-index:4;background:var(--bg)}
+#hdframe{width:100%;height:100%;border:0;display:block}
+#dpdots{display:none;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);gap:8px;z-index:6;pointer-events:none}
+body.disp #dpdots{display:flex}
+#dpdots i{width:7px;height:7px;border-radius:99px;background:var(--muted);opacity:.4;transition:all .25s}
+#dpdots i.on{opacity:1;width:20px;background:var(--accent,#5FD4B0)}
+body.dpg2 #dpdots{display:none}
 .dclock{font-size:clamp(4.5rem,16vw,12rem);font-weight:800;line-height:1}
 .ddate{font-size:clamp(1.3rem,3.2vw,2.4rem);color:var(--muted)}
 .dcard h3{margin:0 0 8px;font-size:1.1rem;color:var(--muted)}
@@ -459,6 +467,8 @@ body.disp main{padding:10px 22px 48px}
   <div id="bubble" role="status" aria-live="polite"></div>
   <button id="dexit" type="button" aria-label="Uždaryti ekraną" title="Uždaryti ekraną"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 7.5l6 5M15 7.5l-6 5"/></svg></button>
   <section class="view" id="v-disp"></section>
+  <section class="view" id="v-disp2"><iframe id="hdframe" title="Namai" allow="autoplay"></iframe></section>
+  <div id="dpdots"><i class="on"></i><i></i></div>
   <div class="card" id="evform" style="display:none">
       <input type="text" class="inp" id="evt" placeholder="Veikla, pvz., futbolas" aria-label="Veikla">
       <div class="row"><select id="evc" class="inp" aria-label="Vaikas"></select></div>
@@ -535,7 +545,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 122</div>
+    <div id="verset">Versija 123</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -1980,6 +1990,7 @@ function setView(v){
   if(v==='tasks')renderChores();
   if(v==='school'){renderSchool();loadSchool(false);loadCanvas(false)}
   if(v==='set')renderSet();
+  if(v!=='disp')dispPage(0,true);
   if(v==='disp'){dFresh=true;renderDisp();dFresh=false}
 }
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setView(b.getAttribute('data-v'))}});
@@ -2973,6 +2984,25 @@ function renderDisp(){
   tickClock();
 }
 $('dexit').onclick=function(){setView('home')};
+var DPAGE=0;
+function dispPage(n,quiet){
+  var f=$('hdframe'),d2=$('v-disp2');
+  if(n===1){
+    if(!f.getAttribute('src'))f.src='display.html?embed=1&t='+Date.now();
+    $('v-disp').style.display='none';d2.classList.add('on');document.body.classList.add('dpg2');
+  }else{
+    d2.classList.remove('on');document.body.classList.remove('dpg2');$('v-disp').style.display='';
+    if(quiet)f.removeAttribute('src');
+  }
+  DPAGE=n;
+  Array.prototype.forEach.call($('dpdots').children,function(d,i){d.classList.toggle('on',i===n)});
+}
+(function(){var sx=0,sy=0,st=0,v=$('v-disp');
+  v.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  v.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(DPAGE===0&&dx<-60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<900)dispPage(1)},{passive:true});
+  window.addEventListener('message',function(e){if(e.data&&e.data.bottie==='back')dispPage(0)});
+})();
 setInterval(tickClock,1000);
 setInterval(function(){if($('v-disp').classList.contains('on'))renderDisp()},30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&$('v-disp').classList.contains('on'))wake(true)});

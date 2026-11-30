@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Namai</title>
+<style>
+:root{--ink:#10343A;--mut:#4F7480;--glass:rgba(255,255,255,.62);--line:rgba(141,180,194,.55);--ok:#1E9E6A;--warn:#E09A1A;--bad:#D4483B;--acc:#2A8FBD;--sh:0 6px 22px rgba(30,70,90,.14)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+body{background:linear-gradient(165deg,#BDEBDD,#BFE0F2,#C9C6F2);background-attachment:fixed}
+body.dark{--ink:#E8F4F6;--mut:#9CBDC6;--glass:rgba(20,40,60,.55);--line:rgba(120,170,190,.3);--sh:0 6px 22px rgba(0,0,0,.35);background:linear-gradient(165deg,#12302F,#14243F,#251F4A)}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;padding:2.2vh 2.4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:9vh}
+#clock{font-size:6.2vh;font-weight:700;letter-spacing:-.02em}
+#date{font-size:2.4vh;color:var(--mut);margin-top:.2vh;text-transform:none}
+#title{font-size:3vh;font-weight:700;display:flex;align-items:center;gap:1vh}
+#wx{display:flex;align-items:center;gap:1.4vh;font-size:3.6vh;font-weight:600}
+#wx small{font-size:2.2vh;color:var(--mut);font-weight:500}
+main{flex:1;position:relative;margin-top:1vh}
+.slide{position:absolute;inset:0;display:grid;gap:2vh;opacity:0;transform:translateX(3vw);transition:opacity .6s,transform .6s;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:2.4vh;box-shadow:var(--sh);padding:2.4vh 2vw;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;min-height:0}
+.lab{font-size:2.1vh;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.big{font-size:13vh;font-weight:800;line-height:1;letter-spacing:-.03em}
+.big small{font-size:3.4vh;font-weight:600;color:var(--mut);margin-left:.6vw;letter-spacing:0}
+.mid{font-size:5vh;font-weight:700}
+.sub{font-size:2.3vh;color:var(--mut);margin-top:.8vh}
+.pill{display:inline-block;padding:.5vh 1.2vh;border-radius:99px;font-size:2vh;font-weight:700;color:#fff}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}.acc{background:var(--acc)}
+/* slide grids */
+#s-price{grid-template-columns:1fr 2fr;grid-template-rows:1fr 1fr}
+#s-price .now{grid-row:1/3;justify-content:space-between}
+#s-price .chart{grid-column:2;grid-row:1/3}
+#s-price .chart{justify-content:space-between}
+#chart{flex:1;width:100%;margin-top:1.4vh}
+#s-clim{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+#s-lights{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+#s-home{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+#s-car{grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr}
+#s-car .bat{grid-row:1/3}
+.tile{align-items:center;justify-content:center;text-align:center;gap:1vh;cursor:pointer;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .ico{font-size:7vh;line-height:1}
+.tile .nm{font-size:2.8vh;font-weight:700}
+.tile .st{font-size:2.2vh;color:var(--mut)}
+.tile.on{background:linear-gradient(160deg,rgba(255,226,140,.85),rgba(255,247,214,.8));border-color:#E7C45A}
+body.dark .tile.on{background:linear-gradient(160deg,rgba(150,115,20,.7),rgba(90,70,20,.6));border-color:#B58E22}
+.room{justify-content:space-between}
+.room .row{display:flex;align-items:baseline;gap:2vw}
+.room .t{font-size:9vh;font-weight:800;letter-spacing:-.03em;line-height:1}
+.room .h{font-size:4vh;font-weight:700;color:var(--acc)}
+.bar{height:1.4vh;border-radius:99px;background:rgba(120,160,180,.25);overflow:hidden;margin-top:1vh}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.batbig{display:flex;align-items:center;gap:2vw}
+.batshape{position:relative;width:9vw;height:17vh;border:.7vh solid var(--ink);border-radius:1.6vh;padding:.6vh;display:flex;align-items:flex-end}
+.batshape:before{content:"";position:absolute;top:-2vh;left:50%;transform:translateX(-50%);width:3.4vw;height:1.2vh;background:var(--ink);border-radius:.6vh .6vh 0 0}
+.batshape i{display:block;width:100%;border-radius:.8vh;background:var(--ok)}
+.kv{display:flex;justify-content:space-between;font-size:2.7vh;padding:1.1vh 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}.kv b{font-weight:700}
+#dots{display:flex;gap:1.2vh;justify-content:center;height:3.4vh;align-items:center}
+#dots i{width:1.2vh;height:1.2vh;border-radius:99px;background:var(--mut);opacity:.35;transition:all .3s}
+#dots i.on{opacity:1;width:3.6vh;background:var(--acc)}
+#prog{position:fixed;left:0;bottom:0;height:.5vh;background:var(--acc);width:0}
+html.emb #prog{display:none}
+html.emb #dots{margin-bottom:1vh}
+#demo{position:fixed;right:1.6vw;bottom:1vh;font-size:1.8vh;color:var(--mut);opacity:.8}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div><div id="clock">--:--</div><div id="date"></div></div>
+    <div id="title"></div>
+    <div id="wx"><span id="wxi">⛅</span><span id="wxt">--°</span><small id="wxs"></small></div>
+  </header>
+  <main>
+    <section class="slide" id="s-price"></section>
+    <section class="slide" id="s-clim"></section>
+    <section class="slide" id="s-lights"></section>
+    <section class="slide" id="s-home"></section>
+    <section class="slide" id="s-car"></section>
+  </main>
+  <div id="dots"></div>
+</div>
+<div id="prog"></div>
+<div id="demo">Demonstraciniai duomenys</div>
+
+<script>
+/* ======= KONFIG ======= */
+var CFG={
+  secondsPerSlide:14,
+  darkFrom:20, darkTo:6,          // mörkt läge på kvällen/natten
+  proxy:'',                       // Apps Script-URL (när live-data kopplas in)
+  key:''                          // BUDGET_KEY (läggs i localStorage 'disp-key', aldrig här)
+};
+/* ======= DATA (demo – byts mot live-data via proxy) ======= */
+var D={
+  weather:{ico:'⛅',t:2,sub:'Vidutinis vėjas'},
+  price:{ // öre/kWh per timme, idag 00–23
+    hours:[62,58,55,52,54,66,98,142,168,151,120,96,84,78,81,95,132,178,196,174,138,110,88,72],
+    avgMonth:96, kwhToday:18.4, costToday:21.9, lastH:1.7
+  },
+  rooms:[
+    {n:'Svetainė',t:21.4,h:38},{n:'Virtuvė',t:20.8,h:41},{n:'Miegamasis',t:19.2,h:44},
+    {n:'Izabelės kambarys',t:20.6,h:40},{n:'Beno kambarys',t:20.1,h:42},{n:'Lauke',t:2.1,h:81}
+  ],
+  lights:[
+    {n:'Svetainė',ico:'💡',on:true,v:'70 %'},{n:'Virtuvė',ico:'💡',on:true,v:'100 %'},
+    {n:'Koridorius',ico:'💡',on:false},{n:'Lango žibintai',ico:'🕯️',on:true},
+    {n:'Lauko apšvietimas',ico:'🏠',on:false},{n:'Kavos aparatas',ico:'☕',on:false},
+    {n:'TV spintelė',ico:'📺',on:true},{n:'Garažas',ico:'🚪',on:false}
+  ],
+  home:{
+    heat:{mode:'Auto',target:21,now:21.4,state:'Ilsisi'},
+    vent:{mode:'Įprastas',co2:640,hrv:'78 %'},
+    locks:[{n:'Lauko durys',ok:true},{n:'Garažas',ok:true},{n:'Terasos durys',ok:false}],
+    alarm:{armed:false,text:'Išjungta',since:'07:42'},
+    water:{ok:true,text:'Nėra nuotėkio'}, smoke:{ok:true,text:'Viskas gerai'}
+  },
+  car:{n:'Tesla Model 3',soc:72,range:318,state:'Pastatytas',charging:false,limit:80,
+    inside:19.5,locked:true,at:'Namie',odo:'41 230 km',sentry:true,plug:'Neprijungtas'}
+};
+/* ======= HJÄLP ======= */
+var $=function(i){return document.getElementById(i)};
+function pcls(p){return p<80?'ok':p<140?'warn':'bad'}
+function pword(p){return p<80?'Pigu':p<140?'Įprasta':'Brangu'}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+
+/* ======= BILDER ======= */
+function buildPrice(){
+  var h=D.price.hours,now=new Date().getHours(),p=h[now];
+  var mn=Math.min.apply(null,h),mx=Math.max.apply(null,h);
+  var cheap=h.map(function(v,i){return[v,i]}).sort(function(a,b){return a[0]-b[0]}).slice(0,3).map(function(a){return a[1]}).sort(function(a,b){return a-b});
+  var peak=h.indexOf(mx);
+  $('s-price').innerHTML=
+   '<div class="card now"><div><div class="lab">Elektros kaina dabar</div>'+
+   '<div class="big" style="margin-top:2vh">'+p+'<small>öre/kWh</small></div>'+
+   '<div style="margin-top:2vh"><span class="pill '+pcls(p)+'">'+pword(p)+'</span></div></div>'+
+   '<div><div class="kv"><span>Paskutinė valanda</span><b>'+(D.price.lastH==null?'–':D.price.lastH.toFixed(1)+' kWh')+'</b></div>'+
+   '<div class="kv"><span>Šiandien iki šiol</span><b>'+(D.price.kwhToday==null?'–':D.price.kwhToday.toFixed(1)+' kWh')+'</b></div>'+
+   '<div class="kv"><span>Šiandienos kaina</span><b>'+(D.price.costToday==null?'–':D.price.costToday.toFixed(1)+' kr')+'</b></div>'+
+   '<div class="kv"><span>Brangiausia</span><b>val. '+('0'+peak).slice(-2)+' · '+mx+' öre</b></div></div></div>'+
+   '<div class="card chart"><div class="lab">Šiandienos valandų kainos · pigiausia '+cheap.map(function(i){return ('0'+i).slice(-2)}).join(', ')+'</div><svg id="chart" viewBox="0 0 960 330" preserveAspectRatio="none"></svg></div>';
+  var W=960,H=330,pad=34,bw=W/24,s='';
+  [0,50,100,150,200].forEach(function(g){var y=H-pad-(g/Math.max(mx,200))*(H-pad-10);s+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="currentColor" opacity=".12"/>'});
+  h.forEach(function(v,i){
+    var bh=(v/Math.max(mx,200))*(H-pad-10),x=i*bw+4,y=H-pad-bh;
+    var col=v<80?'#1E9E6A':v<140?'#E09A1A':'#D4483B';
+    s+='<rect x="'+x+'" y="'+y+'" width="'+(bw-8)+'" height="'+bh+'" rx="6" fill="'+col+'" opacity="'+(i<now?.35:1)+'"'+(i===now?' stroke="currentColor" stroke-width="3"':'')+'/>';
+    if(i%3===0)s+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="19" fill="currentColor" opacity=".6">'+('0'+i).slice(-2)+'</text>';
+  });
+  $('chart').innerHTML=s;
+}
+function buildClim(){
+  $('s-clim').innerHTML=D.rooms.map(function(r){
+    var c=r.t<19?'warn':r.t>23?'bad':'ok';
+    var hc=r.h<30||r.h>60?'warn':'ok';
+    return '<div class="card room"><div class="lab">'+esc(r.n)+'</div>'+
+     '<div class="row"><div class="t">'+r.t.toFixed(1)+'°</div><div class="h">'+r.h+'&nbsp;%</div></div>'+
+     '<div><div class="sub">Temperatūra · drėgmė</div><div class="bar"><i style="width:'+Math.min(100,Math.max(5,(r.t-10)/20*100))+'%;background:var(--'+c+')"></i></div></div></div>';
+  }).join('');
+}
+function buildLights(){
+  $('s-lights').innerHTML=D.lights.map(function(l,i){
+    return '<div class="card tile'+(l.on?' on':'')+'" data-i="'+i+'"><div class="ico">'+l.ico+'</div><div class="nm">'+esc(l.n)+'</div><div class="st">'+(l.on?('Įjungta'+(l.v?' · '+l.v:'')):'Išjungta')+'</div></div>';
+  }).join('');
+  Array.prototype.forEach.call($('s-lights').querySelectorAll('.tile'),function(el){
+    el.onclick=function(e){e.stopPropagation();var l=D.lights[+el.dataset.i];l.on=!l.on;buildLights()};
+  });
+}
+function buildHome(){
+  var H=D.home;
+  var locks=H.locks.map(function(l){return '<div class="kv"><span>'+esc(l.n)+'</span><b style="color:var(--'+(l.ok?'ok':'bad')+')">'+(l.ok?'🔒 Užrakinta':'🔓 Neužrakinta')+'</b></div>'}).join('');
+  $('s-home').innerHTML=
+   '<div class="card"><div class="lab">Šildymas</div><div class="big" style="font-size:10vh;margin:1.6vh 0">'+H.heat.now.toFixed(1)+'°</div>'+
+   '<div class="kv"><span>Tikslas</span><b>'+H.heat.target+'°</b></div><div class="kv"><span>Režimas</span><b>'+H.heat.mode+'</b></div><div class="kv"><span>Būsena</span><b>'+H.heat.state+'</b></div></div>'+
+   '<div class="card"><div class="lab">Vėdinimas</div><div class="big" style="font-size:10vh;margin:1.6vh 0">'+H.vent.co2+'<small>ppm CO₂</small></div>'+
+   '<div class="kv"><span>Režimas</span><b>'+H.vent.mode+'</b></div><div class="kv"><span>Šilumos grąža</span><b>'+H.vent.hrv+'</b></div><div class="kv"><span>Oro kokybė</span><b style="color:var(--ok)">Gera</b></div></div>'+
+   '<div class="card"><div class="lab">Spynos</div><div style="margin-top:1.4vh">'+locks+'</div></div>'+
+   '<div class="card"><div class="lab">Signalizacija</div><div class="mid" style="margin:1.4vh 0;color:var(--'+(H.alarm.armed?'ok':'warn')+')">'+(H.alarm.armed?'🛡️ ':'')+H.alarm.text+'</div><div class="sub">Nuo '+H.alarm.since+'</div></div>'+
+   '<div class="card"><div class="lab">Vanduo</div><div class="mid" style="margin:1.4vh 0;color:var(--'+(H.water.ok?'ok':'bad')+')">'+(H.water.ok?'💧 ':'⚠️ ')+H.water.text+'</div></div>'+
+   '<div class="card"><div class="lab">Dūmų detektoriai</div><div class="mid" style="margin:1.4vh 0;color:var(--'+(H.smoke.ok?'ok':'bad')+')">'+(H.smoke.ok?'🔥 ':'⚠️ ')+H.smoke.text+'</div></div>';
+}
+function buildCar(){
+  var c=D.car,col=c.soc<20?'bad':c.soc<40?'warn':'ok';
+  $('s-car').innerHTML=
+   '<div class="card bat"><div class="lab">'+esc(c.n)+' · '+esc(c.at)+'</div>'+
+   '<div class="batbig" style="flex:1"><div class="batshape"><i style="height:'+c.soc+'%;background:var(--'+(col==='ok'?'ok':col)+')"></i></div>'+
+   '<div><div class="big">'+c.soc+'<small>%</small></div><div class="mid" style="margin-top:1.4vh">'+c.range+' km</div><div class="sub">likęs nuvažiuojamas atstumas · įkrovimo riba '+c.limit+' %</div></div></div>'+
+   '<div><span class="pill '+(c.charging?'acc':'ok')+'">'+(c.charging?'⚡ Kraunasi':c.state)+'</span></div></div>'+
+   '<div class="card"><div class="lab">Būsena</div><div style="margin-top:1vh">'+
+   '<div class="kv"><span>Durys</span><b style="color:var(--'+(c.locked?'ok':'bad')+')">'+(c.locked?'🔒 Užrakintos':'🔓 Neužrakintos')+'</b></div>'+
+   '<div class="kv"><span>Įkrovimo kabelis</span><b>'+c.plug+'</b></div>'+
+   '<div class="kv"><span>Temperatūra viduje</span><b>'+c.inside.toFixed(1)+'°</b></div>'+
+   '<div class="kv"><span>Sentry</span><b>'+(c.sentry?'Įjungta':'Išjungta')+'</b></div></div></div>'+
+   '<div class="card"><div class="lab">Ridos rodmuo</div><div class="mid" style="margin:1.4vh 0">'+c.odo+'</div><div class="sub">Pigiausios įkrovimo valandos šiandien: '+cheapHours()+'</div></div>';
+}
+function cheapHours(){
+  return D.price.hours.map(function(v,i){return[v,i]}).sort(function(a,b){return a[0]-b[0]}).slice(0,3).map(function(a){return a[1]}).sort(function(a,b){return a-b}).map(function(i){return ('0'+i).slice(-2)+':00'}).join(', ');
+}
+/* ======= ROTATION ======= */
+var SL=[{id:'s-price',t:'⚡ Elektra',b:buildPrice},{id:'s-clim',t:'🌡️ Klimatas',b:buildClim},{id:'s-lights',t:'💡 Šviesos',b:buildLights},{id:'s-home',t:'🏠 Namai',b:buildHome},{id:'s-car',t:'🚗 Automobilis',b:buildCar}];
+var EMB=/embed=1/.test(location.search);
+var cur=0,tm=null,t0=0,paused=EMB;
+if(EMB){document.documentElement.classList.add('emb')}
+$('dots').innerHTML=SL.map(function(){return '<i></i>'}).join('');
+function show(i){
+  cur=(i+SL.length)%SL.length;
+  SL.forEach(function(s,k){$(s.id).classList.toggle('on',k===cur)});
+  Array.prototype.forEach.call($('dots').children,function(d,k){d.classList.toggle('on',k===cur)});
+  $('title').textContent=SL[cur].t; SL[cur].b(); t0=Date.now();
+}
+function tick(){
+  var d=new Date();
+  $('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var ds=d.toLocaleDateString('lt-LT',{weekday:'long',day:'numeric',month:'long'});$('date').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
+  var dk=d.getHours()>=CFG.darkFrom||d.getHours()<CFG.darkTo; document.body.classList.toggle('dark',dk);
+  var w=D.weather;$('wxi').textContent=w.ico;$('wxt').textContent=w.t+'°';$('wxs').textContent=w.sub;
+  if(!paused){var f=Math.min(1,(Date.now()-t0)/(CFG.secondsPerSlide*1000));$('prog').style.width=(f*100)+'%';if(f>=1)show(cur+1)}
+}
+document.addEventListener('click',function(e){if(EMB)return;var x=e.clientX/innerWidth;if(x<.25)show(cur-1);else if(x>.75)show(cur+1);else{paused=!paused;$('prog').style.opacity=paused?.25:1}});
+(function(){var sx=0,sy=0,st=0;
+ document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+ document.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-st>900)return;
+  if(dx<0){if(cur<SL.length-1)show(cur+1)}else{if(cur>0)show(cur-1);else if(EMB&&parent!==window)parent.postMessage({bottie:'back'},'*')}
+ },{passive:true})})();
+window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d.go==='number')show(d.go)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key===' ')paused=!paused});
+(function(){var q=location.hash.match(/s=(\d)/);show(q?+q[1]:0);setInterval(tick,500);tick()})();
+
+/* ======= LIVE-DATA (Apps Script, op 'energy') ======= */
+function cfgGet(){
+  var c=null;
+  try{c=JSON.parse(localStorage.getItem('disp-cfg')||'null')}catch(e){}
+  if(!c||!c.url||!c.key){try{var b=JSON.parse(localStorage.getItem('bottie-sync')||'null');if(b&&b.url&&b.key)c={url:b.url,key:b.key}}catch(e){}}
+  return c&&c.url&&c.key?c:null;
+}
+function hourly(list){
+  var a=new Array(24),n=new Array(24);
+  (list||[]).forEach(function(x){var h=+String(x.startsAt).substr(11,2);if(h>=0&&h<24){a[h]=(a[h]||0)+x.total*100;n[h]=(n[h]||0)+1}});
+  for(var i=0;i<24;i++)a[i]=n[i]?Math.round(a[i]/n[i]):null;
+  return a;
+}
+function loadLive(){
+  var c=cfgGet();if(!c){showSetup();return}
+  fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
+    if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
+    if(j.prices&&j.prices.today&&j.prices.today.length){
+      var h=hourly(j.prices.today);
+      if(h.every(function(v){return v!=null}))D.price.hours=h;
+      var t=hourly(j.prices.tomorrow);D.price.tomorrow=t.every(function(v){return v!=null})?t:null;
+    }
+    if(j.usage){D.price.kwhToday=j.usage.todayKwh;D.price.costToday=j.usage.todayCost;D.price.lastH=j.usage.lastHourKwh}
+    var up=new Date();note('Gyvai · '+((j.prices&&j.prices.source)||'')+' · '+('0'+up.getHours()).slice(-2)+':'+('0'+up.getMinutes()).slice(-2)+(j.err&&j.err.length?' · '+j.err[0]:''));
+    if(cur===0)buildPrice();
+  }).catch(function(e){note('Neprisijungta: '+e)});
+}
+function note(t){$('demo').textContent=t}
+function showSetup(){
+  var d=document.createElement('div');d.id='setup';
+  d.style.cssText='position:fixed;inset:0;z-index:9;background:rgba(10,30,40,.7);display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div class="card" style="width:min(560px,90vw);gap:1.4vh;font-size:2.4vh"><div class="mid">Prijungti prie Bottie</div>'+
+   '<div class="sub">Įklijuokite Apps Script adresą ir šeimos kodą. Jie išsaugomi tik šiame ekrane.</div>'+
+   '<input id="cu" placeholder="https://script.google.com/macros/s/…/exec" style="padding:1.4vh;font-size:2.2vh;border-radius:1vh;border:1px solid var(--line)" autocapitalize="off" autocomplete="off">'+
+   '<input id="ck" type="password" placeholder="Šeimos kodas" style="padding:1.4vh;font-size:2.2vh;border-radius:1vh;border:1px solid var(--line)" autocomplete="off">'+
+   '<button id="cs" style="padding:1.6vh;font-size:2.4vh;border:0;border-radius:1vh;background:var(--acc);color:#fff;font-weight:700">Išsaugoti</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){e.stopPropagation()};
+  $('cs').onclick=function(){var u=$('cu').value.trim(),k=$('ck').value.trim();if(u&&k){localStorage.setItem('disp-cfg',JSON.stringify({url:u,key:k}));d.remove();loadLive()}};
+}
+setTimeout(loadLive,600);setInterval(loadLive,10*60*1000);
+/* helskärm/vakna: håll skärmen på om möjligt */
+try{if(navigator.wakeLock)navigator.wakeLock.request('screen')}catch(e){}
+</script>
+</body>
+</html>
