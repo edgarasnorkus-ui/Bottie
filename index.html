@@ -535,7 +535,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 121</div>
+    <div id="verset">Versija 122</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -1418,8 +1418,9 @@ function nluCtx(){
   for(i=0;i<14;i++){var d=new Date(d0);d.setDate(d.getDate()+i);var dk=dkey(d);dayList(d).forEach(function(e){ev.push({date:dk,time:e.time||'',title:e.title,child:e.child||'',done:!!(e.acks&&e.acks[dk])})})}
   var rem=notes.filter(function(n){return n.text&&n.due&&!n.deleted&&!n.ack&&n.kind===undefined}).slice(0,15).map(function(n){var dd=new Date(n.due);return{text:n.text,due:dkey(dd)+'T'+('0'+dd.getHours()).slice(-2)+':'+('0'+dd.getMinutes()).slice(-2)}});
   var raw=schoolRaw();if(raw&&raw.children){var lim=dkey(new Date(d0.getTime()+7*864e5)),t0=dkey(d0);Object.keys(raw.children).forEach(function(n){raw.children[n].forEach(function(x){if(x.d>=t0&&x.d<=lim&&sc.length<30)sc.push({child:n,date:x.d,time:x.t||'',title:x.title})})})}
-  return{now:dkey(now)+'T'+('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2),weekday:wd[now.getDay()],kids:cfgItem().children.map(function(c){return c.name}),events:ev,reminders:rem,school:sc,history:NLU_HIST.slice(-6)};
+  return{now:dkey(now)+'T'+('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2),weekday:wd[now.getDay()],kids:cfgItem().children.map(function(c){return c.name}),events:ev,reminders:rem,school:sc,history:NLU_HIST.slice(-6),canvas:nluCanvas()};
 }
+function nluCanvas(){var r=canvasRaw(),o=[];if(!r||!r.children)return o;Object.keys(r.children).forEach(function(n){var c=r.children[n];c.missing.slice(0,10).forEach(function(x){o.push({child:n,kind:'missing',title:x.title,course:x.course,due:x.due})});c.news.slice(0,5).forEach(function(x){o.push({child:n,kind:'announcement',title:x.title,course:x.course,date:x.at,text:(x.text||'').slice(0,150)})});c.msgs.slice(0,5).forEach(function(x){o.push({child:n,kind:'message',subject:x.subject,from:x.from,unread:x.unread})});c.grades.forEach(function(g){o.push({child:n,kind:'grade',course:g.course,grade:g.grade,score:g.score})})});return o}
 function nluCall(text,cb){
   var c=schoolCfg();if(!c){cb({error:'no cfg'});return}
   var ac=new AbortController(),tmo=setTimeout(function(){ac.abort()},30000);
@@ -1886,15 +1887,58 @@ function loadSchool(fresh){
       if($('v-cal').classList.contains('on'))renderCal();
     }).catch(function(){schoolLoading=false;schoolErr='Nepavyko gauti duomenų';if($('v-school').classList.contains('on'))renderSchool()});
 }
+
+function canvasRaw(){try{return JSON.parse(localStorage.getItem('bottie-canvas')||'null')}catch(e){return null}}
+var canvasLoading=false,canvasErr='';
+function loadCanvas(fresh){
+  var c=schoolCfg();if(!c||canvasLoading)return;
+  var r=canvasRaw();if(!fresh&&r&&r.at&&Date.now()-r.at<6e5)return;
+  canvasLoading=true;canvasErr='';
+  fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op:'canvas',key:c.key,fresh:!!fresh})})
+    .then(function(x){return x.json()}).then(function(j){
+      canvasLoading=false;
+      if(j.error){canvasErr=/CANVAS_TOKEN/.test(j.error)?'':(j.error==='unauthorized'?'Neteisingas raktas':j.error)}
+      else{j.at=Date.now();try{localStorage.setItem('bottie-canvas',JSON.stringify(j))}catch(e){}}
+      if($('v-school').classList.contains('on'))renderSchool();
+    }).catch(function(){canvasLoading=false;canvasErr='Nepavyko gauti Canvas pranešimų'});
+}
+function cvSection(v,title,count,build,open){
+  var d=document.createElement('details');d.className='card';d.style.marginTop='8px';if(open)d.open=true;
+  var sm=document.createElement('summary');sm.style.cssText='cursor:pointer;font-weight:700';sm.textContent=title+(count?' · '+count:'');d.appendChild(sm);
+  build(d);v.appendChild(d);return d;
+}
+function cvDate(x){if(!x)return '';var d=new Date(x);if(isNaN(d))return '';return d.toLocaleDateString('lt-LT',{day:'numeric',month:'short'})}
+function renderCanvasFor(v,n){
+  var raw=canvasRaw();if(!raw||!raw.children||!raw.children[n])return;
+  var c=raw.children[n],none=function(d,t){var e=document.createElement('div');e.className='meta';e.style.marginTop='6px';e.textContent=t;d.appendChild(e)};
+  var line=function(d,main,meta,href,cls){var a=document.createElement(href?'a':'div');a.className='sch-it '+(cls||'');a.style.marginTop='6px';if(href){a.href=href;a.target='_blank';a.rel='noopener'}
+    var b=document.createElement('b');b.textContent=main;a.appendChild(b);if(meta){var m=document.createElement('div');m.className='meta';m.textContent=meta;a.appendChild(m)}d.appendChild(a);return a};
+  cvSection(v,'⚠ Trūkstami darbai',c.missing.length,function(d){
+    if(!c.missing.length)none(d,'Nėra – puiku!');
+    c.missing.slice(0,20).forEach(function(x){line(d,x.title,[x.course,x.due?'terminas '+cvDate(x.due):''].filter(Boolean).join(' · '),x.url,'a')})},c.missing.length>0);
+  var un=c.msgs.filter(function(m){return m.unread}).length;
+  cvSection(v,'✉ Žinutės',un?un+' neskaityt'+(un===1?'a':'os'):'',function(d){
+    if(!c.msgs.length)none(d,'Žinučių nėra.');
+    c.msgs.slice(0,10).forEach(function(x){var a=line(d,(x.unread?'● ':'')+(x.subject||'(be temos)'),[x.from,cvDate(x.at)].filter(Boolean).join(' · '));
+      if(x.last){var t=document.createElement('div');t.className='meta';t.textContent=x.last.length>160?x.last.slice(0,160)+'…':x.last;a.appendChild(t)}})},un>0);
+  cvSection(v,'📣 Pranešimai',c.news.length,function(d){
+    if(!c.news.length)none(d,'Pranešimų nėra.');
+    c.news.slice(0,10).forEach(function(x){var a=line(d,x.title,[x.course,x.author,cvDate(x.at)].filter(Boolean).join(' · '),x.url);
+      if(x.text){var t=document.createElement('div');t.className='meta';t.textContent=x.text.length>200?x.text.slice(0,200)+'…':x.text;a.appendChild(t)}})},false);
+  if(c.grades.length)cvSection(v,'🎓 Pažymiai',c.grades.length,function(d){
+    c.grades.forEach(function(g){line(d,g.course,(g.grade?g.grade+' ':'')+(g.score!=null?'('+g.score+' %)':''))})},false);
+  Object.keys(c.errors||{}).forEach(function(k){var e=document.createElement('div');e.className='meta';e.style.marginTop='4px';e.textContent='⚠ '+k+': '+c.errors[k];v.appendChild(e)});
+}
 function renderSchool(){
   var v=$('v-school');v.innerHTML='';
   var top=document.createElement('div');top.className='row';top.style.marginTop='0';
   var tt=document.createElement('div');tt.className='wtitle';tt.style.margin='0';tt.textContent='Mokykla · Canvas';top.appendChild(tt);
-  var rf=document.createElement('button');rf.type='button';rf.style.marginLeft='auto';rf.textContent=schoolLoading?'Kraunama…':'↻ Atnaujinti';rf.disabled=schoolLoading;rf.onclick=function(){loadSchool(true)};top.appendChild(rf);
+  var rf=document.createElement('button');rf.type='button';rf.style.marginLeft='auto';rf.textContent=(schoolLoading||canvasLoading)?'Kraunama…':'↻ Atnaujinti';rf.disabled=schoolLoading||canvasLoading;rf.onclick=function(){loadSchool(true);loadCanvas(true)};top.appendChild(rf);
   v.appendChild(top);
   var msg=function(t){var c=document.createElement('div');c.className='card';c.style.marginTop='12px';c.textContent=t;v.appendChild(c)};
   if(!schoolCfg()){msg('Pirma įvesk biudžeto/skripto adresą ir raktą nustatymuose (⚙).');return}
   if(schoolErr)msg('⚠ '+schoolErr);
+  if(canvasErr)msg('⚠ '+canvasErr);
   var r=schoolRaw();if(!r||!r.children){if(!schoolLoading&&!schoolErr)msg('Duomenų dar nėra.');return}
   var today=dkey(new Date()),names=Object.keys(r.children);
   Object.keys(r.errors||{}).forEach(function(n){msg('⚠ '+n+': '+r.errors[n])});
@@ -1903,7 +1947,8 @@ function renderSchool(){
     var h=document.createElement('h3');h.style.margin='16px 0 0';h.textContent=n;
     var kc=(typeof kidColor==='function')?kidColor(n):'';if(kc)h.style.color=kc;
     v.appendChild(h);
-    if(!items.length){var e=document.createElement('div');e.className='meta';e.textContent='Nėra artėjančių įrašų.';v.appendChild(e);return}
+    renderCanvasFor(v,n);
+    if(!items.length){var e=document.createElement('div');e.className='meta';e.style.marginTop='8px';e.textContent='Nėra artėjančių įrašų.';v.appendChild(e);return}
     var last='';
     items.slice(0,40).forEach(function(x){
       if(x.d!==last){last=x.d;var dl=document.createElement('div');dl.className='sch-day';
@@ -1933,7 +1978,7 @@ function setView(v){
   if(v==='cal'){renderCal();loadSchool(false)}
   if(v==='budget'){renderBudget();loadBudget(false)}
   if(v==='tasks')renderChores();
-  if(v==='school'){renderSchool();loadSchool(false)}
+  if(v==='school'){renderSchool();loadSchool(false);loadCanvas(false)}
   if(v==='set')renderSet();
   if(v==='disp'){dFresh=true;renderDisp();dFresh=false}
 }
