@@ -535,7 +535,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 118</div>
+    <div id="verset">Versija 120</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -1375,6 +1375,7 @@ function voiceShowCall(res){
   var a=document.createElement('a');a.style.cssText='display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;cursor:pointer';
   if(res.call){a.href='facetime:'+res.call;a.textContent='📞 Skambinti: '+res.callName;a.style.background='#34C759'}
   else if(res.unack){a.textContent='↩ Atšaukti';a.style.background='#8A94B8';a.onclick=function(e){e.preventDefault();res.unack.ids.forEach(function(id){var n=notes.filter(function(q){return q.id===id})[0];if(n&&n.acks){delete n.acks[res.unack.dk];touch(n)}});save();try{renderCal();renderHome();dispRefresh()}catch(x){}a.textContent='Atšaukta';a.style.pointerEvents='none'}}
+  else if(res.undoFn){a.textContent='↩ Atšaukti';a.style.background='#8A94B8';a.onclick=function(e){e.preventDefault();res.undoFn();a.textContent='Atšaukta';a.style.pointerEvents='none'}}
   else if(res.undo){a.textContent='↩ Atšaukti';a.style.background='#8A94B8';a.onclick=function(e){e.preventDefault();var n=notes.filter(function(q){return q.id===res.undo})[0];if(n){n.deleted=true;touch(n);save();try{render();check()}catch(x){}}a.textContent='Atšaukta';a.style.pointerEvents='none'}}
   b.appendChild(a);
   b.classList.add('show');b.style.pointerEvents='auto';window.__keepB=Date.now()+14000;clearTimeout(botBubbleT);botBubbleT=setTimeout(function(){b.classList.remove('show');b.style.pointerEvents=''},14000);
@@ -1408,20 +1409,78 @@ function voiceSplit(text){
   out.push(cur);
   return out.map(function(x){return x.trim()}).filter(Boolean);
 }
+
+/* Gemini-tolkning (reserv): används när de egna reglerna inte förstår */
+var NLU_HIST=[],NLU_ASK=0;
+function nluCtx(){
+  var now=new Date(),d0=new Date(now);d0.setHours(0,0,0,0);
+  var wd=['sekmadienis','pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis'],ev=[],i,sc=[];
+  for(i=0;i<14;i++){var d=new Date(d0);d.setDate(d.getDate()+i);var dk=dkey(d);dayList(d).forEach(function(e){ev.push({date:dk,time:e.time||'',title:e.title,child:e.child||'',done:!!(e.acks&&e.acks[dk])})})}
+  var rem=notes.filter(function(n){return n.text&&n.due&&!n.deleted&&!n.ack&&n.kind===undefined}).slice(0,15).map(function(n){var dd=new Date(n.due);return{text:n.text,due:dkey(dd)+'T'+('0'+dd.getHours()).slice(-2)+':'+('0'+dd.getMinutes()).slice(-2)}});
+  var raw=schoolRaw();if(raw&&raw.children){var lim=dkey(new Date(d0.getTime()+7*864e5)),t0=dkey(d0);Object.keys(raw.children).forEach(function(n){raw.children[n].forEach(function(x){if(x.d>=t0&&x.d<=lim&&sc.length<30)sc.push({child:n,date:x.d,time:x.t||'',title:x.title})})})}
+  return{now:dkey(now)+'T'+('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2),weekday:wd[now.getDay()],kids:cfgItem().children.map(function(c){return c.name}),events:ev,reminders:rem,school:sc,history:NLU_HIST.slice(-6)};
+}
+function nluCall(text,cb){
+  var c=schoolCfg();if(!c){cb({error:'no cfg'});return}
+  var ac=new AbortController(),tmo=setTimeout(function(){ac.abort()},30000);
+  fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},signal:ac.signal,body:JSON.stringify({op:'nlu',key:c.key,text:text,ctx:nluCtx()})})
+    .then(function(r){return r.text()}).then(function(tx){clearTimeout(tmo);var j;try{j=JSON.parse(tx)}catch(e){cb({error:'Netikėtas atsakymas'});return}cb(j)})
+    .catch(function(e){clearTimeout(tmo);cb({error:e&&e.name==='AbortError'?'Per ilgai laukta':'Nepavyko prisijungti'})});
+}
+function nluApply(j,text){
+  if(j.error)return{s:'Nesupratau. '+(j.error==='unauthorized'?'Neteisingas raktas.':'')+' Pabandyk pasakyti paprasčiau.'};
+  var made=[],acked=[],kids=cfgItem().children.map(function(c){return c.name}),fo=function(x){return String(x).toLowerCase().replace(/[ąä]/g,'a').replace(/č/g,'c').replace(/[ęė]/g,'e').replace(/į/g,'i').replace(/š/g,'s').replace(/[ųū]/g,'u').replace(/ž/g,'z')},fails=0;
+  (j.actions||[]).forEach(function(a){try{
+    if(a.type==='add_event'){
+      var dt=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?new Date(a.date+'T12:00:00'):null,tm=/^\d{1,2}:\d{2}$/.test(a.time||'')?('0'+a.time).slice(-5):'';
+      var kid=kids.filter(function(k){return fo(k)===fo(a.child||'')})[0]||'',ti=String(a.title||'').trim().slice(0,80);
+      if(!dt||isNaN(dt)||!ti){fails++;return}
+      var ne={id:nid(),kind:'event',title:ti.charAt(0).toUpperCase()+ti.slice(1),child:kid,date:dkey(dt),time:tm,place:'',weekly:!!a.weekly,acks:{},created:(dkey(dt)<dkey(new Date())?dkey(dt):dkey(new Date()))};
+      touch(ne);notes.push(ne);made.push(ne);
+    }else if(a.type==='add_reminder'){
+      var dd=new Date(a.due||''),tx=String(a.text||'').trim().slice(0,100);
+      if(isNaN(dd)||!tx){fails++;return}
+      var nn={id:nid(),text:tx.charAt(0).toUpperCase()+tx.slice(1),due:dd.getTime(),need:true,ack:false,last:0};touch(nn);notes.push(nn);made.push(nn);
+    }else if(a.type==='done_event'){
+      var d2=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?new Date(a.date+'T12:00:00'):new Date(),dk2=dkey(d2),ws=fo(a.title||'').split(/[^a-z0-9]+/).filter(function(w){return w.length>=3});
+      var hit=dayList(d2).filter(function(e){return !(e.acks&&e.acks[dk2])&&(!ws.length||ws.some(function(w){var k=w.slice(0,5);return fo(e.title).split(/[^a-z0-9]+/).some(function(h){return h.indexOf(k)===0})}))});
+      if(!hit.length){fails++;return}
+      var stamp=(myName()?myName()+' ':'')+hhmm(Date.now());
+      hit.forEach(function(e){e.acks=e.acks||{};e.acks[dk2]=stamp;touch(e);acked.push({e:e,dk:dk2})});
+    }else fails++;
+  }catch(x){fails++}});
+  if(made.length||acked.length){save();try{render();check();renderCal();renderHome();dispRefresh()}catch(e){}}
+  var say=String(j.say||'').trim()||(made.length||acked.length?'Padaryta.':'Nesupratau.');
+  if(fails)say+=' (Kai ko nepavyko padaryti.)';
+  NLU_HIST.push({user:text,bottie:say});if(NLU_HIST.length>8)NLU_HIST.shift();
+  var res={s:say};
+  if(j.ask&&!made.length&&!acked.length){res.ask=1;NLU_ASK=Date.now()}else NLU_ASK=0;
+  if(made.length||acked.length)res.undoFn=function(){made.forEach(function(n){n.deleted=true;touch(n)});acked.forEach(function(x){if(x.e.acks)delete x.e.acks[x.dk];touch(x.e)});save();try{render();check();renderCal();renderHome();dispRefresh()}catch(e){}};
+  return res;
+}
+function voiceFinish(res,text,viaV){
+  if(viaV)window.__afterSay=function(){if(!REC&&!voiceOn&&recCanDo()){window.__viaVoice=true;cueBeep();recStart(!res.ask)}};
+  botSay(res.ask?res.s:'„'+text+'“ – '+res.s,true,false,res.say);
+  if(res.call||res.undo||res.unack||res.undoFn)voiceShowCall(res);
+}
 function voiceRun(text){
   if(/persk|pirsk|prutt|prūsk|prusk|\bfart/i.test(text)){fartSound();botSay('💨 Prrrt!',false);return}
   var viaV=window.__viaVoice;window.__viaVoice=false;
   if(VPEND&&Date.now()-VPEND.t<90000){text=VPEND.raw+' '+text}VPEND=null;
   var parts=voiceSplit(text),rs=[],res;
+  var allUnk=parts.every(function(p){var t=voiceIntent(p).t,w=p.trim().split(/\s+/).length;return t==='unknown'||(w>6&&/^(events|school|weather|price|date|time|hello)$/.test(t))});
+  if((allUnk||(NLU_ASK&&Date.now()-NLU_ASK<60000))&&schoolCfg()){
+    botSay('Galvoju…',false);clearTimeout(botBubbleT);
+    nluCall(text,function(j){voiceFinish(nluApply(j,text),text,viaV)});
+    return;
+  }
   parts.forEach(function(p){var r=voiceReply(voiceIntent(p));rs.push(r);if(r.ask&&!VPEND)VPEND={raw:p,t:Date.now()}});
   if(rs.length===1)res=rs[0];
   else{
     res={s:rs.map(function(r){return r.s}).join(' ')};
     rs.forEach(function(r){if(r.ask){res.ask=1;res.say=r.say}if(r.call&&!res.call){res.call=r.call;res.callName=r.callName}if(r.undo)res.undo=r.undo;if(r.unack&&!res.unack)res.unack=r.unack});
   }
-  if(viaV)window.__afterSay=function(){if(!REC&&!voiceOn&&recCanDo()){window.__viaVoice=true;cueBeep();recStart(!res.ask)}};
-  botSay(res.ask?res.s:'„'+text+'“ – '+res.s,true,false,res.say);
-  if(res.call||res.undo||res.unack)voiceShowCall(res);
+  voiceFinish(res,text,viaV);
 }
 function voiceBox(msg){
   var b=$('vbox');b.hidden=false;vboxArm(20000);if(msg)botSay(msg,false);
