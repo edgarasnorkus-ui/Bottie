@@ -545,7 +545,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 123</div>
+    <div id="verset">Versija 124</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -1176,6 +1176,7 @@ function botSay(text,speak,cheer,spoken){
       if(x.length>70){var cs=x.split(/(?<=[,;:])\s+/),cur='';cs.forEach(function(c){if((cur+' '+c).length>70&&cur){parts.push(cur.trim());cur=c}else cur=cur?cur+' '+c:c});if(cur)parts.push(cur.trim())}
       else parts.push(x)});
     var go=function(){
+      if(!REC)audSess('playback');
       try{ss.resume()}catch(e){}
       parts.forEach(function(p){
         var u=new SpeechSynthesisUtterance(p);u.lang='lt-LT';
@@ -1506,6 +1507,7 @@ $('vin').addEventListener('blur',function(){setTimeout(function(){if(!$('vbox').
 $('vbox').onsubmit=function(e){e.preventDefault();fcUnlock();var v=$('vin').value.trim();if(!v)return;$('vin').value='';$('vin').blur();vboxHide();voiceRun(v)};
 /* Įrašymas + Gemini (kai naršyklės atpažinimas neveikia, pvz. pagrindiniame ekrane) */
 var REC=null;
+function audSess(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
 function wavB64(chunks,sr){
   var n=0;chunks.forEach(function(c){n+=c.length});var all=new Float32Array(n),o=0;chunks.forEach(function(c){all.set(c,o);o+=c.length});
   var pk=0;for(var pi=0;pi<n;pi++){var av=Math.abs(all[pi]);if(av>pk)pk=av}
@@ -1521,7 +1523,7 @@ function wavB64(chunks,sr){
 }
 function recCanDo(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext)&&schoolCfg())}
 var SES=null;
-function sesClose(){if(!SES)return;var x=SES;SES=null;clearTimeout(x.t);try{x.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}try{x.ctx.close()}catch(e){}}
+function sesClose(){if(!SES)return;var x=SES;SES=null;clearTimeout(x.t);try{x.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}try{x.ctx.close()}catch(e){}audSess('playback')}
 function recStart(q,fresh){
   var run=function(stream,ctx){
     var src=ctx.createMediaStreamSource(stream),proc=ctx.createScriptProcessor(4096,1,1),chunks=[],t0=Date.now(),heard=false,lastLoud=0,floor=0,nch=0,done=false;
@@ -1563,7 +1565,7 @@ function recStart(q,fresh){
     else go();
     return;
   }
-  sesClose();
+  sesClose();audSess('play-and-record');
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(stream){
     var AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();try{ctx.resume()}catch(e){}
     SES={stream:stream,ctx:ctx,t:0};run(stream,ctx);
