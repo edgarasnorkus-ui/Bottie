@@ -376,6 +376,7 @@ function loadLive(){
 function loadHome(c){
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'home',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
@@ -384,7 +385,7 @@ function loadHome(c){
     }
     if(cur===1)buildCar();
     if(cur===2)buildHome();
-  }).catch(function(){});
+  }).catch(function(e){try{$('note').textContent+=' · HA klaida'}catch(x){}});
 }
 function showSetup(){
   if($('setup'))return;
