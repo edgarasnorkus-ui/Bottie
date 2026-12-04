@@ -121,6 +121,13 @@ html.emb #dots{margin-bottom:1vh}
 <script>
 var CFG={secondsPerSlide:14};
 var D={price:{hours:null,lastH:null,kwhToday:null,costToday:null},car:null,locks:null};
+var DEMO=/[?&]demo=1/.test(location.search);
+if(DEMO){
+  D.price.hours=[62,58,55,52,54,60,78,105,128,112,96,88,82,79,84,95,118,146,152,134,110,92,78,68];
+  D.price.kwhToday=14.2;D.price.costToday=18.9;D.price.lastH=0.8;
+  D.car={soc:72,range:318,charging:true,limit:80,plugged:true};
+  D.locks=[{n:'Ytterdörr',ok:true,door:'closed',bat:86},{n:'Altandörr',ok:false,door:'open',bat:54}];
+}
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function pcls(p){return p<80?'ok':p<140?'warn':'bad'}
@@ -296,6 +303,7 @@ function hourly(list){
 function note(t){$('note').textContent=t}
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
+  if(DEMO){note('Demo-data');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
