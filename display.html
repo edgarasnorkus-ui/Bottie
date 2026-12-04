@@ -46,8 +46,43 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-price .now{grid-row:1/3;justify-content:space-between}
 #s-price .chart{grid-column:2;grid-row:1/3;justify-content:space-between}
 #chart{flex:1;width:100%;margin-top:1.4vh}
-#s-car{grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr}
-#s-car .bat{grid-row:1/3;justify-content:space-between}
+
+/* ---- bil-kort ---- */
+#s-car{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+#s-car .hero{grid-column:1/-1;grid-row:1;padding:2vh 2vw 2vh;gap:1vh;
+  background:radial-gradient(90% 70% at 50% 62%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),var(--card)}
+#s-car .hero .nm{text-align:center;font-size:4.4vh;font-weight:800;letter-spacing:-.01em}
+#s-car .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin-top:.4vh}
+#s-car .si{display:flex;align-items:center;gap:.9vw;justify-content:center}
+#s-car .si svg{width:4.2vh;height:4.2vh;flex:none;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#s-car .si.on svg{stroke:var(--ok)}
+#s-car .si .k{font-size:1.9vh;color:var(--muted);font-weight:700;line-height:1.1}
+#s-car .si .v{font-size:3vh;font-weight:800;line-height:1.1}
+#s-car .carwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#s-car .carimg{position:relative;height:100%;aspect-ratio:1140/580;max-width:94%}
+#s-car .carimg img{position:relative;height:100%;width:100%;object-fit:contain;display:block;}
+#s-car .carimg .shd{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#s-car .carimg .gnd{position:absolute;left:16%;right:10%;bottom:15%;height:11%;border-radius:50%;background:none;filter:blur(.9vh)}
+#s-car .carimg .gnd.chg{background:radial-gradient(closest-side,color-mix(in srgb,var(--ok) 32%,transparent),transparent);animation:cglow 2.2s ease-in-out infinite}
+#s-car .carimg .port{position:absolute;left:92.6%;top:33%;width:2.6vh;height:2.6vh;margin:-1.3vh 0 0 -1.3vh;border-radius:50%;background:var(--sun);box-shadow:0 0 1.6vh var(--sun);z-index:2}
+#s-car .carimg .port.chg{background:var(--ok);box-shadow:0 0 2vh var(--ok);animation:cglow 1.6s ease-in-out infinite}
+#s-car .carwrap svg{height:100%;width:92%;overflow:visible}
+#s-car .brow{display:flex;align-items:center;gap:1.4vw}
+#s-car .brow .p{font-size:4vh;font-weight:800;min-width:7.5vw;display:flex;align-items:center;gap:.6vw}
+#s-car .brow .p svg{width:3.8vh;height:3.8vh;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#s-car .brow .r{font-size:4vh;font-weight:800;min-width:9.5vw;text-align:right;display:flex;align-items:center;gap:.6vw;justify-content:flex-end;white-space:nowrap}
+#s-car .brow .r svg{width:3.8vh;height:3.8vh;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#s-car .track{flex:1;position:relative;height:2.6vh;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:visible}
+#s-car .track .f{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--bad),var(--warn) 45%,var(--ok))}
+#s-car .track .f.chg{animation:cglow 2.4s ease-in-out infinite}
+#s-car .track .lim{position:absolute;top:-.8vh;bottom:-.8vh;width:.5vh;border-radius:9px;background:var(--ink)}
+#s-car .st{align-items:flex-start;justify-content:space-between}
+#s-car .st .v{font-size:4.6vh;font-weight:800;line-height:1.05}
+#s-car .st .v small{font-size:2.4vh;color:var(--muted);font-weight:700;margin-left:.4vw}
+@keyframes cglow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes cflow{to{stroke-dashoffset:-24}}
+.cg{animation:cglow 1.8s ease-in-out infinite}
+.cf{stroke-dasharray:6 6;animation:cflow 1s linear infinite}
 #s-home{grid-template-columns:repeat(auto-fit,minmax(24vw,1fr));grid-auto-rows:minmax(0,1fr)}
 .batbig{display:flex;align-items:center;gap:2vw}
 .batshape{position:relative;width:9vw;height:17vh;border:.7vh solid var(--ink);border-radius:1.6vh;padding:.6vh;display:flex;align-items:flex-end}
@@ -133,20 +168,75 @@ function cheapHours(){
   var h=D.price.hours;if(!h)return '–';
   return h.map(function(v,i){return[v,i]}).sort(function(a,b){return a[0]-b[0]}).slice(0,3).map(function(a){return a[1]}).sort(function(a,b){return a-b}).map(function(i){return ('0'+i).slice(-2)+':00'}).join(', ');
 }
+function carSvg(c){
+  var soc=Math.max(0,Math.min(100,c.soc)),col=soc<20?'var(--bad)':soc<40?'var(--warn)':'var(--ok)';
+  var W=1000,sx=200,sw=600;
+  var fillw=sw*soc/100;
+  var wheel=function(x){
+    var sp='';for(var k=0;k<5;k++)sp+='<ellipse cx="0" cy="-17" rx="4.2" ry="9" fill="#2a3140" transform="rotate('+(k*72)+')"/>';
+    return '<g transform="translate('+x+',224)"><circle r="62" fill="#0f131c" opacity=".9"/><circle r="52" fill="#161a24"/><circle r="48" fill="url(#tire)"/>'+
+      '<circle r="35" fill="url(#rim)"/><circle r="35" fill="none" stroke="#7d8798" stroke-width="1.2"/>'+sp+
+      '<circle r="6.5" fill="#3a4252"/><circle r="2.4" fill="#aab3c2"/></g>';
+  };
+  var s='<svg viewBox="0 40 1000 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+
+   '<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset=".38" stop-color="#b9c2cf"/><stop offset=".72" stop-color="#8591a2"/><stop offset="1" stop-color="#5d6879"/></linearGradient>'+
+   '<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27324a"/><stop offset=".55" stop-color="#0f1626"/><stop offset="1" stop-color="#1b2540"/></linearGradient>'+
+   '<linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+   '<radialGradient id="rim" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#8a94a5"/></radialGradient>'+
+   '<radialGradient id="tire" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#262b38"/><stop offset="1" stop-color="#11141c"/></radialGradient>'+
+   '<radialGradient id="gnd" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+   '<clipPath id="cl"><path id="clp" d="M0 0"/></clipPath></defs>';
+  s+='<ellipse cx="500" cy="278" rx="400" ry="15" fill="url(#gnd)"/>';
+  /* kaross */
+  var bodyD='M150 232C140 226 138 200 146 188C152 178 168 172 195 167L252 160C300 112 380 66 480 62L540 62C590 66 640 96 690 148L770 166C830 174 858 186 858 204L858 226C858 236 850 242 838 244L778 244A66 66 0 1 0 652 244L348 244A66 66 0 1 0 222 244L170 244C158 244 152 240 150 232Z';
+  s+='<path d="'+bodyD+'" fill="url(#body)"/>';
+  s+='<path d="'+bodyD+'" fill="none" stroke="#4a5568" stroke-opacity=".55" stroke-width="2"/>';
+  /* glastak + rutor */
+  var gD='M266 158C312 118 386 78 480 73L536 73C582 77 626 104 668 152Z';
+  s+='<path d="'+gD+'" fill="url(#glass)"/><path d="'+gD+'" fill="none" stroke="#2e3646" stroke-width="2"/>';
+  s+='<path d="M330 142C376 108 424 88 470 84L492 84L440 152L300 152Z" fill="url(#refl)"/>';
+  s+='<path d="M472 73L462 156" stroke="#1b2230" stroke-width="5"/>';
+  /* dörrlinjer, handtag */
+  s+='<path d="M372 160L366 244M472 158L466 244M612 160L622 244" stroke="#56627a" stroke-opacity=".6" stroke-width="2" fill="none"/>';
+  s+='<rect x="396" y="172" width="34" height="6" rx="3" fill="#6a7587"/><rect x="504" y="172" width="34" height="6" rx="3" fill="#6a7587"/>';
+  /* karosslinje + sidoreflex */
+  s+='<path d="M158 188C340 176 600 174 850 192" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" fill="none"/>';
+  s+='<path d="M170 226C340 218 600 218 846 226" stroke="#2c3544" stroke-opacity=".28" stroke-width="3" fill="none"/>';
+  /* spegel */
+  s+='<path d="M672 150L698 148C705 148 706 155 699 159L672 162Z" fill="#7a8597"/>';
+  /* lyktor */
+  s+='<path d="M822 178C842 180 856 190 858 202L848 204C842 194 832 188 816 186Z" fill="#f4f7ff"/><path d="M822 178C842 180 856 190 858 202" fill="none" stroke="#9fb4d8" stroke-width="1.6"/>';
+  s+='<path d="M146 190C144 182 150 176 162 174L190 169L192 181L152 196Z" fill="#c1344b"/><path d="M148 188L190 177" stroke="#ff8aa0" stroke-width="1.4" opacity=".8"/>';
+  /* laddport + kabel */
+  if(c.plugged||c.charging){
+    s+='<circle cx="164" cy="184" r="9" fill="'+col+'" class="'+(c.charging?'cg':'')+'" opacity=".9"/><circle cx="164" cy="184" r="3.6" fill="#fff"/>';
+    s+='<path d="M160 186C110 190 96 216 80 236" stroke="#1f2633" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    if(c.charging)s+='<path d="M160 186C110 190 96 216 80 236" stroke="'+col+'" stroke-width="2.4" fill="none" stroke-linecap="round" class="cf"/>';
+    s+='<rect x="54" y="230" width="32" height="46" rx="8" fill="var(--ink)" opacity=".85"/><circle cx="70" cy="248" r="4" fill="'+(c.charging?col:'#8a94a5')+'" class="'+(c.charging?'cg':'')+'"/>';
+  }
+  s+=wheel(285)+wheel(715);
+  return s+'</svg>';
+}
 function buildCar(){
   var c=D.car;
   if(!c){$('s-car').innerHTML=empty('Laukiama automobilio duomenų…','🚗');return}
-  var colv=c.soc<20?'var(--bad)':c.soc<40?'var(--warn)':'var(--ok)';
-  var rows='<div class="kv"><span>Įkrovimo kabelis</span><b>'+(c.plugged?'Prijungtas':'Neprijungtas')+'</b></div>';
-  if(c.limit!=null)rows+='<div class="kv"><span>Įkrovimo riba</span><b>'+c.limit+' %</b></div>';
-  rows+='<div class="kv"><span>Būsena</span><b>'+(c.charging?'Kraunasi':'Nekraunama')+'</b></div>';
+  var I={
+    plug:'<svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>',
+    lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
+    bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
+    gauge:'<svg viewBox="0 0 24 24"><path d="M3.5 18a9.5 9.5 0 1 1 17 0M12 14l4-5"/></svg>'
+  };
+  var si=function(ic,k,v,on){return '<div class="si'+(on?' on':'')+'">'+I[ic]+'<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div></div>'};
   $('s-car').innerHTML=
-   '<div class="card bat"><div class="lab">Tesla Model 3</div>'+
-   '<div class="batbig" style="flex:1"><div class="batshape"><i style="height:'+c.soc+'%;background:'+colv+'"></i></div>'+
-   '<div><div class="big">'+c.soc+'<small>%</small></div><div class="mid" style="margin-top:1.4vh">'+c.range+' km</div><div class="sub">likęs nuvažiuojamas atstumas</div></div></div>'+
-   '<div><span class="pill'+(c.charging?'':' warn')+'">'+(c.charging?'⚡ Kraunasi':(c.plugged?'Prijungtas':'Pastatytas'))+'</span></div></div>'+
-   '<div class="card"><div class="lab">Būsena</div><div style="margin-top:1vh">'+rows+'</div></div>'+
-   '<div class="card"><div class="lab">Įkrovimas</div><div class="sub" style="margin-top:1.4vh">Pigiausios įkrovimo valandos šiandien: '+cheapHours()+'</div></div>';
+   '<div class="card hero"><div class="nm">Tesla Model 3</div>'+
+   '<div class="srow">'+si('plug','Kabelis',c.plugged?'Prijungtas':'Neprijungtas',c.plugged)+si('bolt','Įkrovimas',c.charging?'Kraunasi':'Nekraunama',c.charging)+si('lim','Riba',c.limit!=null?c.limit+' %':'–',false)+'</div>'+
+   '<div class="carwrap"><div class="carimg"><img class="shd" src="car-shadow.png" alt=""><div class="gnd'+(c.charging?' chg':'')+'"></div><img src="car.png" alt="" onerror="this.parentNode.parentNode.innerHTML=carSvg(D.car)">'+((c.plugged||c.charging)?'<i class="port'+(c.charging?' chg':'')+'"></i>':'')+'</div></div>'+
+   '<div class="brow"><div class="p" style="color:'+(c.soc<20?'var(--bad)':c.soc<40?'var(--warn)':'var(--ok)')+'">'+I.bat+c.soc+' %</div>'+
+   '<div class="track"><div class="f'+(c.charging?' chg':'')+'" style="width:'+Math.max(2,c.soc)+'%;background-size:'+(10000/Math.max(2,c.soc))+'% 100%"></div>'+(c.limit!=null?'<div class="lim" style="left:calc('+c.limit+'% - .25vh)"></div>':'')+'</div>'+
+   '<div class="r">'+I.gauge+c.range+' km</div></div></div>'+
+   '<div class="card st"><div class="lab">Likęs atstumas</div><div class="v">'+c.range+'<small>km</small></div></div>'+
+   '<div class="card st"><div class="lab">Pigiausios valandos</div><div class="v" style="font-size:3.4vh">'+cheapHours()+'</div></div>';
 }
 function buildHome(){
   var L=D.locks;
