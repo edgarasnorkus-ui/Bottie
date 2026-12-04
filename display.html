@@ -338,19 +338,35 @@ function buildCar(){
    '<div class="r">'+I.gauge+c.range+' km</div></div></div>'+
    '<div class="card st"><div class="lab">Likęs atstumas</div><div class="v">'+c.range+'<small>km</small></div></div>'+
    '<div class="card st"><div class="lab">Pigiausios valandos</div><div class="v" style="font-size:3.4vh">'+cheapHours()+'</div></div>';
-  wireCar(c);
+  wireCar(c,tl);
   if(c.lat!=null&&c.lon!=null)geoLookup(c);
   placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);
   var im=document.querySelector('#s-car .carimg img');if(im)im.addEventListener('load',placeDot);
 }
 function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.style.opacity=0},2200);setTimeout(function(){e.remove()},2800)}
-function wireCar(c){
+var cmdBusy=false;
+function sendCmd(cmd,extra,okMsg){
+  var cf=cfgGet();if(!cf){toast('Nėra nustatymų');return Promise.resolve(false)}
+  if(cmdBusy)return Promise.resolve(false);cmdBusy=true;toast('Siunčiama…');
+  var body=JSON.stringify(Object.assign({op:'tesla',key:homeKey(cf),cmd:cmd},extra||{}));
+  return fetch(homeUrl(cf),{method:'POST',body:body}).then(function(r){return r.json()}).then(function(j){
+    cmdBusy=false;
+    if(j&&j.ok){toast(okMsg);return true}
+    toast('Nepavyko: '+((j&&(j.error||j.reason))||(j&&j.status)||'klaida'));return false;
+  }).catch(function(){cmdBusy=false;toast('Nepavyko: nėra ryšio');return false});
+}
+function wireCar(c,tl){
   var b=document.querySelectorAll('#s-car .abtn');
   for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){
-    var a=this.getAttribute('data-a');
-    if(this.classList.contains('dis')){toast('Kabelis neprijungtas');return}
-    if(a==='clim'){this.classList.toggle('on');toast('Klimatas '+(this.classList.contains('on')?'įjungtas':'išjungtas')+' (pavyzdys – komanda dar neprijungta)');return}
-    toast('Pavyzdys – komanda dar neprijungta')});
+    var a=this.getAttribute('data-a'),el=this;
+    if(el.classList.contains('dis')){toast('Kabelis neprijungtas');return}
+    if(a==='clim'){var on=!el.classList.contains('on');el.classList.toggle('on',on);
+      sendCmd(on?'climate_on':'climate_off',null,'Klimatas '+(on?'įjungtas':'išjungtas')).then(function(ok){if(!ok)el.classList.toggle('on',!on)});return}
+    if(a==='chg'){var go=!c.charging;
+      sendCmd(go?'charge_start':'charge_stop',null,go?'Įkrovimas pradėtas':'Įkrovimas sustabdytas').then(function(ok){if(ok){c.charging=go;buildCar()}});return}
+    if(a==='lck'&&tl){var un=!!tl.ok;
+      if(un&&!confirm('Atrakinti automobilį?'))return;
+      sendCmd(un?'unlock':'lock',null,un?'Automobilis atrakintas':'Automobilis užrakintas').then(function(ok){if(ok){tl.ok=!un;buildCar()}})}});
   var t=document.getElementById('trk');if(!t||c.limit==null)return;
   var lim=t.querySelector('.lim'),lv=document.getElementById('limv'),drag=false,val=c.limit,off=0,raf=0,pos=c.limit,rc=null;
   ['touchstart','touchmove','touchend'].forEach(function(n){t.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
@@ -361,7 +377,7 @@ function wireCar(c){
     if(Math.abs(e.clientX-kx)>window.innerHeight*0.06)return;
     drag=true;off=e.clientX-kx;t.classList.add('drag');try{t.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();e.stopPropagation()});
   t.addEventListener('pointermove',function(e){if(drag){move(e);e.preventDefault()}});
-  function end(){if(!drag)return;drag=false;t.classList.remove('drag');pos=val;paint();c.limit=val;toast('Riba '+val+' % (pavyzdys – dar nesiunčiama)')}
+  function end(){if(!drag)return;drag=false;t.classList.remove('drag');pos=val;paint();c.limit=val;sendCmd('set_charge_limit',{percent:val},'Riba '+val+' %')}
   t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
 }
 function placeDot(){
@@ -460,7 +476,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v9 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v10 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
