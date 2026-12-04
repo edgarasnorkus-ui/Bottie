@@ -359,7 +359,10 @@ function note(t){$('note').textContent=t}
 (function(){var n=$('note');if(!n)return;n.style.pointerEvents='auto';n.style.cursor='pointer';
 n.addEventListener('click',function(){var cur='';try{cur=localStorage.getItem('disp-home')||''}catch(e){}
 var v=prompt('Home Assistant duomenų adresas (Apps Script …/exec). Palikite tuščią, kad naudotumėte numatytąjį:',cur);
-if(v===null)return;v=v.trim();try{if(v)localStorage.setItem('disp-home',v);else localStorage.removeItem('disp-home')}catch(e){}loadLive()})})();
+if(v===null)return;v=v.trim();try{if(v)localStorage.setItem('disp-home',v);else localStorage.removeItem('disp-home')}catch(e){}
+var k=prompt('Home Assistant kodas (tas pats kaip secrets.yaml – bottie_key). Palikite tuščią, kad naudotumėte numatytąjį:','');
+if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else localStorage.removeItem('disp-home-key')}catch(e){}}
+loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
   if(DEMO){note('Demo-data');return}
@@ -377,10 +380,11 @@ function loadLive(){
   }).catch(function(e){note('Neprisijungta')});
   loadHome(c);
 }
+function homeKey(c){try{return localStorage.getItem('disp-home-key')||c.key}catch(e){return c.key}}
 function homeUrl(c){try{return localStorage.getItem('disp-home')||c.url}catch(e){return c.url}}
-try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem('disp-home',decodeURIComponent(_m[1]))}}catch(e){}
+try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem('disp-home',decodeURIComponent(_m[1]))};var _k=location.search.match(/[?&]hkey=([^&]+)/);if(_k){localStorage.setItem('disp-home-key',decodeURIComponent(_k[1]))}}catch(e){}
 function loadHome(c){
-  fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:c.key})}).then(function(r){return r.json()}).then(function(j){
+  fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
     try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
