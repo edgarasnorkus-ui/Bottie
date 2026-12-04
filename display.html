@@ -63,9 +63,9 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .hero.hm>*{position:relative;z-index:1}
 #s-car .hero.hm>.hmap{position:absolute;z-index:0;left:0;right:0;bottom:0;height:60%;overflow:hidden;border-radius:0 0 20px 20px;
   -webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%)}
-#s-car .hmap .tiles{position:absolute;left:50%;top:70%;transform-origin:0 0;width:1536px;height:768px;filter:grayscale(.55) saturate(.8) contrast(.78) brightness(1.06) blur(.7px);display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
+#s-car .hmap .tiles{position:absolute;left:50%;top:70%;transform-origin:0 0;width:1536px;height:768px;filter:grayscale(.55) saturate(.8) contrast(.8) brightness(1.06);display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
 #s-car .hmap .tiles img{width:256px;height:256px;display:block}
-:root[data-theme=dark] #s-car .hmap .tiles{filter:invert(1) hue-rotate(180deg) grayscale(.6) saturate(.7) brightness(.72) contrast(.72) blur(.7px)}
+:root[data-theme=dark] #s-car .hmap .tiles{filter:invert(1) hue-rotate(180deg) grayscale(.6) saturate(.7) brightness(.72) contrast(.75)}
 #s-car .hmap .fk{position:absolute;left:50%;top:50%;width:1536px;height:768px;margin:-384px 0 0 -768px}
 #s-car .hmap .mk{position:absolute;left:50%;top:70%;width:2.2vh;height:2.2vh;margin:-1.1vh 0 0 -1.1vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
 #s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:1vh 1.4vw;border-radius:99px;margin:0 -.4vw}
@@ -86,13 +86,15 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .map .cap svg{width:3vh;height:3vh;flex:none;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #s-car .map .cap small{color:var(--muted);font-weight:700;font-size:1.9vh;margin-left:auto}
 #s-car .map .att{position:absolute;right:.6vw;top:.4vh;font-size:1.3vh;color:var(--muted);opacity:.8}
-#s-car .carimg{position:relative;height:86%;margin-top:1vh;aspect-ratio:1100/483;max-width:66%}
+#s-car .carimg{position:relative;height:70%;margin-top:1vh;aspect-ratio:1100/483;max-width:56%}
 #s-car .carimg img{position:relative;height:100%;width:100%;object-fit:contain;display:block;}
 #s-car .carimg .shd{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #s-car .carimg .gnd{position:absolute;left:12%;right:8%;bottom:2%;height:14%;border-radius:50%;background:none;filter:blur(.9vh)}
 #s-car .carimg .gnd.chg{background:radial-gradient(closest-side,color-mix(in srgb,var(--ok) 32%,transparent),transparent);animation:cglow 2.2s ease-in-out infinite}
-#s-car .carimg .port{position:absolute;left:96.8%;top:30%;width:2.6vh;height:2.6vh;margin:-1.3vh 0 0 -1.3vh;border-radius:50%;background:var(--sun);box-shadow:0 0 1.6vh var(--sun);z-index:2}
-#s-car .carimg .port.chg{background:var(--ok);box-shadow:0 0 2vh var(--ok);animation:cglow 1.6s ease-in-out infinite}
+#s-car .carimg .port{position:absolute;left:104%;top:34%;width:5vh;height:5vh;margin:-2.5vh 0 0 -2.5vh;color:var(--sun);filter:drop-shadow(0 0 1.2vh currentColor);z-index:2}
+#s-car .carimg .port svg{width:100%;height:100%;fill:currentColor;stroke:none;display:block}
+#s-car .carimg .port.chg{color:var(--ok);animation:bpulse 1.4s ease-in-out infinite}
+@keyframes bpulse{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 #s-car .carwrap svg{height:100%;width:92%;overflow:visible}
 #s-car .brow{display:flex;align-items:center;gap:1.4vw}
 #s-car .brow .p{font-size:4vh;font-weight:800;min-width:7.5vw;display:flex;align-items:center;gap:.6vw}
@@ -152,7 +154,7 @@ var DEMO=/[?&]demo=1/.test(location.search);
 if(DEMO){
   D.price.hours=[62,58,55,52,54,60,78,105,128,112,96,88,82,79,84,95,118,146,152,134,110,92,78,68];
   D.price.kwhToday=14.2;D.price.costToday=18.9;D.price.lastH=0.8;
-  D.car={soc:72,range:318,charging:true,limit:80,plugged:true,lat:58.4167,lon:14.1667,place:'Hemma',posAge:0};
+  D.car={soc:72,range:318,charging:true,limit:80,plugged:true,lat:58.4167,lon:14.1667,place:'Namie',name:'Tesla Model 3',posAge:0};
   D.locks=[{n:'Ytterdörr',ok:true,door:'closed',bat:86},{n:'Altandörr',ok:false,door:'open',bat:54}];
 }
 var $=function(i){return document.getElementById(i)};
@@ -266,7 +268,7 @@ function fakeMap(dark){
   return r+'</svg>';
 }
 function mapHtml(c){
-  var z=14,S=2.5,n=Math.pow(2,z),la=c.lat*Math.PI/180;
+  var z=15,S=3,n=Math.pow(2,z),la=c.lat*Math.PI/180;
   var x=(c.lon+180)/360*n,y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
   var tx=Math.floor(x),ty=Math.floor(y),fx=x-tx,fy=y-ty;
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
@@ -274,7 +276,7 @@ function mapHtml(c){
   for(var j=-1;j<=1;j++)for(var i=-3;i<=2;i++)t+='<img alt="" src="https://tile.openstreetmap.org/'+z+'/'+(tx+i)+'/'+(ty+j)+'.png" onerror="this.style.display=\'none\'">';
   var off='transform:scale('+S+') translate('+(-(fx*256+768))+'px,'+(-(fy*256+256))+'px)';
   var ago=c.posAge!=null&&c.posAge>90?'<small>'+(c.posAge<3600?Math.round(c.posAge/60)+' min.':Math.round(c.posAge/3600)+' val.')+' atgal</small>':'';
-  return {band:'<div class="hmap">'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="mk"></div><div class="att">© OpenStreetMap-bidragsgivare</div></div>',
+  return {band:'<div class="hmap">'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="att">© OpenStreetMap-bidragsgivare</div></div>',
     chip:'<div class="pos"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+(c.place?esc(c.place):'Automobilio vieta')+'</span>'+ago+'</div>'};
 }
 function buildCar(){
@@ -291,9 +293,9 @@ function buildCar(){
   var M=hasPos?mapHtml(c):null;
   var si=function(ic,k,v,on){return '<div class="si'+(on?' on':'')+'">'+I[ic]+'<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div></div>'};
   $('s-car').innerHTML=
-   '<div class="card hero'+(hasPos?' hm':'')+'">'+(hasPos?M.band+M.chip:'')+'<div class="nm">Tesla Model 3</div>'+
+   '<div class="card hero'+(hasPos?' hm':'')+'">'+(hasPos?M.band+M.chip:'')+'<div class="nm">'+esc(c.name||'Tesla Model 3')+'</div>'+
    '<div class="srow">'+si('plug','Kabelis',c.plugged?'Prijungtas':'Neprijungtas',c.plugged)+si('bolt','Įkrovimas',c.charging?'Kraunasi':'Nekraunama',c.charging)+si('lim','Riba',c.limit!=null?c.limit+' %':'–',false)+'</div>'+
-   '<div class="carwrap"><div class="carimg"><div class="gnd'+(c.charging?' chg':'')+'"></div><img src="car.png" alt="" onerror="this.parentNode.parentNode.innerHTML=carSvg(D.car)">'+((c.plugged||c.charging)?'<i class="port'+(c.charging?' chg':'')+'"></i>':'')+'</div></div>'+
+   '<div class="carwrap"><div class="carimg"><div class="gnd'+(c.charging?' chg':'')+'"></div><img src="car.png" alt="" onerror="this.parentNode.parentNode.innerHTML=carSvg(D.car)">'+((c.plugged||c.charging)?'<i class="port'+(c.charging?' chg':'')+'"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5z"/></svg></i>':'')+'</div></div>'+
    '<div class="brow"><div class="p" style="color:'+(c.soc<20?'var(--bad)':c.soc<40?'var(--warn)':'var(--ok)')+'">'+I.bat+c.soc+' %</div>'+
    '<div class="track"><div class="f'+(c.charging?' chg':'')+'" style="width:'+Math.max(2,c.soc)+'%;background-size:'+(10000/Math.max(2,c.soc))+'% 100%"></div>'+(c.limit!=null?'<div class="lim" style="left:calc('+c.limit+'% - .25vh)"></div>':'')+'</div>'+
    '<div class="r">'+I.gauge+c.range+' km</div></div></div>'+
@@ -390,7 +392,7 @@ function loadHome(c){
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
-      D.car=(k&&k.soc!=null)?{soc:Math.round(k.soc),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,limit:k.limit!=null?Math.round(k.limit):null,plugged:!!k.plugged,lat:k.lat!=null?+k.lat:null,lon:k.lon!=null?+k.lon:null,place:k.place||'',posAge:j.age}:null;
+      D.car=(k&&k.soc!=null)?{soc:Math.round(k.soc),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,limit:k.limit!=null?Math.round(k.limit):null,plugged:!!k.plugged,lat:k.lat!=null?+k.lat:null,lon:k.lon!=null?+k.lon:null,place:(k.place==='Hemma'?'Namie':(k.place||'')),name:k.name||'',posAge:j.age}:null;
       D.locks=(h.locks&&h.locks.length)?h.locks.map(function(l){return{n:l.n,ok:!!l.locked,door:l.door,bat:l.bat}}):null;
     }
     if(cur===1)buildCar();
