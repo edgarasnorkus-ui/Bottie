@@ -64,7 +64,8 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .hero.hm>.hmap{position:absolute;z-index:0;left:0;right:0;bottom:0;height:60%;overflow:hidden;border-radius:0 0 20px 20px;
   -webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%)}
 #s-car .hmap .tiles{position:absolute;left:50%;top:50%;width:1536px;height:768px;display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
-#s-car .hmap .tiles img{width:256px;height:256px;display:block}
+#s-car .hmap .tiles img{width:256px;height:256px;display:block;filter:saturate(.75) contrast(.95) brightness(1.02)}
+:root[data-theme=dark] #s-car .hmap .tiles img{filter:invert(1) hue-rotate(180deg) saturate(.55) brightness(.82) contrast(.92)}
 #s-car .hmap .fk{position:absolute;left:50%;top:50%;width:1536px;height:768px;margin:-384px 0 0 -768px}
 #s-car .hmap .mk{position:absolute;left:50%;top:70%;width:2.2vh;height:2.2vh;margin:-1.1vh 0 0 -1.1vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
 #s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:1vh 1.4vw;border-radius:99px;margin:0 -.4vw}
@@ -269,12 +270,11 @@ function mapHtml(c){
   var x=(c.lon+180)/360*n,y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
   var tx=Math.floor(x),ty=Math.floor(y),fx=x-tx,fy=y-ty;
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
-  var base=dark?'dark_all':'rastertiles/voyager';
   var t='';
-  for(var j=-1;j<=1;j++)for(var i=-3;i<=2;i++)t+='<img alt="" src="https://basemaps.cartocdn.com/'+base+'/'+z+'/'+(tx+i)+'/'+(ty+j)+'.png" onerror="this.style.display=\'none\'">';
+  for(var j=-1;j<=1;j++)for(var i=-3;i<=2;i++)t+='<img alt="" src="https://tile.openstreetmap.org/'+z+'/'+(tx+i)+'/'+(ty+j)+'.png" onerror="this.style.display=\'none\'">';
   var off='transform:translate('+(-(fx*256+768))+'px,'+(-(fy*256+256))+'px)';
   var ago=c.posAge!=null&&c.posAge>90?'<small>'+(c.posAge<3600?Math.round(c.posAge/60)+' min.':Math.round(c.posAge/3600)+' val.')+' atgal</small>':'';
-  return {band:'<div class="hmap">'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="mk"></div><div class="att">© OpenStreetMap · CARTO</div></div>',
+  return {band:'<div class="hmap">'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="mk"></div><div class="att">© OpenStreetMap-bidragsgivare</div></div>',
     chip:'<div class="pos"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+(c.place?esc(c.place):'Automobilio vieta')+'</span>'+ago+'</div>'};
 }
 function buildCar(){
