@@ -63,11 +63,11 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .hero.hm>*{position:relative;z-index:1}
 #s-car .hero.hm>.hmap{position:absolute;z-index:0;left:0;right:0;bottom:0;height:60%;overflow:hidden;border-radius:0 0 20px 20px;
   -webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%)}
-#s-car .hmap .tiles{position:absolute;left:50%;top:60%;transform-origin:0 0;width:1536px;height:768px;display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
+#s-car .hmap .tiles{position:absolute;left:50%;top:var(--my,60%);transform-origin:0 0;width:1536px;height:768px;display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
 #s-car .hmap .tiles img{width:256px;height:256px;display:block}
 #s-car .hmap .fk{position:absolute;left:50%;top:50%;width:1536px;height:768px;margin:-384px 0 0 -768px}
-#s-car .hmap .mk{position:absolute;left:50%;top:60%;width:2.6vh;height:2.6vh;margin:-1.3vh 0 0 -1.3vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
-#s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5vh 1.2vw;border-radius:99px;margin:0 -.4vw}
+#s-car .hmap .mk{position:absolute;left:50%;top:var(--my,60%);width:2.2vh;height:2.2vh;margin:-1.1vh 0 0 -1.1vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
+#s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5vh 1.2vw;border-radius:99px;margin:0 -.4vw;opacity:.9}
 #s-car .hero.hm .pos{position:absolute;z-index:3;right:2vw;bottom:13vh;display:flex;align-items:center;gap:.6vw;padding:.7vh 1.2vw;border-radius:99px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:2.2vh;font-weight:800;border:2px solid var(--line)}
 #s-car .hero.hm .pos svg{width:2.8vh;height:2.8vh;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #s-car .hero.hm .pos small{color:var(--muted);font-weight:700;font-size:1.8vh}
@@ -300,7 +300,19 @@ function buildCar(){
    '<div class="r">'+I.gauge+c.range+' km</div></div></div>'+
    '<div class="card st"><div class="lab">Likęs atstumas</div><div class="v">'+c.range+'<small>km</small></div></div>'+
    '<div class="card st"><div class="lab">Pigiausios valandos</div><div class="v" style="font-size:3.4vh">'+cheapHours()+'</div></div>';
+  placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);
+  var im=document.querySelector('#s-car .carimg img');if(im)im.addEventListener('load',placeDot);
 }
+function placeDot(){
+  try{var h=document.querySelector('#s-car .hmap'),im=document.querySelector('#s-car .carimg img'),br=document.querySelector('#s-car .brow');
+  if(!h||!im||!br)return;
+  var hr=h.getBoundingClientRect(),ir=im.getBoundingClientRect(),b=br.getBoundingClientRect();
+  if(!hr.height||!ir.height)return;
+  var y=(ir.bottom+b.top)/2-hr.top;
+  y=Math.max(8,Math.min(hr.height-8,y));
+  h.style.setProperty('--my',y+'px')}catch(e){}
+}
+window.addEventListener('resize',placeDot);
 function buildHome(){
   var L=D.locks;
   if(!L||!L.length){$('s-home').innerHTML=empty('Laukiama spynų duomenų…','🔒');return}
@@ -387,7 +399,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v4 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v6 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
