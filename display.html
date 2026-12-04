@@ -63,11 +63,11 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .hero.hm>*{position:relative;z-index:1}
 #s-car .hero.hm>.hmap{position:absolute;z-index:0;left:0;right:0;bottom:0;height:60%;overflow:hidden;border-radius:0 0 20px 20px;
   -webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%)}
-#s-car .hmap .tiles{position:absolute;left:50%;top:70%;transform-origin:0 0;width:1536px;height:768px;display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
+#s-car .hmap .tiles{position:absolute;left:50%;top:60%;transform-origin:0 0;width:1536px;height:768px;display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
 #s-car .hmap .tiles img{width:256px;height:256px;display:block}
 #s-car .hmap .fk{position:absolute;left:50%;top:50%;width:1536px;height:768px;margin:-384px 0 0 -768px}
-#s-car .hmap .mk{position:absolute;left:50%;top:70%;width:2.2vh;height:2.2vh;margin:-1.1vh 0 0 -1.1vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
-#s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:1vh 1.4vw;border-radius:99px;margin:0 -.4vw}
+#s-car .hmap .mk{position:absolute;left:50%;top:60%;width:2.6vh;height:2.6vh;margin:-1.3vh 0 0 -1.3vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
+#s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5vh 1.2vw;border-radius:99px;margin:0 -.4vw}
 #s-car .hero.hm .pos{position:absolute;z-index:3;right:2vw;bottom:13vh;display:flex;align-items:center;gap:.6vw;padding:.7vh 1.2vw;border-radius:99px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:2.2vh;font-weight:800;border:2px solid var(--line)}
 #s-car .hero.hm .pos svg{width:2.8vh;height:2.8vh;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #s-car .hero.hm .pos small{color:var(--muted);font-weight:700;font-size:1.8vh}
@@ -96,14 +96,14 @@ main{flex:1;position:relative;margin-top:1.4vh}
 @keyframes bpulse{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 #s-car .carwrap svg{height:100%;width:92%;overflow:visible}
 #s-car .brow{display:flex;align-items:center;gap:1.4vw}
-#s-car .brow .p{font-size:4vh;font-weight:800;min-width:7.5vw;display:flex;align-items:center;gap:.6vw}
-#s-car .brow .p svg{width:3.8vh;height:3.8vh;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#s-car .brow .r{font-size:4vh;font-weight:800;min-width:9.5vw;text-align:right;display:flex;align-items:center;gap:.6vw;justify-content:flex-end;white-space:nowrap}
-#s-car .brow .r svg{width:3.8vh;height:3.8vh;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#s-car .track{flex:1;position:relative;height:2.6vh;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:visible}
+#s-car .brow .p{font-size:3vh;font-weight:800;min-width:7.5vw;display:flex;align-items:center;gap:.6vw}
+#s-car .brow .p svg{width:2.9vh;height:2.9vh;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#s-car .brow .r{font-size:3vh;font-weight:800;min-width:9.5vw;text-align:right;display:flex;align-items:center;gap:.6vw;justify-content:flex-end;white-space:nowrap}
+#s-car .brow .r svg{width:2.9vh;height:2.9vh;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#s-car .track{flex:1;position:relative;height:1.5vh;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:visible}
 #s-car .track .f{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--bad),var(--warn) 45%,var(--ok))}
 #s-car .track .f.chg{animation:cglow 2.4s ease-in-out infinite}
-#s-car .track .lim{position:absolute;top:-.8vh;bottom:-.8vh;width:.5vh;border-radius:9px;background:var(--ink)}
+#s-car .track .lim{position:absolute;top:-.6vh;bottom:-.6vh;width:.4vh;border-radius:9px;background:var(--ink)}
 #s-car .st{align-items:flex-start;justify-content:space-between}
 #s-car .st .v{font-size:4.6vh;font-weight:800;line-height:1.05}
 #s-car .st .v small{font-size:2.4vh;color:var(--muted);font-weight:700;margin-left:.4vw}
@@ -275,7 +275,7 @@ function mapHtml(c){
   for(var j=-1;j<=1;j++)for(var i=-3;i<=2;i++)t+='<img alt="" src="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/'+(dark?'World_Dark_Gray_Base':'World_Light_Gray_Base')+'/MapServer/tile/'+z+'/'+(ty+j)+'/'+(tx+i)+'" onerror="this.style.display=\'none\'">';
   var off='transform:scale('+S+') translate('+(-(fx*256+768))+'px,'+(-(fy*256+256))+'px)';
   var ago=c.posAge!=null&&c.posAge>90?'<small>'+(c.posAge<3600?Math.round(c.posAge/60)+' min.':Math.round(c.posAge/3600)+' val.')+' atgal</small>':'';
-  return {band:'<div class="hmap">'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="att">Kartor © Esri</div></div>',
+  return {band:'<div class="hmap">'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="mk"></div><div class="att">Kartor © Esri</div></div>',
     chip:'<div class="pos"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+(c.place?esc(c.place):'Automobilio vieta')+'</span>'+ago+'</div>'};
 }
 function buildCar(){
@@ -387,7 +387,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v3 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v4 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
