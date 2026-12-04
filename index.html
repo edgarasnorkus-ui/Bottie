@@ -546,7 +546,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 132</div>
+    <div id="verset">Versija 133</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -1874,22 +1874,16 @@ function toggleSet(){setView($('v-set').classList.contains('on')?'home':'set')}
 function schoolCfg(){var u=bget(BU),k=bget(BK);return(u&&k&&u.indexOf('https://')===0&&!bIsPub(u))?{url:u,key:k}:null}
 function schoolRaw(){try{return JSON.parse(localStorage.getItem('bottie-school')||'null')}catch(e){return null}}
 function calFeedRaw(){try{return JSON.parse(localStorage.getItem('bottie-calfeed')||'null')}catch(e){return null}}
-function schoolFor(dk,kid){
-  var r=schoolRaw(),o=[];
-  if(r&&r.children)Object.keys(r.children).forEach(function(n){
-    if(kid&&n.toLowerCase()!==String(kid).toLowerCase())return;
-    r.children[n].forEach(function(x){if(x.d===dk)o.push(x)})});
-  o.sort(function(a,b){return String(a.t||'99').localeCompare(String(b.t||'99'))});
-  return o;
-}
+function schoolFor(){return []}
 var FEEDICON='';
-function feedIcon(){
-  /* Material Symbols Light "ice_skating" (Apache 2.0) */
+var FEEDICONS={skate:'M2.5 21.5v-1h4v-3h-3v-14h8v4q0 .836.499 1.517t1.342.914l2.625.725q1.114.306 1.824 1.235q.71.93.71 2.11V17.5h-3v3H18q1.442 0 2.394-.779T21.5 17.5h1q-.154 1.864-1.395 2.932T18 21.5zm2-5h13v-2.503q0-.845-.509-1.492q-.508-.647-1.331-.886l-2.625-.75q-.785-.236-1.373-.733q-.589-.497-.881-1.251H8.5q-.154 0-.27-.116q-.114-.115-.114-.269t.115-.27q.115-.114.269-.114h2.08q-.05-.281-.062-.568t-.018-.663h-2q-.154 0-.27-.116q-.114-.115-.114-.269t.115-.27q.115-.114.269-.114h2V4.5h-6zm3 4h7v-3h-7zm-3-4',school:'m12 18.692l-6-3.261v-4.846L3.077 9L12 4.154L20.923 9v6.385h-1V9.562L18 10.585v4.846zm0-5.992L18.83 9L12 5.3L5.17 9zm0 4.852l5-2.7v-3.717l-5 2.708l-5-2.708v3.717zm0-3.487',assign:'M5.616 20q-.672 0-1.144-.472T4 18.385V5.615q0-.67.472-1.143Q4.944 4 5.616 4h4.7q-.137-.766.366-1.383Q11.184 2 12 2q.835 0 1.338.617T13.685 4h4.7q.67 0 1.143.472q.472.472.472 1.144v12.769q0 .67-.472 1.143q-.472.472-1.143.472zm0-1h12.769q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5H5.616q-.231 0-.424.192T5 5.616v12.769q0 .23.192.423t.423.192M7.5 16.27h6v-1h-6zm0-3.77h9v-1h-9zm0-3.77h9v-1h-9zM12 4.443q.325 0 .538-.212t.212-.538t-.213-.537T12 2.942t-.537.213t-.213.537t.213.538t.537.212M5 19V5z'};
+function feedIcon(k){
+  /* Material Symbols Light (Apache 2.0): ice_skating, school, assignment */
   var n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg');
   v.setAttribute('viewBox','0 0 24 24');v.setAttribute('width','1.25em');v.setAttribute('height','1.25em');
   v.setAttribute('fill','currentColor');
   v.style.cssText='vertical-align:-.25em;margin-right:.3em';
-  var a=document.createElementNS(n,'path');a.setAttribute('d','M2.5 21.5v-1h4v-3h-3v-14h8v4q0 .836.499 1.517t1.342.914l2.625.725q1.114.306 1.824 1.235q.71.93.71 2.11V17.5h-3v3H18q1.442 0 2.394-.779T21.5 17.5h1q-.154 1.864-1.395 2.932T18 21.5zm2-5h13v-2.503q0-.845-.509-1.492q-.508-.647-1.331-.886l-2.625-.75q-.785-.236-1.373-.733q-.589-.497-.881-1.251H8.5q-.154 0-.27-.116q-.114-.115-.114-.269t.115-.27q.115-.114.269-.114h2.08q-.05-.281-.062-.568t-.018-.663h-2q-.154 0-.27-.116q-.114-.115-.114-.269t.115-.27q.115-.114.269-.114h2V4.5h-6zm3 4h7v-3h-7zm-3-4');a.setAttribute('fill-rule','evenodd');
+  var a=document.createElementNS(n,'path');a.setAttribute('d',FEEDICONS[k]||FEEDICONS.skate);a.setAttribute('fill-rule','evenodd');
   v.appendChild(a);return v;
 }
 function feedEvents(dk){
@@ -1897,7 +1891,11 @@ function feedEvents(dk){
   var kids=[];try{kids=cfgItem().children}catch(e){}
   Object.keys(q.children).forEach(function(n){
     var kn=n;kids.forEach(function(k){if(k.name.toLowerCase()===n.toLowerCase())kn=k.name});
-    q.children[n].forEach(function(x){if(x.d===dk)o.push({id:'cal:'+x.id,kind:'event',ro:1,child:kn,title:x.title,time:x.t||'',place:x.place||'',date:x.d,_te:x.te||''})})});
+    q.children[n].forEach(function(x){if(x.d===dk)o.push({id:'cal:'+x.id,kind:'event',ro:1,ico:'skate',child:kn,title:x.title,time:x.t||'',place:x.place||'',date:x.d,_te:x.te||''})})});
+  var sr=schoolRaw();
+  if(sr&&sr.children)Object.keys(sr.children).forEach(function(n){
+    var kn=n;kids.forEach(function(k){if(k.name.toLowerCase()===n.toLowerCase())kn=k.name});
+    sr.children[n].forEach(function(x){if(x.d===dk)o.push({id:'sch:'+x.id,kind:'event',ro:1,nopush:1,ico:x.type==='a'?'assign':'school',child:kn,title:x.title,time:x.t||'',place:x.course||'',date:x.d})})});
   return o;
 }
 var calFeedLoading=false;
@@ -1932,6 +1930,7 @@ function loadSchool(fresh){
       else{j.at=Date.now();try{localStorage.setItem('bottie-school',JSON.stringify(j))}catch(e){}}
       if($('v-school').classList.contains('on'))renderSchool();
       if($('v-cal').classList.contains('on'))renderCal();
+      try{renderHome();dispRefresh()}catch(e){}
     }).catch(function(){schoolLoading=false;schoolErr='Nepavyko gauti duomenų';if($('v-school').classList.contains('on'))renderSchool()});
 }
 
@@ -2568,7 +2567,7 @@ function evCard(e,dk){
   var body=document.createElement('div');body.className='evb';
   var t=document.createElement('div');t.className='evt';
   if(e.time){var tm=document.createElement('strong');tm.textContent=e.time+' ';t.appendChild(tm)}
-  if(e.ro)t.appendChild(feedIcon());
+  if(e.ro)t.appendChild(feedIcon(e.ico));
   t.appendChild(document.createTextNode(e.title));if(done)t.style.textDecoration='line-through';
   var m=document.createElement('div');m.className='meta';
   m.textContent=[e.child,e.place,e._te?'iki '+e._te:'',e.weekly?'kas savaitę':''].filter(Boolean).join(' · ')+(done?' · ✓ '+done:'');
@@ -2813,7 +2812,7 @@ function dEv(e,dk,compact){
   r.style.display='flex';r.style.alignItems='center';r.style.gap='10px';
   var done=e.acks&&e.acks[dk],miss=missed(e,dk);if(miss)r.classList.add('missed');
   var bx=document.createElement('div');bx.style.flex='1';
-  var a=document.createElement('div');a.textContent=(e.time?e.time+' ':'')+e.title;if(e.ro)a.insertBefore(feedIcon(),a.firstChild);if(done)a.style.textDecoration='line-through';
+  var a=document.createElement('div');a.textContent=(e.time?e.time+' ':'')+e.title;if(e.ro)a.insertBefore(feedIcon(e.ico),a.firstChild);if(done)a.style.textDecoration='line-through';
   var b=document.createElement('div');b.className='meta';
   b.textContent=[e.child,e.place].filter(Boolean).join(' · ')+(done?' · ✓ '+done:(miss?' · ⚠ Praleista':(compact||e.ro?'':' · spausk, kad pažymėtum')));
   bx.appendChild(a);bx.appendChild(b);
@@ -3444,7 +3443,7 @@ function pushWanted(){
   for(var fi=0;fi<29;fi++){
     var fd=new Date(d0);fd.setDate(fd.getDate()+fi);
     feedEvents(dkey(fd)).forEach(function(e){
-      if(!e.time)return;
+      if(!e.time||e.nopush)return;
       var tp=e.time.split(':'),at=new Date(fd.getFullYear(),fd.getMonth(),fd.getDate(),+tp[0]||0,+tp[1]||0).getTime();
       var pre=at-15*60000,fire=pre>now+30000?pre:at;
       if(at>now+30000&&at<lim)out.push({k:'f:'+e.id+':'+fi,at:fire,t:'Bottie'+(e.child?' · '+e.child:''),b:e.time+' '+e.title});
