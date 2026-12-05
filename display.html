@@ -58,7 +58,7 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .si.on svg{stroke:var(--ok)}
 #s-car .si .k{font-size:1.9vh;color:var(--muted);font-weight:700;line-height:1.1}
 #s-car .si .v{font-size:3vh;font-weight:800;line-height:1.1}
-#s-car .wsg{position:absolute;left:var(--gx,0px);top:var(--gy,0px);width:var(--gw,100%);height:var(--gh,100%);pointer-events:none;opacity:0;clip-path:polygon(23% 31%,31% 22%,40% 12%,50% 7%,62% 4%,69% 5%,64% 15%,61% 25%,59% 31%,45% 33%,30% 33%);-webkit-clip-path:polygon(23% 31%,31% 22%,40% 12%,50% 7%,62% 4%,69% 5%,64% 15%,61% 25%,59% 31%,45% 33%,30% 33%);background:linear-gradient(to top,rgba(255,55,40,.85) 67%,rgba(255,55,40,.42) 80%,rgba(255,55,40,0) 97%);filter:blur(.3vh);z-index:1}
+#s-car .wsg{position:absolute;left:var(--gx,0px);top:var(--gy,0px);width:var(--gw,100%);height:var(--gh,100%);pointer-events:none;opacity:0;clip-path:polygon(25% 31%,33% 22%,42% 12%,50% 5%,60% 2%,68% 2%,66% 10%,62% 22%,58% 30%,48% 32%,35% 32%);-webkit-clip-path:polygon(25% 31%,33% 22%,42% 12%,50% 5%,60% 2%,68% 2%,66% 10%,62% 22%,58% 30%,48% 32%,35% 32%);background:linear-gradient(to top,rgba(255,55,40,.85) 67%,rgba(255,55,40,.42) 80%,rgba(255,55,40,0) 97%);filter:blur(.3vh);z-index:1}
 #s-car .wsg.h{clip-path:none;-webkit-clip-path:none;background:radial-gradient(ellipse 24% 22% at 46% 27%,rgba(255,60,45,.5),rgba(255,60,45,0) 100%);filter:blur(2vh);z-index:0}
 #s-car .carimg.heat .wsg{animation:wspulse 4.2s ease-in-out infinite}
 #s-car .carimg.heat .wsg.h{animation:wspulseh 4.2s ease-in-out infinite}
@@ -97,12 +97,12 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .map .cap svg{width:3vh;height:3vh;flex:none;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #s-car .map .cap small{color:var(--muted);font-weight:700;font-size:1.9vh;margin-left:auto}
 #s-car .map .att{position:absolute;right:.6vw;top:.4vh;font-size:1.3vh;color:var(--muted);opacity:.8}
-#s-car .carimg{position:relative;height:70%;margin-top:1vh;margin-bottom:6vh;aspect-ratio:1100/483;max-width:56%}
+#s-car .carimg{position:relative;height:70%;margin-top:1vh;margin-bottom:6vh;aspect-ratio:1100/457;max-width:56%}
 #s-car .carimg img{position:relative;height:100%;width:100%;object-fit:contain;display:block;}
 #s-car .carimg .shd{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #s-car .carimg .gnd{position:absolute;left:12%;right:8%;bottom:2%;height:14%;border-radius:50%;background:none;filter:blur(.9vh)}
 #s-car .carimg .gnd.chg{background:radial-gradient(closest-side,color-mix(in srgb,var(--ok) 32%,transparent),transparent);animation:cglow 2.2s ease-in-out infinite}
-#s-car .carimg .port{position:absolute;left:104%;top:34%;width:5vh;height:5vh;margin:-2.5vh 0 0 -2.5vh;color:var(--sun);filter:drop-shadow(0 0 1.2vh currentColor);z-index:2}
+#s-car .carimg .port{position:absolute;left:104%;top:30%;width:5vh;height:5vh;margin:-2.5vh 0 0 -2.5vh;color:var(--sun);filter:drop-shadow(0 0 1.2vh currentColor);z-index:2}
 #s-car .carimg .port svg{width:100%;height:100%;fill:currentColor;stroke:none;display:block}
 #s-car .carimg .port.chg{color:var(--ok);animation:bpulse 1.4s ease-in-out infinite}
 @keyframes bpulse{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
@@ -350,7 +350,7 @@ function buildCar(){
     lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
     bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
     lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v19M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
+    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v21M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
     dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8v-3.8a4 4 0 0 1 4-4h5.8" stroke-dasharray="1.8 2.4"/></svg>',
     gauge:'<svg viewBox="0 0 24 24"><path d="M3.5 18a9.5 9.5 0 1 1 17 0M12 14l4-5"/></svg>'
   };
@@ -490,7 +490,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v19');return}
+  if(DEMO){note('Demo-data · v21');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -511,7 +511,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v19 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v21 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
@@ -543,6 +543,7 @@ var SS={on:false,last:Date.now(),idle:10,raf:0,block:0};
   var m=location.search.match(/[?&]ss=([^&]+)/);
   if(m){if(m[1]==='off')SS.idle=0;else if(m[1]==='now')SS.idle=-1;else if(+m[1]>0)SS.idle=+m[1]}
   if(window.SS_IDLE!=null)SS.idle=window.SS_IDLE;
+  if(EMB)SS.idle=0;
   document.addEventListener('click',function(e){if(Date.now()<SS.block){e.stopPropagation();e.preventDefault()}},true);
   ['pointerdown','touchstart','mousemove','keydown'].forEach(function(n){document.addEventListener(n,function(){if(SS.on)return;SS.last=Date.now()},{passive:true,capture:true})});
   setInterval(function(){if(!SS.on&&SS.idle>0&&Date.now()-SS.last>SS.idle*60000)ssStart()},5000);
