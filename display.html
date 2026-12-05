@@ -391,7 +391,7 @@ function buildCar(){
     lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
     bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
     lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v31M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
+    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v32M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
     seat:'<svg viewBox="0 0 24 24"><path d="M7.5 3.5h3.2a1.6 1.6 0 0 1 1.6 1.5l.7 7.5H18a2 2 0 0 1 2 2V18H9a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M9 21h10"/></svg>',
     back:'<svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg>',
     dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8v-3.8a4 4 0 0 1 4-4h5.8" stroke-dasharray="1.8 2.4"/></svg>',
@@ -435,20 +435,26 @@ function wireCar(c,tl){
   var hs=document.querySelectorAll('#s-car .hs');
   for(var q=0;q<hs.length;q++)hs[q].addEventListener('click',function(){
     var h=this.getAttribute('data-h'),st=seatState();
-    var hh=+h,l=((st[hh]||0)+1)%4;st[hh]=l;
+    var hh=+h,prev=st[hh]||0,l=(prev+1)%4;st[hh]=l;var btn=this;
     this.className='hs seatb l'+l;
     var txt=['išjungta','1 lygis','2 lygis','3 lygis'][l];
+    var glow=function(on){D.heat=on;var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on)};
+    if(l>0)glow(true);
     if(DEMO){toast('Sėdynė: '+txt+' (demo)');return}
-    seatSend('s'+hh,function(){sendCmd('seat_heat',{heater:hh,level:l},'Sėdynė: '+txt)})});
+    var back=function(){st[hh]=prev;btn.className='hs seatb l'+prev;if(prev===0&&!Object.keys(st).some(function(k){return st[k]}))glow(false)};
+    seatSend('s'+hh,function(){
+      var go=function(){return sendCmd('seat_heat',{heater:hh,level:l},'Sėdynė: '+txt).then(function(ok){if(!ok)back()})};
+      if(l>0&&!D.climSent){sendCmd('climate_on',null,'Klimatas įjungtas').then(function(ok){if(!ok){back();return}D.climSent=true;setTimeout(go,1500)})}
+      else go()})});
   var b=document.querySelectorAll('#s-car .abtn');
   for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){
     var a=this.getAttribute('data-a'),el=this;
     if(el.classList.contains('dis')){toast('Kabelis neprijungtas');return}
     if(a==='seat'){swapView('seats');return}
     if(a==='back'){swapView('');return}
-    if(a==='clim'){var on=!el.classList.contains('on');el.classList.toggle('on',on);D.heat=on;var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on);
+    if(a==='clim'){var on=!el.classList.contains('on');el.classList.toggle('on',on);D.heat=on;D.climSent=on;if(!on)D.seat=null;var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on);
       if(DEMO){toast('Klimatas '+(on?'įjungtas':'išjungtas')+' (demo)');return}
-      sendCmd(on?'climate_on':'climate_off',null,'Klimatas '+(on?'įjungtas':'išjungtas')).then(function(ok){if(!ok){el.classList.toggle('on',!on);D.heat=!on;if(ci)ci.classList.toggle('heat',!on)}});return}
+      sendCmd(on?'climate_on':'climate_off',null,'Klimatas '+(on?'įjungtas':'išjungtas')).then(function(ok){if(!ok){el.classList.toggle('on',!on);D.heat=!on;D.climSent=!on;if(ci)ci.classList.toggle('heat',!on)}});return}
     if(a==='chg'){var go=!c.charging;
       sendCmd(go?'charge_start':'charge_stop',null,go?'Įkrovimas pradėtas':'Įkrovimas sustabdytas').then(function(ok){if(ok){c.charging=go;buildCar()}});return}
     if(a==='lck'&&tl){var un=!!tl.ok;
@@ -554,7 +560,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v31');return}
+  if(DEMO){note('Demo-data · v32');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -575,7 +581,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v31 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v32 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
