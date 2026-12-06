@@ -215,6 +215,8 @@ var CFG={secondsPerSlide:14};
 var D={price:{hours:null,lastH:null,kwhToday:null,costToday:null},car:null,locks:null};
 var DEMO=/[?&]demo=1/.test(location.search);
 D.heat=/[?&]heat=1/.test(location.search);
+function saveCl(){D.cmdAt=Date.now();try{localStorage.setItem('disp-cl',JSON.stringify({h:D.heat?1:0,s:D.seat||null,t:Date.now()}))}catch(e){}}
+(function(){if(D.heat)return;try{var o=JSON.parse(localStorage.getItem('disp-cl')||'null');if(o&&Date.now()-o.t<45*60000){D.heat=!!o.h;D.climSent=!!o.h;if(o.h&&o.s)D.seat=o.s;D.cmdAt=o.t}}catch(e){}})();
 if(DEMO){
   D.price.hours=[62,58,55,52,54,60,78,105,128,112,96,88,82,79,84,95,118,146,152,134,110,92,78,68];
   D.price.kwhToday=14.2;D.price.costToday=18.9;D.price.lastH=0.8;
@@ -317,6 +319,34 @@ function carSvg(c){
   s+=wheel(285)+wheel(715);
   return s+'</svg>';
 }
+// Tar bort gatunamn (tunna mörka streck) ur ljusa kartrutor: morfologisk "closing" (max-filter, sedan min-filter)
+function tileErr(im){if(!im.dataset.r){im.dataset.r='1';im.removeAttribute('crossorigin');im.onload=null;im.src=im.dataset.u+'?c=1'}else im.style.display='none'}
+function lblClean(im){
+  if(im.dataset.c)return;im.dataset.c='1';
+  try{
+    var w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return;
+    var cv=document.createElement('canvas');cv.width=w;cv.height=h;var cx=cv.getContext('2d');cx.drawImage(im,0,0);
+    var id=cx.getImageData(0,0,w,h),d=id.data,R=2;
+    var A=new Uint8ClampedArray(d.length),B=new Uint8ClampedArray(d.length);
+    function pass(src,dst,horiz,mx){
+      for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+        var o=(y*w+x)*4;
+        for(var c=0;c<3;c++){
+          var v=mx?0:255;
+          for(var k=-R;k<=R;k++){
+            var xx=horiz?x+k:x,yy=horiz?y:y+k;
+            if(xx<0||yy<0||xx>=w||yy>=h)continue;
+            var t=src[(yy*w+xx)*4+c];if(mx?t>v:t<v)v=t}
+          dst[o+c]=v}
+        dst[o+3]=255}
+    }
+    pass(d,A,true,true);pass(A,B,false,true);   // dilate
+    pass(B,A,true,false);pass(A,B,false,false); // erode
+    for(var i=0;i<d.length;i+=4){d[i]=B[i];d[i+1]=B[i+1];d[i+2]=B[i+2]}
+    cx.putImageData(id,0,0);
+    im.src=cv.toDataURL('image/png');
+  }catch(e){}
+}
 function fakeMap(dark){
   var bg=dark?'#16233d':'#d3e2d8',road=dark?'#2a3b5e':'#ffffff',road2=dark?'#223250':'#f6f8f4',water=dark?'#14335a':'#bfdcee',park=dark?'#17382f':'#cfe7cf',bld=dark?'#1d2c4a':'#c6d7cc',edge=dark?'#34486f':'#b7c9bd';
   var P=function(d,w,c){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'};
@@ -375,7 +405,7 @@ function mapHtml(c){
   var tx=Math.floor(x),ty=Math.floor(y),fx=x-tx,fy=y-ty;
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
   var t='';
-  for(var j=-1;j<=1;j++)for(var i=-3;i<=2;i++)t+='<img alt="" src="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/'+(dark?'World_Dark_Gray_Base':'World_Light_Gray_Base')+'/MapServer/tile/'+z+'/'+(ty+j)+'/'+(tx+i)+'" onerror="this.style.display=\'none\'">';
+  for(var j=-1;j<=1;j++)for(var i=-3;i<=2;i++){var u='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/'+(dark?'World_Dark_Gray_Base':'World_Light_Gray_Base')+'/MapServer/tile/'+z+'/'+(ty+j)+'/'+(tx+i);t+='<img alt="" data-u="'+u+'" src="'+u+'"'+(dark?' onerror="this.style.display=\'none\'"':' crossorigin="anonymous" onload="lblClean(this)" onerror="tileErr(this)"')+'>'}
   var off='transform:scale('+S+') translate('+(-(fx*256+768))+'px,'+(-(fy*256+256))+'px)';
   var pm=parkedMs(c),ago=pm>=300000?'<small>'+fmtDur(pm)+'</small>':'';
   return {band:'<div class="hmap"'+(PD.my!=null?' style="--my:'+PD.my+'px"':'')+'>'+fakeMap(dark)+'<div class="tiles" style="'+off+'">'+t+'</div><div class="mk"></div><div class="att">Kartor © Esri</div></div>',
@@ -391,7 +421,7 @@ function buildCar(){
     lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
     bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
     lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v36M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
+    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v38M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
     seat:'<svg viewBox="0 0 24 24"><path d="M7.5 3.5h3.2a1.6 1.6 0 0 1 1.6 1.5l.7 7.5H18a2 2 0 0 1 2 2V18H9a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M9 21h10"/></svg>',
     back:'<svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg>',
     dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8v-3.8a4 4 0 0 1 4-4h5.8" stroke-dasharray="1.8 2.4"/></svg>',
@@ -438,8 +468,8 @@ function wireCar(c,tl){
     var hh=+h,prev=st[hh]||0,l=(prev+1)%4;st[hh]=l;var btn=this;
     this.className='hs seatb l'+l;
     var txt=['išjungta','1 lygis','2 lygis','3 lygis'][l];
-    var glow=function(on){D.heat=on;var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on)};
-    if(l>0)glow(true);
+    var glow=function(on){D.heat=on;var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on);saveCl()};
+    if(l>0)glow(true);else saveCl();
     if(DEMO){toast('Sėdynė: '+txt+' (demo)');return}
     var back=function(){st[hh]=prev;btn.className='hs seatb l'+prev;if(prev===0&&!Object.keys(st).some(function(k){return st[k]}))glow(false)};
     seatSend('s'+hh,function(){
@@ -452,7 +482,7 @@ function wireCar(c,tl){
     if(el.classList.contains('dis')){toast('Kabelis neprijungtas');return}
     if(a==='seat'){swapView('seats');return}
     if(a==='back'){swapView('');return}
-    if(a==='clim'){var on=!el.classList.contains('on');el.classList.toggle('on',on);D.heat=on;D.climSent=on;if(!on)D.seat=null;var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on);
+    if(a==='clim'){var on=!el.classList.contains('on');el.classList.toggle('on',on);D.heat=on;D.climSent=on;if(!on)D.seat=null;saveCl();var ci=document.querySelector('#s-car .carimg');if(ci)ci.classList.toggle('heat',on);
       if(DEMO){toast('Klimatas '+(on?'įjungtas':'išjungtas')+' (demo)');return}
       sendCmd(on?'climate_on':'climate_off',null,'Klimatas '+(on?'įjungtas':'išjungtas')).then(function(ok){if(!ok){el.classList.toggle('on',!on);D.heat=!on;D.climSent=!on;if(ci)ci.classList.toggle('heat',!on)}});return}
     if(a==='chg'){var go=!c.charging;
@@ -560,7 +590,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v36');return}
+  if(DEMO){note('Demo-data · v38');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -581,11 +611,16 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v36 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v38 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
-      D.car=(k&&k.soc!=null)?{soc:Math.round(k.soc),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,limit:k.limit!=null?Math.round(k.limit):null,plugged:!!k.plugged,lat:k.lat!=null?+k.lat:null,lon:k.lon!=null?+k.lon:null,place:(k.place==='Hemma'?'Namie':(k.place||'')),name:k.name||'',power:k.power!=null?+k.power:null,kwh:k.kwh!=null?+k.kwh:null,since:k.since!=null?+k.since:null,posAge:j.age}:null;
+      D.car=(k&&k.soc!=null)?{soc:Math.floor(k.soc+1e-6),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,limit:k.limit!=null?Math.round(k.limit):null,plugged:!!k.plugged,lat:k.lat!=null?+k.lat:null,lon:k.lon!=null?+k.lon:null,place:(k.place==='Hemma'?'Namie':(k.place||'')),name:k.name||'',power:k.power!=null?+k.power:null,kwh:k.kwh!=null?+k.kwh:null,since:k.since!=null?+k.since:null,posAge:j.age}:null;
+      if(k&&(!D.cmdAt||Date.now()-D.cmdAt>150000)){
+        if(k.climate!=null){D.heat=(k.climate===true||k.climate==='on'||k.climate==='heat_cool'||k.climate==='heat'||k.climate==='cool'||k.climate==='auto');D.climSent=D.heat;if(!D.heat)D.seat=null}
+        if(k.seatL!=null||k.seatR!=null){var sl={off:0,low:1,medium:2,high:3};function lv(v){return v==null?0:(sl[v]!=null?sl[v]:Math.max(0,Math.min(3,+v||0)))}
+          var ss=seatState();if(k.seatL!=null)ss[0]=lv(k.seatL);if(k.seatR!=null)ss[1]=lv(k.seatR)}
+      }
       D.locks=(h.locks&&h.locks.length)?h.locks.map(function(l){return{n:l.n,ok:!!l.locked,door:l.door,bat:l.bat}}):null;
     }
     if(cur===1)buildCar();
