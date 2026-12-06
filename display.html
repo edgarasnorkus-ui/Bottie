@@ -95,18 +95,17 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .abtn.on{border-color:var(--ok)}#s-car .abtn.on svg{stroke:var(--ok)}
 #s-car .abtn.dis{opacity:.45}
 #s-car .si .v{white-space:nowrap}
-#s-car button.si{justify-self:center;font:inherit;color:inherit;text-align:left;cursor:pointer;background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:2.2vh;padding:.9vh 1.2vw;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .3s}
-#s-car button.si:active{transform:scale(.96)}
-#s-car button.si.on{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
-#s-car button.si.dis{opacity:.55}
-#s-car .hero .cpop,#s-car .hero.hm>.cpop{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .45s ease}
-#s-car .hero .cpop.open{opacity:1;pointer-events:auto}
-#s-car .cpop .cp{display:flex;flex-direction:column;gap:1.4vh;align-items:stretch;min-width:26vw;transform:translateY(1.2vh) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-#s-car .cpop.open .cp{transform:none}
-#s-car .cpop .cpt{text-align:center;font-weight:800;font-size:2.4vh;color:var(--muted);margin-bottom:.4vh}
-#s-car .cpop .abtn{justify-content:center;font-size:2.6vh;padding:1.6vh 2vw}
-#s-car .cpop .abtn svg{width:3.6vh;height:3.6vh}
-@media (max-aspect-ratio:1/1){#s-car .cpop .cp{min-width:72vw}#s-car .cpop .abtn{padding:1.5vh 4vw;font-size:2.4vh}}
+#s-car .si button.sib{display:flex;align-items:center;justify-content:center;flex:none;padding:.9vh;border-radius:50%;cursor:pointer;background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .3s}
+#s-car .si button.sib:active{transform:scale(.9)}
+#s-car .si.on button.sib{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+#s-car .si button.sib.dis{opacity:.5}
+#s-car .cpop{position:absolute;inset:0;z-index:6;pointer-events:none}
+#s-car .cpop .cp{position:absolute;left:1.2vw;top:0;bottom:0;height:max-content;margin:auto 0;display:flex;flex-direction:column;gap:1.1vh;width:19vw;padding:1.6vh 1.2vw;border-radius:2.6vh;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 1.2vh 4vh rgba(0,0,0,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transform:translateX(-1.2vw) scale(.97);pointer-events:none;transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+#s-car .cpop.open .cp{opacity:1;transform:none;pointer-events:auto}
+#s-car .cpop .cpt{text-align:center;font-weight:800;font-size:1.9vh;color:var(--muted)}
+#s-car .cpop .abtn{justify-content:center;font-size:2.1vh;padding:1.1vh 1vw}
+#s-car .cpop .abtn svg{width:3vh;height:3vh}
+@media (max-aspect-ratio:1/1){#s-car .cpop .cp{left:50%;top:auto;bottom:0;margin:0;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:1.2vh 2.5vw;gap:.9vh 2vw;max-width:94%;transform:translateX(-50%) translateY(1vh) scale(.97)}#s-car .cpop.open .cp{transform:translateX(-50%)}#s-car .cpop .cpt{width:100%}#s-car .cpop .abtn{padding:.9vh 3vw;font-size:1.9vh}#s-car .cpop .abtn svg{width:2.6vh;height:2.6vh}}
 .toast{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:rgba(20,24,40,.92);color:#fff;padding:1.2vh 2vw;border-radius:99px;font-size:2.2vh;font-weight:700;z-index:99;transition:opacity .5s}
 #s-car .carwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 #s-car .hero.hm{position:relative;padding-bottom:3.6vh}
@@ -147,7 +146,7 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .carwrap .carimg>svg,#s-car .carwrap>svg{height:100%;width:92%;overflow:visible}
 #s-car .brow{display:flex;align-items:center;gap:1.4vw}
 #s-car .brow .p{font-size:3vh;font-weight:800;min-width:7.5vw;display:flex;align-items:center;gap:.6vw}
-#s-car .brow .p .kwh{font-size:2.1vh;font-weight:700;color:var(--muted);margin-left:.5vw;white-space:nowrap}
+#s-car .brow .p .kwh{font-size:1.65vh;font-weight:700;color:var(--muted);margin-left:.5vw;white-space:nowrap}
 #s-car .brow .p svg{width:2.9vh;height:2.9vh;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #s-car .brow .r{font-size:3vh;font-weight:800;min-width:9.5vw;text-align:right;display:flex;align-items:center;gap:.6vw;justify-content:flex-end;white-space:nowrap}
 #s-car .brow .r svg{width:2.9vh;height:2.9vh;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -188,7 +187,7 @@ html.emb #dots{margin-bottom:1vh}
 #s-car .hero .nm{font-size:3.6vh}
 #s-car .srow{grid-template-columns:repeat(2,1fr)!important;gap:1.2vh 3vw}
 #s-car .si{gap:2vw;justify-content:flex-start;padding-left:3vw}
-#s-car button.si{padding:.6vh 2.5vw .6vh 3vw;border-radius:1.8vh}
+#s-car .si button.sib{padding:.7vh}
 #s-car .si .v{white-space:nowrap}
 #s-car .brow .p{white-space:nowrap}
 #s-car .brow .p .eta{display:none}
@@ -196,7 +195,7 @@ html.emb #dots{margin-bottom:1vh}
 #s-car .si .k{font-size:1.4vh}#s-car .si .v{font-size:2.05vh}
 #s-car .carwrap{flex-direction:column;justify-content:center;gap:1.2vh}
 #s-car .carimg{width:78%;max-width:78%;height:auto;margin-top:0;margin-bottom:0}
-#s-car .brow .p .kwh{font-size:1.8vh}
+#s-car .brow .p .kwh{font-size:1.45vh}
 #s-car .carimg .port{width:3.2vh;height:3.2vh;margin:-1.6vh 0 0 -1.6vh}
 #s-car .acts{position:static;transform:none;height:auto;margin:0;flex-direction:row;flex-wrap:wrap;justify-content:center;order:2;gap:.7vh 2vw}
 #s-car .abtn{font-size:1.9vh;padding:.9vh 3.4vw;gap:1.4vw}
@@ -439,8 +438,10 @@ function buildCar(){
     lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
     bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
     lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v42M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
+    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v45M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
     seat:'<svg viewBox="0 0 24 24"><path d="M7.5 3.5h3.2a1.6 1.6 0 0 1 1.6 1.5l.7 7.5H18a2 2 0 0 1 2 2V18H9a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M9 21h10"/></svg>',
+    air:'<svg viewBox="0 0 24 24"><path d="M3 9h9a2.5 2.5 0 1 0-2.5-2.5M3 13h14a2.5 2.5 0 1 1-2.5 2.5M3 17h6"/></svg>',
+    car:'<svg viewBox="0 0 24 24"><path d="M3 15.5v-3c0-.8.5-1.4 1.3-1.6L8 9.8l2-3A2 2 0 0 1 11.7 6h2.6a2 2 0 0 1 1.6.8l2.2 3 1.9.5c.7.2 1.2.8 1.2 1.6v3.6h-2"/><path d="M7 15.5h8"/><circle cx="5.8" cy="15.8" r="1.9"/><circle cx="16.8" cy="15.8" r="1.9"/><path d="M8 9.8h10.3"/></svg>',
     defr:'<svg viewBox="0 0 24 24"><path d="M3.5 19L6 7.5A2 2 0 0 1 8 6h8a2 2 0 0 1 2 1.5l2.5 11.5z"/><path d="M9 15c-1-1 1-2 0-3s1-2 0-3M12 15c-1-1 1-2 0-3s1-2 0-3M15 15c-1-1 1-2 0-3s1-2 0-3"/></svg>',
     back:'<svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg>',
     dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8v-3.8a4 4 0 0 1 4-4h5.8" stroke-dasharray="1.8 2.4"/></svg>',
@@ -449,16 +450,16 @@ function buildCar(){
   var hasPos=c.lat!=null&&c.lon!=null&&isFinite(c.lat)&&isFinite(c.lon);
   var M=hasPos?mapHtml(c):null;
   var abtn=function(ic,t,id,on,dis){return '<button class="abtn'+(on?' on':'')+(dis?' dis':'')+'" data-a="'+id+'">'+I[ic]+'<span>'+t+'</span></button>'};
-  var cpop='<div class="cpop'+(D.cpop?' open':'')+'" id="cpop"><div class="cp"><div class="cpt">Klimato kontrolė</div>'+abtn('fan','Salonas','clim',!!D.heat)+abtn('seat','Sėdynės','seat',false)+abtn('defr','Atitirpdyti','defr',!!D.defrost)+'</div></div>';
+  var cpop='<div class="cpop'+(D.cpop?' open':'')+'" id="cpop"><div class="cp"><div class="cpt">Klimato kontrolė</div>'+abtn('car','Salonas','clim',!!D.heat)+abtn('seat','Sėdynės','seat',false)+abtn('defr','Atitirpdyti','defr',!!D.defrost)+'</div></div>';
   var batIc=function(v){return '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/><rect x="4" y="9" width="'+(13*Math.max(0,Math.min(100,v))/100).toFixed(2)+'" height="6" rx="1" fill="currentColor" stroke="none"/></svg>'};
-  var si=function(ic,k,v,on,act,dis){var inner=I[ic]+'<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';return act?'<button class="si sib'+(on?' on':'')+(dis?' dis':'')+'" data-a="'+act+'">'+inner+'</button>':'<div class="si'+(on?' on':'')+'">'+inner+'</div>'};
+  var si=function(ic,k,v,on,act,dis){var txt='<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';return '<div class="si'+(on?' on':'')+'">'+(act?'<button class="sib'+(dis?' dis':'')+'" data-a="'+act+'">'+I[ic]+'</button>':I[ic])+txt+'</div>'};
   $('s-car').innerHTML=
    '<div class="card hero'+(hasPos?' hm':'')+'">'+(hasPos?M.band+M.chip:'')+'<div class="nm">'+esc(c.name||'Pūkė')+'</div>'+(c.odo!=null?'<div class="odo">'+Math.round(c.odo).toLocaleString('sv-SE')+' km</div>':'')+
    '<div class="srow" style="grid-template-columns:repeat('+(tl?4:3)+',1fr)">'+si('plug','Kabelis',c.plugged?'Prijungtas':'Neprijungtas',c.plugged,'port')+si('bolt','Įkrovimas',c.charging?'Kraunasi'+(c.power?' · '+(Math.round(c.power*10)/10).toString().replace('.',',')+' kW':''):'Nekraunama',c.charging,'chg',!c.plugged)+si('lim','Įkrovimo riba',c.limit!=null?'<span id="limv">'+c.limit+'</span> %':'–',false)+(tl?si('lock','Spyna',tl.ok?'Užrakinta':'Atrakinta',tl.ok,'lck'):'')+'</div>'+
-   (D.view==='seats'?seatsHtml():'<div class="carwrap"><div class="acts'+(D.animIn?' in':'')+'">'+abtn('fan','Klimato kontrolė','cc',!!D.heat)+'</div><div class="carimg'+(D.heat?' heat':'')+(D.animIn?' in':'')+'"><div class="gnd'+(c.charging?' chg':'')+'"></div><img src="car.png" alt="" onerror="this.parentNode.parentNode.innerHTML=carSvg(D.car)"><div class="wsg h"></div><div class="wsg"></div>'+((c.plugged||c.charging)?'<i class="port'+(c.charging?' chg':'')+'"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5z"/></svg></i>':'')+'</div></div>')+
+   (D.view==='seats'?seatsHtml():'<div class="carwrap"><div class="acts'+(D.animIn?' in':'')+'">'+abtn('air','Klimato kontrolė','cc',!!D.heat)+cpop+'</div><div class="carimg'+(D.heat?' heat':'')+(D.animIn?' in':'')+'"><div class="gnd'+(c.charging?' chg':'')+'"></div><img src="car.png" alt="" onerror="this.parentNode.parentNode.innerHTML=carSvg(D.car)"><div class="wsg h"></div><div class="wsg"></div>'+((c.plugged||c.charging)?'<i class="port'+(c.charging?' chg':'')+'"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5z"/></svg></i>':'')+'</div></div>')+
    '<div class="brow"><div class="p" style="color:'+(c.soc<20&&!c.charging?'var(--bad)':c.charging?'var(--ok)':'var(--ink)')+'">'+batIc(c.soc)+c.soc+' %'+(c.kwh?'<small class="kwh">'+(Math.round(c.kwh*10)/10).toString().replace('.',',')+' kWh</small>':'')+((c.charging&&c.eta>0)?'<small class="kwh eta">· '+fmtEta(c.eta)+'</small>':'')+'</div>'+
    '<div class="track" id="trk"><div class="f'+(c.charging?' chg':'')+'" style="width:'+Math.max(2,c.soc)+'%;background-size:'+(10000/Math.max(2,c.soc))+'% 100%"></div>'+(c.limit!=null?'<div class="lim" style="left:calc('+c.limit+'% - .25vh)"></div>':'')+'</div>'+
-   '<div class="r">'+I.dist+c.range+' km</div></div>'+cpop+'</div>'+
+   '<div class="r">'+I.dist+c.range+' km</div></div>'+'</div>'+
    '<div class="card st"><div class="lab">Likęs atstumas</div><div class="v">'+c.range+'<small>km</small></div></div>'+
    '<div class="card st"><div class="lab">Pigiausios valandos</div><div class="v" style="font-size:3.4vh">'+cheapHours()+'</div></div>';
   wireCar(c,tl);
@@ -496,8 +497,7 @@ function wireCar(c,tl){
       var go=function(){return sendCmd('seat_heat',{heater:hh,level:l},'Sėdynė: '+txt).then(function(ok){if(!ok)back()})};
       if(l>0&&!D.climSent){sendCmd('climate_on',null,'Klimatas įjungtas').then(function(ok){if(!ok){back();return}D.climSent=true;setTimeout(go,1500)})}
       else go()})});
-  var pp=document.getElementById('cpop');if(pp)pp.addEventListener('click',function(e){if(e.target===pp){D.cpop=false;pp.classList.remove('open')}});
-  var syncCc=function(){var q=document.querySelector('#s-car .abtn[data-a=cc]');if(q)q.classList.toggle('on',!!D.heat)};
+    var syncCc=function(){var q=document.querySelector('#s-car .abtn[data-a=cc]');if(q)q.classList.toggle('on',!!D.heat)};
   var b=document.querySelectorAll('#s-car .abtn,#s-car .sib');
   for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){
     var a=this.getAttribute('data-a'),el=this;
@@ -585,7 +585,7 @@ function tick(){
   var ds=d.toLocaleDateString('lt-LT',{weekday:'long',day:'numeric',month:'long'});$('date').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
   if(!paused){var f=Math.min(1,(Date.now()-t0)/(CFG.secondsPerSlide*1000));$('prog').style.width=(f*100)+'%';if(f>=1)show(cur+1)}
 }
-document.addEventListener('click',function(e){if(EMB)return;if(e.target.closest&&e.target.closest('.abtn,.sib,.cpop,#trk,.hs'))return;var x=e.clientX/innerWidth;if(x<.25)show(cur-1);else if(x>.75)show(cur+1);else{paused=!paused;$('prog').style.opacity=paused?.25:1}});
+document.addEventListener('click',function(e){if(D.cpop&&!(e.target.closest&&e.target.closest('.cp,.abtn[data-a=cc]'))){D.cpop=false;var pc=document.getElementById('cpop');if(pc)pc.classList.remove('open');return}if(EMB)return;if(e.target.closest&&e.target.closest('.abtn,.sib,.cp,#trk,.hs'))return;var x=e.clientX/innerWidth;if(x<.25)show(cur-1);else if(x>.75)show(cur+1);else{paused=!paused;$('prog').style.opacity=paused?.25:1}});
 (function(){var sx=0,sy=0,st=0;
  document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
  document.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
@@ -619,7 +619,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v42');return}
+  if(DEMO){note('Demo-data · v45');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -640,7 +640,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v42 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v45 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
