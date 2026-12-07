@@ -368,6 +368,13 @@ body.disp main{padding:10px 22px 48px}
 @media (prefers-reduced-motion:reduce){.fall{animation:none;top:8px}}
 .chead{display:flex;align-items:center;gap:10px}
 .chead .nm{font-size:1.25rem;font-weight:800}
+.chest{width:128px;flex:none;margin-left:auto;text-align:center}
+.chest svg{width:100%;display:block}
+.chest .cn{font-weight:800;font-size:1rem;margin-top:-2px}
+.chest.bump svg{animation:cbump .5s}
+@keyframes cbump{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes cdrop{0%{transform:translateY(-70px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(0) rotate(400deg);opacity:1}}
+.chest .fc{animation:cdrop .7s cubic-bezier(.4,0,.8,.6) both;transform-box:fill-box;transform-origin:center}
 .pill{margin-left:auto;background:var(--bg);border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap}
 .pbar2{height:10px;border-radius:999px;background:var(--bg);overflow:hidden;margin:6px 0 2px}
 .pbar2>i{display:block;height:100%;background:var(--sa);border-radius:999px;transition:width .4s}
@@ -432,6 +439,14 @@ body.disp main{padding:10px 22px 48px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cwd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5A2B"/><stop offset="1" stop-color="#4E2F14"/></linearGradient>
+<linearGradient id="cwl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4220"/><stop offset="1" stop-color="#3A210D"/></linearGradient>
+<linearGradient id="cfe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E7378"/><stop offset=".5" stop-color="#3D4146"/><stop offset="1" stop-color="#1F2124"/></linearGradient>
+<radialGradient id="cgd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF0A0"/><stop offset=".5" stop-color="#F2C230"/><stop offset="1" stop-color="#9A6E0C"/></radialGradient>
+<radialGradient id="cgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD84A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD84A" stop-opacity="0"/></radialGradient>
+<linearGradient id="cin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B0F06"/><stop offset="1" stop-color="#3A210D"/></linearGradient>
+</defs></svg>
 <main>
   <header>
     <svg id="logo" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Bottie"></svg>
@@ -1836,7 +1851,7 @@ function renderHome(){
   var opn=tdl.filter(function(e){return !(e.acks&&e.acks[dkT])});
   t.appendChild(tile('Šiandienos veiklos',opn.length+' liko',opn.length?((opn[0].time?opn[0].time+' ':'')+opn[0].title):(tdl.length?'Viskas atlikta!':'Nieko neplanuota'),'cal'));
   var kk=kidsList();
-  if(kk.length)t.appendChild(tile('Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' ⭐',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · ')+' šią savaitę','tasks'));
+  if(kk.length)t.appendChild(tile('Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🪙',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · ')+' šią savaitę','tasks'));
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
   t.appendChild(tile('Kitas priminimas',up?fmt(up.due):'Nėra',up?up.text.slice(0,80):'Sukurk užrašą su laiku, ir jis atsiras čia.','notes'));
   t.appendChild(tile('Užrašai',String(live().length),live().length?'Spausk, kad pamatytum visus.':'Spausk, kad parašytum pirmąjį.','notes'));
@@ -2873,7 +2888,7 @@ function renderDisp(){
       var bt=document.createElement('button');bt.type='button';bt.className='dkid';
       var a=avEl(k.name,38);if(a)bt.appendChild(a);
       var tx=document.createElement('span');tx.className='t';
-      var n1=document.createElement('span');n1.textContent=k.name+' · ⭐ '+availPts(k.name);
+      var n1=document.createElement('span');n1.textContent=k.name+' · 🪙 '+availPts(k.name);
       var n2=document.createElement('span');n2.className='m';n2.textContent='savaitė '+weekPtsOf(k.name,0)+' / '+(choreCfg().goal||20);
       tx.appendChild(n1);tx.appendChild(n2);bt.appendChild(tx);
       bt.onclick=function(ev){ev.stopPropagation();chProf=k.name;cameFromDisp=true;setView('tasks')};
@@ -3176,6 +3191,35 @@ function spentItem(child,create){
   return it||null;
 }
 function spentPts(child){var it=spentItem(child,false),s=0;if(it)it.log.forEach(function(l){s+=l.cost});return s}
+
+var LASTP={};
+function cRnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function cCoin(x,y,r,t){return '<g transform="rotate('+Math.round((cRnd(t)-.5)*50)+' '+x+' '+y+')"><ellipse cx="'+x+'" cy="'+(y+1.6)+'" rx="'+r+'" ry="'+(r*.62)+'" fill="#8A6208"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.62)+'" fill="url(#cgd)" stroke="#8A6208" stroke-width=".8"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*.62)+'" ry="'+(r*.38)+'" fill="none" stroke="#B9871A" stroke-width=".8"/></g>'}
+function chestEl(n,drop){
+  var k=Math.min(n,70),mh=12+Math.min(k,60)*.62,it=[],i,pile='';
+  for(i=0;i<k+10;i++){var x=62+cRnd(i+1)*136,d=(x-130)/70,h=Math.max(0,mh*(1-d*d)),y=106-cRnd(i+50)*h;if(i<10)y=106-cRnd(i+9)*4;it.push([x,y,i])}
+  it.sort(function(a,b){return a[1]-b[1]});
+  it.forEach(function(c){pile+=cCoin(c[0],c[1],10,c[2])});
+  var svg='<svg viewBox="0 0 260 200" role="img" aria-label="Skrynia: '+n+' monetų">'
+  +'<ellipse cx="130" cy="188" rx="100" ry="8" fill="#000" opacity=".18"/>'
+  +'<path d="M44 84 L52 20 Q130 4 208 20 L216 84 Z" fill="url(#cwl)" stroke="#2A1608" stroke-width="2"/>'
+  +'<path d="M56 78 L62 28 Q130 15 198 28 L204 78 Z" fill="url(#cin)"/>'
+  +'<path d="M44 84 L52 20 Q130 4 208 20 L216 84" fill="none" stroke="url(#cfe)" stroke-width="7"/>'
+  +'<rect x="48" y="30" width="12" height="52" fill="url(#cfe)"/><rect x="200" y="30" width="12" height="52" fill="url(#cfe)"/>'
+  +'<ellipse cx="130" cy="104" rx="100" ry="30" fill="url(#cgl)"/>'
+  +'<path d="M36 100H224V112H36Z" fill="url(#cin)"/>'+pile
+  +(drop?'<g class="fc">'+cCoin(130,70,11,5)+'</g>':'')
+  +'<path d="M30 104L230 104L224 182Q130 190 36 182Z" fill="url(#cwd)" stroke="#2A1608" stroke-width="2"/>'
+  +'<g stroke="#2A1608" stroke-width="1.2" opacity=".55"><path d="M74 106V184M100 106V186M130 106V187M160 106V186M186 106V184"/></g>'
+  +'<g stroke="#B07A3E" stroke-width=".8" opacity=".35"><path d="M60 118Q80 116 98 119M105 140Q125 138 150 141M168 124Q180 122 195 125M64 158Q85 156 100 159M140 168Q160 166 182 169"/></g>'
+  +'<rect x="30" y="102" width="200" height="12" rx="2" fill="url(#cfe)" stroke="#15171A"/><rect x="30" y="168" width="196" height="12" rx="2" fill="url(#cfe)" stroke="#15171A"/>'
+  +'<rect x="52" y="104" width="16" height="78" fill="url(#cfe)" stroke="#15171A"/><rect x="192" y="104" width="16" height="78" fill="url(#cfe)" stroke="#15171A"/>'
+  +'<g fill="#9AA0A6" stroke="#15171A" stroke-width=".6"><circle cx="60" cy="112" r="2.2"/><circle cx="60" cy="140" r="2.2"/><circle cx="60" cy="172" r="2.2"/><circle cx="200" cy="112" r="2.2"/><circle cx="200" cy="140" r="2.2"/><circle cx="200" cy="172" r="2.2"/></g>'
+  +'<path d="M114 112H146V138Q146 150 130 154Q114 150 114 138Z" fill="#D9AE2E" stroke="#6F5208" stroke-width="2"/>'
+  +'<circle cx="130" cy="130" r="4.5" fill="#2A1608"/><path d="M127.5 132H132.5L131.5 142H128.5Z" fill="#2A1608"/></svg>';
+  var w=document.createElement('div');w.className='chest';
+  w.innerHTML=svg+'<div class="cn">'+n+' 🪙</div>';
+  return w}
 function availPts(child){return totalPts(child)-spentPts(child)}
 function weekPtsOf(child,off){var it=weekItem(child,dkey(monOf(off)),false);return sumMarks(it)}
 function canFill(child){return !!person(child)&&(chEdit||(!!chProf&&chProf===child))}
@@ -3192,7 +3236,7 @@ function chartCard(kid){
   var n1=document.createElement('div');n1.className='nm';n1.textContent=kid.name;
   var n2=document.createElement('div');n2.className='meta';n2.textContent=S.e+' '+S.n;
   nm.appendChild(n1);nm.appendChild(n2);hd.appendChild(nm);
-  var pill=document.createElement('div');pill.className='pill';pill.textContent='⭐ '+availPts(kid.name);pill.title='Turimi taškai';hd.appendChild(pill);
+  var ap=availPts(kid.name),bumped=LASTP[kid.name]!=null&&ap>LASTP[kid.name];LASTP[kid.name]=ap;var pill=chestEl(ap,bumped);if(bumped)pill.classList.add('bump');pill.title='Turimos monetos';hd.appendChild(pill);
   card.appendChild(hd);
   var goal=cfg.goal||20,wp=sumMarks(wi);
   var pb=document.createElement('div');pb.className='pbar2';var pi=document.createElement('i');pi.style.width=Math.min(100,wp/goal*100)+'%';pb.appendChild(pi);card.appendChild(pb);
@@ -3212,7 +3256,7 @@ function chartCard(kid){
       var dk=dkey(d),key=dk+'|'+t.id,on=!!(wi&&wi.marks&&wi.marks[key]);
       var td=document.createElement('td'),b=document.createElement('button');b.type='button';
       b.className='cell'+(on?' on':'')+(dk>today?' fut':'');
-      if(on)b.textContent=SEASONS[seasonOf(d)].s[(d.getDate()+ti)%4];
+      if(on)b.textContent='🪙';
       b.setAttribute('aria-label',t.t+', '+dk+(on?', atlikta':''));
       b.onclick=(function(dk,key,t){return function(){
         if(dk>today){toast('Dar ne ta diena');return}
@@ -3229,11 +3273,11 @@ function chartCard(kid){
   var sh=document.createElement('div');sh.className='rshelf';
   cfg.rewards.forEach(function(rw){
     var b=document.createElement('button');b.type='button';b.className='rbtn'+(availPts(kid.name)>=rw.cost?'':' no');
-    b.textContent=(rw.e||'🎁')+' '+rw.t+' · '+rw.cost+' ⭐';
+    b.textContent=(rw.e||'🎁')+' '+rw.t+' · '+rw.cost+' 🪙';
     b.onclick=function(){
       if(!canFill(kid.name)){toast(chProf?'Tai ne tavo lentelė':'Pirmiausia pasirink savo profilį');return}
-      if(availPts(kid.name)<rw.cost){toast('Dar trūksta '+(rw.cost-availPts(kid.name))+' ⭐');return}
-      if(!confirm('Pasiimti „'+rw.t+'“ už '+rw.cost+' ⭐?'))return;
+      if(availPts(kid.name)<rw.cost){toast('Dar trūksta '+(rw.cost-availPts(kid.name))+' 🪙');return}
+      if(!confirm('Pasiimti „'+rw.t+'“ už '+rw.cost+' 🪙?'))return;
       var sp=spentItem(kid.name,true);sp.log.push({t:rw.t,e:rw.e||'',cost:rw.cost,ts:Date.now()});touch(sp);save();renderChores();renderHome();
     };
     sh.appendChild(b);
@@ -3263,7 +3307,7 @@ function choreEditor(){
   var editT=-1;
   cfg.tasks.forEach(function(t,i){
     var r=document.createElement('div');r.className='fc';
-    var a=document.createElement('span');a.textContent=(t.e||'')+' '+t.t+' · '+(t.pts||1)+' ⭐ · '+((!t['for']||t['for']==='*')?'visi':t['for']);
+    var a=document.createElement('span');a.textContent=(t.e||'')+' '+t.t+' · '+(t.pts||1)+' 🪙 · '+((!t['for']||t['for']==='*')?'visi':t['for']);
     var bx=document.createElement('span');bx.style.cssText='display:flex;gap:4px';
     var pe=document.createElement('button');pe.className='x';pe.textContent='✎';pe.setAttribute('aria-label','Keisti užduotį');
     pe.onclick=function(){editT=i;te.value=t.e||'';tt.value=t.t;tp.value=t.pts||1;tf.value=t['for']||'*';tb.textContent='Išsaugoti';tt.focus();tt.scrollIntoView({block:'center'})};
@@ -3287,7 +3331,7 @@ function choreEditor(){
   var editR=-1;
   cfg.rewards.forEach(function(t,i){
     var r=document.createElement('div');r.className='fc';
-    var a=document.createElement('span');a.textContent=(t.e||'🎁')+' '+t.t+' · '+t.cost+' ⭐';
+    var a=document.createElement('span');a.textContent=(t.e||'🎁')+' '+t.t+' · '+t.cost+' 🪙';
     var bx=document.createElement('span');bx.style.cssText='display:flex;gap:4px';
     var pe=document.createElement('button');pe.className='x';pe.textContent='✎';pe.setAttribute('aria-label','Keisti prizą');
     pe.onclick=function(){editR=i;re.value=t.e||'';rt.value=t.t;rc.value=t.cost;rb.textContent='Išsaugoti';rt.focus();rt.scrollIntoView({block:'center'})};
