@@ -3196,14 +3196,14 @@ function galDate(ts){try{var d=new Date(ts);return ['sausio','vasario','kovo','b
 function galSettings(v){
   var d=document.createElement('div');d.className='gset';d.style.cssText='margin-top:22px';
   var b=document.createElement('button');b.className='chip';b.textContent='Nustatymai';d.appendChild(b);
-  var f=document.createElement('div');f.style.display='none';f.style.marginTop='10px';
-  function inp(ph,key,type){var i=document.createElement('input');i.type=type||'text';i.placeholder=ph;i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.value=bget(key);i.style.cssText='width:100%;min-height:44px;font:inherit;padding:6px 12px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box';i.onchange=function(){bset(key,i.value.trim())};return i}
+  var f=document.createElement('div');f.style.display=GAL.setOpen?'block':'none';f.style.marginTop='10px';
+  function inp(ph,key,type){var i=document.createElement('input');i.type=type||'text';i.placeholder=ph;i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.value=bget(key);i.style.cssText='width:100%;min-height:44px;font:inherit;padding:6px 12px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box';i.oninput=function(){bset(key,i.value.trim())};return i}
   var note=document.createElement('div');note.style.cssText='color:var(--muted);font-size:.9rem';note.textContent='Galerijos nuoroda ir raktas (jei tuščia, naudojami bendri Bottie nustatymai).';
   f.appendChild(note);f.appendChild(inp('https://script.google.com/macros/s/…/exec','bottie-gal-url'));f.appendChild(inp('Galerijos raktas','bottie-gal-key','password'));
   var ok=document.createElement('button');ok.className='chip on';ok.style.marginTop='10px';ok.textContent='Įkelti iš naujo';ok.onclick=function(){GAL.items=null;GAL.err='';galLoad(true)};f.appendChild(ok);
-  b.onclick=function(){f.style.display=f.style.display==='none'?'block':'none'};
+  b.onclick=function(){GAL.setOpen=f.style.display==='none';f.style.display=GAL.setOpen?'block':'none'};
   d.appendChild(f);v.appendChild(d)}
-function renderKids(){renderKids0();var v=$('v-kids');if(v){var o=v.querySelector('.gset');if(o)o.remove();galSettings(v)}}
+function renderKids(){var ae=document.activeElement;if(ae&&ae.closest&&ae.closest('.gset'))return;renderKids0();var v=$('v-kids');if(v){var o=v.querySelector('.gset');if(o)o.remove();galSettings(v)}}
 function renderKids0(){
   var v=$('v-kids');if(!v)return;v.innerHTML='';
   var top=document.createElement('div');top.className='chips';
