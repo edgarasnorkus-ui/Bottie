@@ -3035,10 +3035,12 @@ function dispPage(n,quiet){
   DPAGE=n;
   Array.prototype.forEach.call($('dpdots').children,function(d,i){d.classList.toggle('on',i===n)});
 }
-(function(){var sx=0,sy=0,st=0,v=$('v-disp');
-  v.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
-  v.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-    if(DPAGE===0&&dx<-60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<900)dispPage(1)},{passive:true});
+(function(){var sx=0,sy=0,st=0,on=false,v=$('v-disp');
+  v.style.touchAction='pan-y';
+  v.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||(e.target.closest&&e.target.closest('button,a,input')))return;on=true;sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
+  v.addEventListener('pointercancel',function(){on=false},{passive:true});
+  v.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(DPAGE===0&&dx<-40&&Math.abs(dx)>Math.abs(dy)*1.15&&Date.now()-st<1800)dispPage(1)},{passive:true});
   window.addEventListener('message',function(e){if(e.data&&e.data.bottie==='back')dispPage(0)});
 })();
 /* Skärmsläckare över hela Bottie (planetsystemet ligger i display.html) */
