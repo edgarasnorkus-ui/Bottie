@@ -2010,6 +2010,14 @@ function renderSchool(){
   if(r.at){var f=document.createElement('div');f.className='meta';f.style.marginTop='12px';f.textContent='Atnaujinta '+hhmm(r.at);v.appendChild(f)}
 }
 function setView(v){
+  try{
+    if(v!=='disp'&&document.body.classList.contains('disp')){
+      var by=window.__exitBy||((new Error().stack||'').split('\n').slice(2,4).join(' ').replace(/https?:\/\/[^ )]*\//g,'').slice(0,90));
+      window.__exitBy=null;
+      setTimeout(function(){try{toast('Išėjimas: '+v+' ← '+by)}catch(e){}},300);
+    }
+    if(v==='disp')sessionStorage.setItem('wasdisp','1');else sessionStorage.removeItem('wasdisp');
+  }catch(e){}
   var gg=$('gear');if(gg)gg.classList.toggle('on',v==='set');
   ['home','cal','tasks','notes','weather','price','budget','school','set','disp'].forEach(function(k){$('v-'+k).classList.toggle('on',k===v)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
@@ -3021,7 +3029,11 @@ function renderDisp(){
   })();
   tickClock();
 }
-$('dexit').onclick=function(){setView('home')};
+(function(){var b=$('dexit'),t=null;
+  b.onclick=function(e){e.preventDefault()};
+  b.addEventListener('pointerdown',function(){clearTimeout(t);t=setTimeout(function(){window.__exitBy='dexit';setView('home')},700)});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){b.addEventListener(n,function(){clearTimeout(t)})});
+})();
 var DPAGE=0;
 function dispPage(n,quiet){
   var f=$('hdframe'),d2=$('v-disp2');
@@ -3355,6 +3367,7 @@ function renderChores(){
   v.appendChild(grid);
 }
 (function(){var cf=cfgItem();if(!cf.petSeed){cf.petSeed=1;if(!person('Ozzy')){cf.children.push({name:'Ozzy',color:'#E8B04A',adult:false,pet:true})}touch(cf);save()}})();
+try{if(sessionStorage.getItem('wasdisp')==='1'){sessionStorage.removeItem('wasdisp');setTimeout(function(){try{toast('Puslapis buvo perkrautas')}catch(e){}},800)}}catch(e){}
 render();check();setView('home');
 setInterval(function(){check();render();if($('v-home').classList.contains('on'))renderHome()},5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
