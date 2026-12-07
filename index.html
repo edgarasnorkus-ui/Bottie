@@ -368,9 +368,9 @@ body.disp main{padding:10px 22px 48px}
 @media (prefers-reduced-motion:reduce){.fall{animation:none;top:8px}}
 .chead{display:flex;align-items:center;gap:10px}
 .chead .nm{font-size:1.25rem;font-weight:800}
-.chest{width:128px;flex:none;margin-left:auto;text-align:center}
+.chest{width:84px;flex:none;margin-left:auto;text-align:center}
 .chest svg{width:100%;display:block}
-.chest .cn{font-weight:800;font-size:1rem;margin-top:-2px}
+.chest .cn{white-space:nowrap;font-weight:800;font-size:.9rem;margin-top:-2px}
 .chest.bump svg{animation:cbump .5s}
 @keyframes cbump{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes cdrop{0%{transform:translateY(-70px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(0) rotate(400deg);opacity:1}}
@@ -1837,7 +1837,7 @@ function deg(n){return String(n).replace('.',',').replace('-','−')+'°'}
 function tile(title,big,sub,view){
   var b=document.createElement('button');b.className='tile';b.type='button';
   var h=document.createElement('h3');h.textContent=title;
-  var g=document.createElement('div');g.className='big';g.textContent=big;
+  var g=document.createElement('div');g.className='big';setCT(g,big);
   var s=document.createElement('div');s.className='meta';s.textContent=sub;
   b.appendChild(h);b.appendChild(g);b.appendChild(s);b.onclick=function(){setView(view)};return b;
 }
@@ -1851,7 +1851,7 @@ function renderHome(){
   var opn=tdl.filter(function(e){return !(e.acks&&e.acks[dkT])});
   t.appendChild(tile('Šiandienos veiklos',opn.length+' liko',opn.length?((opn[0].time?opn[0].time+' ':'')+opn[0].title):(tdl.length?'Viskas atlikta!':'Nieko neplanuota'),'cal'));
   var kk=kidsList();
-  if(kk.length)t.appendChild(tile('Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🪙',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · ')+' šią savaitę','tasks'));
+  if(kk.length)t.appendChild(tile('Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🟡',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · ')+' šią savaitę','tasks'));
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
   t.appendChild(tile('Kitas priminimas',up?fmt(up.due):'Nėra',up?up.text.slice(0,80):'Sukurk užrašą su laiku, ir jis atsiras čia.','notes'));
   t.appendChild(tile('Užrašai',String(live().length),live().length?'Spausk, kad pamatytum visus.':'Spausk, kad parašytum pirmąjį.','notes'));
@@ -2888,7 +2888,7 @@ function renderDisp(){
       var bt=document.createElement('button');bt.type='button';bt.className='dkid';
       var a=avEl(k.name,38);if(a)bt.appendChild(a);
       var tx=document.createElement('span');tx.className='t';
-      var n1=document.createElement('span');n1.textContent=k.name+' · 🪙 '+availPts(k.name);
+      var n1=document.createElement('span');setCT(n1,k.name+' · 🟡 '+availPts(k.name));
       var n2=document.createElement('span');n2.className='m';n2.textContent='savaitė '+weekPtsOf(k.name,0)+' / '+(choreCfg().goal||20);
       tx.appendChild(n1);tx.appendChild(n2);bt.appendChild(tx);
       bt.onclick=function(ev){ev.stopPropagation();chProf=k.name;cameFromDisp=true;setView('tasks')};
@@ -3193,6 +3193,11 @@ function spentItem(child,create){
 function spentPts(child){var it=spentItem(child,false),s=0;if(it)it.log.forEach(function(l){s+=l.cost});return s}
 
 var LASTP={};
+function setCT(el,str){el.textContent='';String(str).split('🟡').forEach(function(t,i){if(i){var c=document.createElement('span');c.innerHTML=COINI;el.appendChild(c)}el.appendChild(document.createTextNode(t))})}
+var COINI='<svg viewBox="0 0 20 20" width="1.05em" height="1.05em" style="vertical-align:-.15em"><circle cx="10" cy="10" r="9" fill="url(#cgd)" stroke="#8A6208" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="#B9871A" stroke-width="1"/></svg>';
+var CAC=null;
+function coinSound(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!CAC)CAC=new A();if(CAC.state==='suspended')CAC.resume();
+  [[0,2093],[.07,2637],[.15,1976],[.24,2349]].forEach(function(n){var t=CAC.currentTime+n[0],o=CAC.createOscillator(),o2=CAC.createOscillator(),g=CAC.createGain();o.type='triangle';o2.type='sine';o.frequency.value=n[1];o2.frequency.value=n[1]*2.76;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);o2.connect(g);g.connect(CAC.destination);o.start(t);o2.start(t);o.stop(t+.3);o2.stop(t+.3)})}catch(e){}}
 function cRnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 function cCoin(x,y,r,t){return '<g transform="rotate('+Math.round((cRnd(t)-.5)*50)+' '+x+' '+y+')"><ellipse cx="'+x+'" cy="'+(y+1.6)+'" rx="'+r+'" ry="'+(r*.62)+'" fill="#8A6208"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.62)+'" fill="url(#cgd)" stroke="#8A6208" stroke-width=".8"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*.62)+'" ry="'+(r*.38)+'" fill="none" stroke="#B9871A" stroke-width=".8"/></g>'}
 function chestEl(n,drop){
@@ -3218,7 +3223,7 @@ function chestEl(n,drop){
   +'<path d="M114 112H146V138Q146 150 130 154Q114 150 114 138Z" fill="#D9AE2E" stroke="#6F5208" stroke-width="2"/>'
   +'<circle cx="130" cy="130" r="4.5" fill="#2A1608"/><path d="M127.5 132H132.5L131.5 142H128.5Z" fill="#2A1608"/></svg>';
   var w=document.createElement('div');w.className='chest';
-  w.innerHTML=svg+'<div class="cn">'+n+' 🪙</div>';
+  w.innerHTML=svg+'<div class="cn">'+n+' '+COINI+'</div>';
   return w}
 function availPts(child){return totalPts(child)-spentPts(child)}
 function weekPtsOf(child,off){var it=weekItem(child,dkey(monOf(off)),false);return sumMarks(it)}
@@ -3236,7 +3241,7 @@ function chartCard(kid){
   var n1=document.createElement('div');n1.className='nm';n1.textContent=kid.name;
   var n2=document.createElement('div');n2.className='meta';n2.textContent=S.e+' '+S.n;
   nm.appendChild(n1);nm.appendChild(n2);hd.appendChild(nm);
-  var ap=availPts(kid.name),bumped=LASTP[kid.name]!=null&&ap>LASTP[kid.name];LASTP[kid.name]=ap;var pill=chestEl(ap,bumped);if(bumped)pill.classList.add('bump');pill.title='Turimos monetos';hd.appendChild(pill);
+  var ap=availPts(kid.name),bumped=LASTP[kid.name]!=null&&ap>LASTP[kid.name];LASTP[kid.name]=ap;var pill=chestEl(ap,bumped);if(bumped){pill.classList.add('bump');setTimeout(coinSound,600)}pill.title='Turimos monetos';hd.appendChild(pill);
   card.appendChild(hd);
   var goal=cfg.goal||20,wp=sumMarks(wi);
   var pb=document.createElement('div');pb.className='pbar2';var pi=document.createElement('i');pi.style.width=Math.min(100,wp/goal*100)+'%';pb.appendChild(pi);card.appendChild(pb);
@@ -3256,7 +3261,7 @@ function chartCard(kid){
       var dk=dkey(d),key=dk+'|'+t.id,on=!!(wi&&wi.marks&&wi.marks[key]);
       var td=document.createElement('td'),b=document.createElement('button');b.type='button';
       b.className='cell'+(on?' on':'')+(dk>today?' fut':'');
-      if(on)b.textContent='🪙';
+      if(on)b.innerHTML=COINI;
       b.setAttribute('aria-label',t.t+', '+dk+(on?', atlikta':''));
       b.onclick=(function(dk,key,t){return function(){
         if(dk>today){toast('Dar ne ta diena');return}
@@ -3273,11 +3278,11 @@ function chartCard(kid){
   var sh=document.createElement('div');sh.className='rshelf';
   cfg.rewards.forEach(function(rw){
     var b=document.createElement('button');b.type='button';b.className='rbtn'+(availPts(kid.name)>=rw.cost?'':' no');
-    b.textContent=(rw.e||'🎁')+' '+rw.t+' · '+rw.cost+' 🪙';
+    setCT(b,(rw.e||'🎁')+' '+rw.t+' · '+rw.cost+' 🟡');
     b.onclick=function(){
       if(!canFill(kid.name)){toast(chProf?'Tai ne tavo lentelė':'Pirmiausia pasirink savo profilį');return}
-      if(availPts(kid.name)<rw.cost){toast('Dar trūksta '+(rw.cost-availPts(kid.name))+' 🪙');return}
-      if(!confirm('Pasiimti „'+rw.t+'“ už '+rw.cost+' 🪙?'))return;
+      if(availPts(kid.name)<rw.cost){toast('Dar trūksta '+(rw.cost-availPts(kid.name))+' monetų');return}
+      if(!confirm('Pasiimti „'+rw.t+'“ už '+rw.cost+' monetų?'))return;
       var sp=spentItem(kid.name,true);sp.log.push({t:rw.t,e:rw.e||'',cost:rw.cost,ts:Date.now()});touch(sp);save();renderChores();renderHome();
     };
     sh.appendChild(b);
@@ -3307,7 +3312,7 @@ function choreEditor(){
   var editT=-1;
   cfg.tasks.forEach(function(t,i){
     var r=document.createElement('div');r.className='fc';
-    var a=document.createElement('span');a.textContent=(t.e||'')+' '+t.t+' · '+(t.pts||1)+' 🪙 · '+((!t['for']||t['for']==='*')?'visi':t['for']);
+    var a=document.createElement('span');setCT(a,(t.e||'')+' '+t.t+' · '+(t.pts||1)+' 🟡 · '+((!t['for']||t['for']==='*')?'visi':t['for']));
     var bx=document.createElement('span');bx.style.cssText='display:flex;gap:4px';
     var pe=document.createElement('button');pe.className='x';pe.textContent='✎';pe.setAttribute('aria-label','Keisti užduotį');
     pe.onclick=function(){editT=i;te.value=t.e||'';tt.value=t.t;tp.value=t.pts||1;tf.value=t['for']||'*';tb.textContent='Išsaugoti';tt.focus();tt.scrollIntoView({block:'center'})};
@@ -3331,7 +3336,7 @@ function choreEditor(){
   var editR=-1;
   cfg.rewards.forEach(function(t,i){
     var r=document.createElement('div');r.className='fc';
-    var a=document.createElement('span');a.textContent=(t.e||'🎁')+' '+t.t+' · '+t.cost+' 🪙';
+    var a=document.createElement('span');setCT(a,(t.e||'🎁')+' '+t.t+' · '+t.cost+' 🟡');
     var bx=document.createElement('span');bx.style.cssText='display:flex;gap:4px';
     var pe=document.createElement('button');pe.className='x';pe.textContent='✎';pe.setAttribute('aria-label','Keisti prizą');
     pe.onclick=function(){editR=i;re.value=t.e||'';rt.value=t.t;rc.value=t.cost;rb.textContent='Išsaugoti';rt.focus();rt.scrollIntoView({block:'center'})};
