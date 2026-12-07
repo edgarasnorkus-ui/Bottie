@@ -3215,7 +3215,7 @@ function coinSound(){
     if(!COINBUF)coinPre();
     var go=function(){
       try{
-        if(COINBUF){var src=CAC.createBufferSource(),g=CAC.createGain();src.buffer=COINBUF;src.playbackRate.value=.97+Math.random()*.06;g.gain.value=.4;src.connect(g);g.connect(CAC.destination);src.start(0)}
+        if(COINBUF){var src=CAC.createBufferSource(),g=CAC.createGain();src.buffer=COINBUF;src.playbackRate.value=.97+Math.random()*.06;g.gain.value=.12;src.connect(g);g.connect(CAC.destination);src.start(0)}
         else coinSynth()
       }catch(e){}
     };
