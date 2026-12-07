@@ -3188,9 +3188,9 @@ function galPost(b){var c=galCfg();if(!c)return Promise.reject(new Error('nėra 
   return fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);return j})}
 function galLoad(force){
   if(GAL.busy||(GAL.items&&!force))return;
-  if(!galCfg()){GAL.err='Nustatymuose įveskite Apps Script nuorodą ir raktą.';renderKids();return}
+  if(!galCfg()){GAL.items=[];GAL.err='Įveskite galerijos nuorodą ir raktą (Nustatymai apačioje).';renderKids();return}
   GAL.busy=true;GAL.err='';renderKids();
-  galPost({act:'list'}).then(function(j){GAL.items=(j.items||[]).map(function(x){if(j.url){x.t=j.url+x.base+'T.jpg';x.f=j.url+x.base+'F.jpg'}return x})}).catch(function(e){GAL.err='Nepavyko įkelti: '+e.message}).then(function(){GAL.busy=false;if($('v-kids').classList.contains('on'))renderKids()})
+  galPost({act:'list'}).then(function(j){GAL.items=(j.items||[]).map(function(x){if(j.url){x.t=j.url+x.base+'T.jpg';x.f=j.url+x.base+'F.jpg'}return x})}).catch(function(e){GAL.err='Nepavyko įkelti: '+e.message;if(!GAL.items)GAL.items=[]}).then(function(){GAL.busy=false;if($('v-kids').classList.contains('on'))renderKids()})
 }
 function galDate(ts){try{var d=new Date(ts);return ['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'][d.getMonth()]+' '+d.getDate()+' d.'}catch(e){return ''}}
 function galSettings(v){
@@ -3199,7 +3199,7 @@ function galSettings(v){
   var f=document.createElement('div');f.style.display=GAL.setOpen?'block':'none';f.style.marginTop='10px';
   function inp(ph,key,type){var i=document.createElement('input');i.type=type||'text';i.placeholder=ph;i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.value=bget(key);i.style.cssText='width:100%;min-height:44px;font:inherit;padding:6px 12px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box';i.oninput=function(){bset(key,i.value.trim())};return i}
   var note=document.createElement('div');note.style.cssText='color:var(--muted);font-size:.9rem';note.textContent='Galerijos nuoroda ir raktas (jei tuščia, naudojami bendri Bottie nustatymai).';
-  f.appendChild(note);f.appendChild(inp('https://script.google.com/macros/s/…/exec','bottie-gal-url'));f.appendChild(inp('Galerijos raktas','bottie-gal-key','password'));
+  f.appendChild(note);var vv=document.createElement('div');vv.style.cssText='color:var(--muted);font-size:.8rem;margin-top:4px';vv.textContent='Versija G3';f.appendChild(vv);f.appendChild(inp('https://script.google.com/macros/s/…/exec','bottie-gal-url'));f.appendChild(inp('Galerijos raktas','bottie-gal-key','password'));
   var ok=document.createElement('button');ok.className='chip on';ok.style.marginTop='10px';ok.textContent='Įkelti iš naujo';ok.onclick=function(){GAL.items=null;GAL.err='';galLoad(true)};f.appendChild(ok);
   b.onclick=function(){GAL.setOpen=f.style.display==='none';f.style.display=GAL.setOpen?'block':'none'};
   d.appendChild(f);v.appendChild(d)}
