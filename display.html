@@ -116,6 +116,7 @@ main{flex:1;position:relative;margin-top:1.4vh}
   -webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%)}
 #s-car .hmap .tiles{position:absolute;left:50%;top:var(--my,60%);transform-origin:0 0;width:1536px;height:768px;display:grid;grid-template-columns:repeat(6,256px);grid-template-rows:repeat(3,256px);pointer-events:none}
 #s-car .hmap .tiles img{width:256px;height:256px;display:block}
+[data-theme=dark] #s-car .hmap .tiles img{filter:brightness(2.1) contrast(1.35)}
 #s-car .hmap .fk{position:absolute;left:50%;top:50%;width:1536px;height:768px;margin:-384px 0 0 -768px}
 #s-car .hmap .mk{position:absolute;left:50%;top:var(--my,60%);width:2.2vh;height:2.2vh;margin:-1.1vh 0 0 -1.1vh;border-radius:50%;background:var(--sun);border:.35vh solid #fff;animation:mkp 2.4s ease-out infinite;z-index:2}
 #s-car .hero.hm .brow{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5vh 1.2vw;border-radius:99px;margin:0 -.4vw;opacity:.9}
@@ -195,7 +196,7 @@ html.emb #dots{margin-bottom:1vh}
 #s-car .brow .p .eta{display:none}
 #s-car .si svg{width:3vh;height:3vh}
 #s-car .si .k{font-size:1.4vh}#s-car .si .v{font-size:2.05vh}
-#s-car .carwrap{flex-direction:column;justify-content:center;gap:1.2vh}
+#s-car .carwrap{flex-direction:column;justify-content:center;gap:1.2vh;padding-bottom:9vh}
 #s-car .carimg{width:78%;max-width:78%;height:auto;margin-top:0;margin-bottom:0}
 #s-car .brow .p .kwh{font-size:1.45vh}
 #s-car .carimg .port{width:3.2vh;height:3.2vh;margin:-1.6vh 0 0 -1.6vh}
@@ -440,7 +441,7 @@ function buildCar(){
     lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
     bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
     lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v55M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
+    fan:'<svg viewBox="0 0 24 24"><path d="M12 3v56M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
     seat:'<svg viewBox="0 0 24 24"><path d="M7.5 3.5h3.2a1.6 1.6 0 0 1 1.6 1.5l.7 7.5H18a2 2 0 0 1 2 2V18H9a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M9 21h10"/></svg>',
     air:'<svg viewBox="0 0 24 24"><path d="M3 9h9a2.5 2.5 0 1 0-2.5-2.5M3 13h14a2.5 2.5 0 1 1-2.5 2.5M3 17h6"/></svg>',
     car:'<svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
@@ -558,9 +559,9 @@ function placeDot(){
   var cr=ci.getBoundingClientRect(),nw=im.naturalWidth||1100,nh=im.naturalHeight||483,sc=Math.min(ir.width/nw,ir.height/nh),dw=nw*sc,dh=nh*sc;
   PD.g=[ir.left-cr.left+(ir.width-dw)/2,ir.top-cr.top+(ir.height-dh)/2,dw,dh];
   PD.sw=ir.width;
-  var top=ir.bottom,ac=document.querySelector('#s-car .acts');
+  var top=ir.bottom,ac=document.querySelector('#s-car .acts'),pc=document.querySelector('#s-car .hero.hm .pos'),bot=b.top;if(pc){var pr=pc.getBoundingClientRect();if(pr.height&&pr.top>top)bot=Math.min(bot,pr.top)}
   if(ac){var ar=ac.getBoundingClientRect();if(ar.top>=ir.bottom-2)top=Math.max(top,ar.bottom)}
-  var y=(top+b.top)/2-hr.top;
+  var y=(top+bot)/2-hr.top;
   PD.my=Math.max(8,Math.min(hr.height-8,y));
   apply()}catch(e){}
 }
@@ -632,7 +633,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v55');return}
+  if(DEMO){note('Demo-data · v56');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -653,7 +654,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v55 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v56 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
