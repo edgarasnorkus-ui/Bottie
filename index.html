@@ -3185,12 +3185,13 @@ var DEFR=[{id:'r1',e:'🎮',t:'30 min. žaidimų',cost:10},{id:'r2',e:'🍦',t:'
 var GAL={items:null,kid:'',busy:false,err:''};
 function galCfg(){var gu=bget('bottie-gal-url'),gk=bget('bottie-gal-key');if(gu&&gk&&gu.indexOf('https://')===0)return{url:gu,key:gk};var u=bget(BU),k=bget(BK);return(u&&k&&u.indexOf('https://')===0&&!bIsPub(u))?{url:u,key:k}:null}
 function galPost(b){var c=galCfg();if(!c)return Promise.reject(new Error('nėra nustatymų'));b.op='gallery';b.key=c.key;
-  return fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);return j})}
+  GAL.dbg=(b.act||'')+' pradėta '+new Date().toLocaleTimeString('lt-LT');var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},b.act==='add'?90000:25000);
+  return fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:ac?ac.signal:undefined}).then(function(r){return r.text()}).then(function(t){clearTimeout(tm);var j;try{j=JSON.parse(t)}catch(e){throw new Error('Serveris atsakė ne JSON (patikrinkite diegimą ir prieigą)')}if(j.error)throw new Error(j.error);GAL.dbg+=' · gauta OK';return j},function(e){clearTimeout(tm);GAL.dbg+=' · klaida: '+((e&&e.name)||'')+' '+((e&&e.message)||'');throw new Error(e&&e.name==='AbortError'?'Serveris neatsako':(e&&e.message)||'tinklo klaida')})}
 function galLoad(force){
-  if(GAL.busy||(GAL.items&&!force))return;
+  if(!force&&(GAL.busy||GAL.items))return;GAL.seq=(GAL.seq||0)+1;var seq=GAL.seq;
   if(!galCfg()){GAL.items=[];GAL.err='Įveskite galerijos nuorodą ir raktą (Nustatymai apačioje).';renderKids();return}
   GAL.busy=true;GAL.err='';renderKids();
-  galPost({act:'list'}).then(function(j){GAL.items=(j.items||[]).map(function(x){if(j.url){x.t=j.url+x.base+'T.jpg';x.f=j.url+x.base+'F.jpg'}return x})}).catch(function(e){GAL.err='Nepavyko įkelti: '+e.message;if(!GAL.items)GAL.items=[]}).then(function(){GAL.busy=false;if($('v-kids').classList.contains('on'))renderKids()})
+  galPost({act:'list'}).then(function(j){if(seq!==GAL.seq)return;GAL.items=(j.items||[]).map(function(x){if(j.url){x.t=j.url+x.base+'T.jpg';x.f=j.url+x.base+'F.jpg'}return x})}).catch(function(e){if(seq!==GAL.seq)return;GAL.err='Nepavyko įkelti: '+e.message;if(!GAL.items)GAL.items=[]}).then(function(){if(seq!==GAL.seq)return;GAL.busy=false;if($('v-kids').classList.contains('on'))renderKids()})
 }
 function galDate(ts){try{var d=new Date(ts);return ['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'][d.getMonth()]+' '+d.getDate()+' d.'}catch(e){return ''}}
 function galSettings(v){
@@ -3199,7 +3200,7 @@ function galSettings(v){
   var f=document.createElement('div');f.style.display=GAL.setOpen?'block':'none';f.style.marginTop='10px';
   function inp(ph,key,type){var i=document.createElement('input');i.type=type||'text';i.placeholder=ph;i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.value=bget(key);i.style.cssText='width:100%;min-height:44px;font:inherit;padding:6px 12px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box';i.oninput=function(){bset(key,i.value.trim())};return i}
   var note=document.createElement('div');note.style.cssText='color:var(--muted);font-size:.9rem';note.textContent='Galerijos nuoroda ir raktas (jei tuščia, naudojami bendri Bottie nustatymai).';
-  f.appendChild(note);var vv=document.createElement('div');vv.style.cssText='color:var(--muted);font-size:.8rem;margin-top:4px';vv.textContent='Versija G3';f.appendChild(vv);f.appendChild(inp('https://script.google.com/macros/s/…/exec','bottie-gal-url'));f.appendChild(inp('Galerijos raktas','bottie-gal-key','password'));
+  f.appendChild(note);var vv=document.createElement('div');vv.style.cssText='color:var(--muted);font-size:.8rem;margin-top:4px';vv.textContent='Versija G4 · '+(GAL.dbg||'dar nebuvo užklausų');f.appendChild(vv);f.appendChild(inp('https://script.google.com/macros/s/…/exec','bottie-gal-url'));f.appendChild(inp('Galerijos raktas','bottie-gal-key','password'));
   var ok=document.createElement('button');ok.className='chip on';ok.style.marginTop='10px';ok.textContent='Įkelti iš naujo';ok.onclick=function(){GAL.items=null;GAL.err='';galLoad(true)};f.appendChild(ok);
   b.onclick=function(){GAL.setOpen=f.style.display==='none';f.style.display=GAL.setOpen?'block':'none'};
   d.appendChild(f);v.appendChild(d)}
