@@ -87,10 +87,10 @@ body.disp #gear{display:none}
 .kcol::-webkit-color-swatch-wrapper{padding:0}.kcol::-webkit-color-swatch{border:0;border-radius:50%}
 header p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
-.kgrid{column-count:2;column-gap:10px;margin-top:14px}
-@media(min-width:700px){.kgrid{column-count:3;column-gap:14px}}
-@media(min-width:1100px){.kgrid{column-count:4}}
-.kcard{position:relative;display:block;width:100%;margin:0 0 10px;padding:0;border:1.5px solid var(--line);box-sizing:border-box;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card);break-inside:avoid;-webkit-column-break-inside:avoid;box-shadow:0 2px 10px rgba(0,0,0,.28);color:#fff;font:inherit;text-align:left}
+.kgrid{display:flex;align-items:flex-start;gap:10px;margin-top:14px}
+.kcol{flex:1 1 0;min-width:0}
+@media(min-width:700px){.kgrid{gap:14px}}
+.kcard{position:relative;display:block;width:100%;margin:0 0 10px;padding:0;border:2.5px solid var(--line);box-sizing:border-box;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card);break-inside:avoid;-webkit-column-break-inside:avoid;box-shadow:0 2px 10px rgba(0,0,0,.28);color:#fff;font:inherit;text-align:left}
 @media(min-width:700px){.kcard{margin-bottom:14px}}
 .kcard img{width:100%;height:auto;display:block;transition:transform .25s}
 .kcard:active img{transform:scale(1.03)}
@@ -3238,11 +3238,18 @@ function renderKids0(){
   var its=GAL.items.filter(function(x){return !GAL.kid||x.kid===GAL.kid});
   if(!its.length){var m=document.createElement('div');m.className='kempty';m.textContent='Dar nėra piešinių. Nufotografuokite pirmąjį!';v.appendChild(m);return}
   var g=document.createElement('div');g.className='kgrid';
-  its.forEach(function(x,i){var c=document.createElement('button');c.className='kcard';
+  var nc=window.innerWidth>=1100?4:window.innerWidth>=700?3:2,cols=[],hs=[];
+  for(var k=0;k<nc;k++){var cc=document.createElement('div');cc.className='kcol';g.appendChild(cc);cols.push(cc);hs.push(0)}
+  v.appendChild(g);
+  var cards=its.map(function(x,i){var c=document.createElement('button');c.className='kcard';
     var im=document.createElement('img');im.src=x.t;im.alt=x.title||'Piešinys';c.appendChild(im);
     var t=document.createElement('div');t.className='kt';var b=document.createElement('b');b.textContent=x.title||'Piešinys';var sp=document.createElement('span');sp.textContent=(x.kid?x.kid+' · ':'')+galDate(x.ts);t.appendChild(b);t.appendChild(sp);c.appendChild(t);
-    c.onclick=function(){galView(its,i)};g.appendChild(c)});
-  v.appendChild(g);
+    c.onclick=function(){galView(its,i)};return c});
+  var ratios=[],left=its.length,done=false;
+  function place(){if(done)return;done=true;if(!g.isConnected)return;
+    cards.forEach(function(c,i){var m=0;for(var k=1;k<nc;k++)if(hs[k]<hs[m]-0.001)m=k;cols[m].appendChild(c);hs[m]+=(ratios[i]||1)+0.04})}
+  its.forEach(function(x,i){var pi=new Image();var f=function(){ratios[i]=pi.naturalWidth?pi.naturalHeight/pi.naturalWidth:1;if(--left===0)place()};pi.onload=f;pi.onerror=f;pi.src=x.t});
+  setTimeout(place,1500);
 }
 function galCv(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 function galUrl(src,max,q){var w=src.naturalWidth||src.width,h=src.naturalHeight||src.height,sc=Math.min(1,max/Math.max(w,h)),c=galCv(w*sc,h*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
