@@ -547,6 +547,10 @@ body.disp main{padding:10px 22px 48px}
       <input class="inp" type="text" id="galurl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px">
       <input class="inp" type="password" id="galkey" placeholder="Galerijos raktas" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px">
       <div class="meta" id="galdbg" style="margin-top:6px"></div></div>
+    <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Bottie balsas</h3>
+      <div class="meta">Balso tonas ir greitis šiame įrenginyje.</div>
+      <select id="vstyle" class="inp" style="margin-top:8px" aria-label="Balso stilius"><option value="0">Įprastas</option><option value="1">Linksmas</option><option value="2">Vaikiškas</option><option value="3">Labai vaikiškas</option></select>
+      <button class="btn" id="vtest" type="button" style="margin-top:8px">▶ Išbandyti</button></div>
     <h2 class="sethead">🔔 Pranešimai</h2>
     <div class="card" style="margin-top:12px">
     <div class="row"><button class="soft" id="perm" type="button">Įjungti pranešimus</button><span class="meta" id="permInfo"></span></div>
@@ -1156,7 +1160,7 @@ function dayFacts(){
   return out;
 }
 var lastFact='',botN=0,botIdle=null,botBubbleT=null;
-var LTV=null;
+var LTV=null;var VSTY=[null,[1.25,1.0],[1.7,1.08],[2,1.15]];
 function voiceScore(v){var n=(v.name||'').toLowerCase(),sc=0;if(/premium|enhanced|neural|natural|siri/.test(n))sc+=5;if(/compact/.test(n))sc-=2;if(v.localService===false)sc+=1;return sc}
 function loadVoices(){try{var vs=window.speechSynthesis.getVoices()||[];var l=vs.filter(function(v){return /^lt([-_]|$)/i.test(v.lang||'')||/lithuan|lietuv/i.test(v.name||'')});l.sort(function(x,y){return voiceScore(y)-voiceScore(x)});if(l.length)LTV=l[0]}catch(e){}}
 loadVoices();
@@ -1228,7 +1232,7 @@ function botSay(text,speak,cheer,spoken){
       try{ss.resume()}catch(e){}
       parts.forEach(function(p){
         var u=new SpeechSynthesisUtterance(p);u.lang='lt-LT';
-        u.pitch=cheer?1.1:1.0;u.rate=cheer?0.98:0.94;u.volume=1;
+        u.pitch=cheer?1.1:1.0;u.rate=cheer?0.98:0.94;u.volume=1;var vs_=VSTY[+bget('bottie-voice-style')||0];if(vs_){u.pitch=vs_[0];u.rate=vs_[1]}
         if(LTV)u.voice=LTV;
         if(p===parts[parts.length-1]){u.onend=function(){hideB(2200);if(after)setTimeout(after,600)};u.onerror=function(){hideB(3000);if(after)setTimeout(after,600)}}
         ss.speak(u);
@@ -2802,8 +2806,11 @@ $('wprev').onclick=function(){shiftCal(-1)};
 $('wnext').onclick=function(){shiftCal(1)};
 $('wnow').onclick=function(){wOff=0;mOff=0;selDay=null;renderCal()};
 
+$('vstyle').onchange=function(){bset('bottie-voice-style',this.value);botSay('Labas! Aš esu Bottie.',true,true)};
+$('vtest').onclick=function(){botSay('Labas! Aš esu Bottie. Kaip sekasi?',true,true)};
 function renderSet(){
   loadPrefUI();
+  $('vstyle').value=String(+bget('bottie-voice-style')||0);
   $('galurl').value=bget('bottie-gal-url');$('galkey').value=bget('bottie-gal-key');$('galdbg').textContent=GAL.dbg?('Paskutinė užklausa: '+GAL.dbg):'';
   var c=syncCfg()||{};
   $('surl').value=c.url||'';$('skey').value='';$('skey').placeholder=c.key?'Šeimos kodas išsaugotas':'Šeimos kodas';
