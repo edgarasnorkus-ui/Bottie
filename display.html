@@ -112,6 +112,7 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .carwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 #s-car .hero.hm{position:relative;padding-bottom:3.6vh}
 #s-car .hero.hm>*{position:relative;z-index:1}
+#s-car .hero.hm>.carwrap:has(.cpop.open){z-index:5}
 #s-car .hero.hm>.hmap{position:absolute;z-index:0;left:0;right:0;bottom:0;height:60%;overflow:hidden;border-radius:0 0 20px 20px;
   -webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 100% at 50% 100%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%)}
 #s-car .hmap .tiles{position:absolute;left:50%;top:var(--my,60%);transform-origin:0 0;width:2048px;height:1280px;display:grid;grid-template-columns:repeat(8,256px);grid-template-rows:repeat(5,256px);pointer-events:none}
@@ -633,7 +634,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v61');return}
+  if(DEMO){note('Demo-data · v62');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -654,7 +655,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v61 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v62 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
