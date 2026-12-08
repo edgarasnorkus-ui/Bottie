@@ -107,7 +107,7 @@ main{flex:1;position:relative;margin-top:1.4vh}
 #s-car .cpop .cpt{text-align:center;font-weight:800;font-size:1.6vh;color:var(--muted)}
 #s-car .cpop .abtn{justify-content:center;align-self:center;font-size:1.9vh;padding:.9vh 1.2vw;gap:.5vw;min-width:88%}
 #s-car .cpop .abtn svg{width:2.6vh;height:2.6vh}
-@media (max-aspect-ratio:1/1){#s-car .cpop .cp{left:50%;top:auto;bottom:0;margin:0;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:1.2vh 2.5vw;gap:.9vh 2vw;max-width:94%;transform:translateX(-50%) translateY(1vh) scale(.97)}#s-car .cpop.open .cp{transform:translateX(-50%)}#s-car .cpop .cpt{width:100%}#s-car .cpop .abtn{padding:.9vh 3vw;font-size:1.9vh}#s-car .cpop .abtn svg{width:2.6vh;height:2.6vh}}
+@media (max-aspect-ratio:1/1){#s-car .cpop .cp{left:50%;top:auto;bottom:12vh;margin:0;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:1.2vh 2.5vw;gap:.9vh 2vw;max-width:94%;transform:translateX(-50%) translateY(1vh) scale(.97)}#s-car .cpop.open .cp{transform:translateX(-50%)}#s-car .cpop .cpt{width:100%}#s-car .cpop .abtn{padding:.9vh 3vw;font-size:1.9vh}#s-car .cpop .abtn svg{width:2.6vh;height:2.6vh}}
 .toast{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:rgba(20,24,40,.92);color:#fff;padding:1.2vh 2vw;border-radius:99px;font-size:2.2vh;font-weight:700;z-index:99;transition:opacity .5s}
 #s-car .carwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 #s-car .hero.hm{position:relative;padding-bottom:3.6vh}
@@ -634,7 +634,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v62');return}
+  if(DEMO){note('Demo-data · v63');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -655,7 +655,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v62 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v63 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
