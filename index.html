@@ -89,6 +89,25 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
 .kgrid{display:flex;align-items:flex-start;gap:10px;margin-top:14px}
 .gcol{flex:1 1 0;min-width:0}
+.wal{max-width:560px;margin:0 auto}
+.wscene{border-radius:20px;overflow:hidden;border:3px solid var(--line);box-shadow:var(--shc,0 2px 8px rgba(0,0,0,.3));margin:12px 0}
+.wscene svg{display:block;width:100%;height:auto}
+.wbal{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 2px 4px}
+.wbal b{font-size:2.3rem;line-height:1}.wbal span{color:var(--muted);font-size:1rem}
+.wgoal{font-weight:800;margin:2px 2px 0;font-size:1.05rem}
+.wnext{color:var(--muted);margin:2px 2px 10px;font-size:.92rem}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.wbtns button{flex:1 1 auto}
+.whist{margin-top:14px}.whist h3{margin:0 0 6px;font-size:1rem}
+.wrow{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-top:1px solid var(--line);font-size:.95rem}
+.wrow small{color:var(--muted);display:block}.wrow .pl{color:var(--accent);font-weight:800}.wrow .mi{color:var(--pink);font-weight:800}
+.wmod{position:fixed;inset:0;z-index:9500;background:rgba(5,8,18,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.wmod .wbox{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:16px;width:100%;max-width:380px;max-height:90vh;overflow:auto}
+.wmod h3{margin:0 0 10px}.wmod label{display:block;font-weight:700;margin:10px 0 4px;font-size:.9rem}
+.wmod input,.wmod select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.wmod .wa{display:flex;gap:8px;margin-top:14px}.wmod .wa button{flex:1}
+.wthemes{display:flex;gap:8px}.wthemes button{flex:1;padding:10px;background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}.wthemes button.on{background:var(--mint);color:#06281f;border-color:var(--mint)}
+
 @media(min-width:700px){.kgrid{gap:14px}}
 .kcard{position:relative;display:block;width:100%;margin:0 0 10px;padding:0;border:8px solid var(--line);box-sizing:border-box;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card);break-inside:avoid;-webkit-column-break-inside:avoid;box-shadow:0 2px 10px rgba(0,0,0,.28);color:#fff;font:inherit;text-align:left}
 @media(min-width:700px){.kcard{margin-bottom:14px}}
@@ -498,7 +517,7 @@ body.disp main{padding:10px 22px 48px}
 
   <div id="fabs"><button class="fab" id="fabAdd" aria-label="Naujas užrašas">+</button></div>
 
-  <nav id="tabs" aria-label="Programos"><button data-v="disp" aria-label="Ekranas" title="Ekranas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button data-v="home">Apžvalga</button><button data-v="cal">Kalendorius</button><button data-v="tasks">Užduotys</button><button data-v="kids">Vaikų kampelis</button><button data-v="school">Mokykla</button><button data-v="notes">Užrašai</button><button data-v="weather">Orai</button><button data-v="price">Elektros kaina</button><button data-v="budget">Biudžetas</button></nav>
+  <nav id="tabs" aria-label="Programos"><button data-v="disp" aria-label="Ekranas" title="Ekranas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button data-v="home">Apžvalga</button><button data-v="cal">Kalendorius</button><button data-v="tasks">Užduotys</button><button data-v="kids">Vaikų kampelis</button><button data-v="wallet">Piniginė</button><button data-v="school">Mokykla</button><button data-v="notes">Užrašai</button><button data-v="weather">Orai</button><button data-v="price">Elektros kaina</button><button data-v="budget">Biudžetas</button></nav>
   <section class="view" id="v-home"></section>
   <section class="view" id="v-weather"></section>
   <section class="view" id="v-budget"></section>
@@ -521,6 +540,7 @@ body.disp main{padding:10px 22px 48px}
     </div>
   <section class="view" id="v-tasks"></section>
   <section class="view" id="v-kids"></section>
+  <section class="view" id="v-wallet"></section>
   <section class="view" id="v-cal">
     <div class="row" style="margin-top:0"><button class="soft" id="wprev" type="button">‹ Ankstesnė</button><button class="soft" id="wnow" type="button">Šiandien</button><button class="soft" id="wnext" type="button">Kita ›</button><button id="evnew" type="button" style="margin-left:auto">+ Veikla</button></div>
     <div class="seg" id="calmode"><button type="button" data-m="week">Savaitė</button><button type="button" data-m="month">Mėnuo</button></div>
@@ -2069,7 +2089,7 @@ function setView(v){
     if(v==='disp')sessionStorage.setItem('wasdisp','1');else sessionStorage.removeItem('wasdisp');
   }catch(e){}
   var gg=$('gear');if(gg)gg.classList.toggle('on',v==='set');
-  ['home','cal','tasks','kids','notes','weather','price','budget','school','set','disp'].forEach(function(k){$('v-'+k).classList.toggle('on',k===v)});
+  ['home','cal','tasks','kids','wallet','notes','weather','price','budget','school','set','disp'].forEach(function(k){$('v-'+k).classList.toggle('on',k===v)});
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
   document.body.classList.toggle('notes',v==='notes');
   if(v!=='tasks'&&v!=='disp')cameFromDisp=false;
@@ -2083,6 +2103,7 @@ function setView(v){
   if(v==='budget'){renderBudget();loadBudget(false)}
   if(v==='tasks')renderChores();
   if(v==='kids'){GAL.setOpen=false;renderKids()}
+  if(v==='wallet')renderWallet();
   if(v==='school'){renderSchool();loadSchool(false);loadCanvas(false)}
   if(v==='set')renderSet();
   if(v!=='disp')dispPage(0,true);
@@ -3251,6 +3272,120 @@ function renderKids0(){
   its.forEach(function(x,i){var pi=new Image();var f=function(){ratios[i]=pi.naturalWidth?pi.naturalHeight/pi.naturalWidth:1;if(--left===0)place()};pi.onload=f;pi.onerror=f;pi.src=x.t});
   setTimeout(place,1500);
 }
+
+/* ===== Piniginė (plånbok) ===== */
+var WAL={kid:'',pos:{}};
+function walItem(child,create){
+  var id='wal:'+child,it=notes.filter(function(n){return n.id===id})[0];
+  if(!it&&create){it={id:id,kind:'wallet',child:child,goal:0,goalName:'',theme:'plane',rate:1,tx:[],updated:0};notes.push(it)}
+  return it||null}
+function walBal(it){var s=0;if(it&&it.tx)it.tx.forEach(function(t){s+=t.amt});return Math.round(s*100)/100}
+function kr(n){n=Math.round(n*100)/100;return (n%1?n.toFixed(2).replace('.',','):String(n))+' kr'}
+function walAsk(title,fields,okText,cb,extra){
+  var m=document.createElement('div');m.className='wmod';
+  var h='<div class="wbox"><h3>'+title+'</h3>';
+  fields.forEach(function(f){h+='<label for="wf_'+f.k+'">'+f.label+'</label>';
+    if(f.type==='theme')h+='<div class="wthemes" id="wf_'+f.k+'"><button type="button" data-t="plane">✈️ Lėktuvas</button><button type="button" data-t="race">🏎️ Lenktynės</button></div>';
+    else h+='<input id="wf_'+f.k+'" type="'+(f.type||'text')+'" '+(f.type==='number'?'inputmode="decimal" step="any" min="0"':'')+' placeholder="'+(f.ph||'')+'" value="'+String(f.value==null?'':f.value).replace(/"/g,'&quot;')+'">'});
+  h+=(extra||'')+'<div class="wa"><button type="button" class="soft" id="wf_no">Atšaukti</button><button type="button" id="wf_ok">'+okText+'</button></div></div>';
+  m.innerHTML=h;document.body.appendChild(m);
+  var theme=null;fields.forEach(function(f){if(f.type==='theme'){theme=f.value||'plane';var box=m.querySelector('#wf_'+f.k);var upd=function(){Array.prototype.forEach.call(box.children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===theme)})};upd();box.onclick=function(e){var b=e.target.closest('button');if(b){theme=b.getAttribute('data-t');upd()}}}});
+  var close=function(){if(m.parentNode)m.parentNode.removeChild(m)};
+  m.onclick=function(e){if(e.target===m)close()};
+  m.querySelector('#wf_no').onclick=close;
+  m.querySelector('#wf_ok').onclick=function(){var o={};fields.forEach(function(f){o[f.k]=f.type==='theme'?theme:m.querySelector('#wf_'+f.k).value});if(cb(o,m)!==false)close()};
+  var first=m.querySelector('input');if(first&&!first.value)setTimeout(function(){try{first.focus()}catch(e){}},50);
+  return m}
+function walNum(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0}
+function walScene(theme,goal,bal,kid){
+  var f=goal>0?Math.max(0,Math.min(1,bal/goal)):0,NS='http://www.w3.org/2000/svg';
+  var plane=theme!=='race';
+  var d=plane?'M28 185C90 195 110 80 170 105S262 160 312 38':'M30 52C150 18 215 62 175 106S52 146 138 174S280 196 312 156';
+  var h='<svg viewBox="0 0 340 220" xmlns="'+NS+'" role="img" aria-label="Kelias į tikslą">';
+  if(plane){
+    h+='<defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C6FD6"/><stop offset="1" stop-color="#9ED8FF"/></linearGradient></defs><rect width="340" height="220" fill="url(#wsky)"/>'
+     +'<g fill="#fff" opacity=".85"><ellipse cx="60" cy="40" rx="30" ry="10"/><ellipse cx="82" cy="34" rx="20" ry="9"/><ellipse cx="250" cy="90" rx="34" ry="11"/><ellipse cx="274" cy="82" rx="20" ry="9"/><ellipse cx="120" cy="150" rx="28" ry="9"/></g>'
+     +'<path id="wp" d="'+d+'" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>'
+     +'<path id="wt" d="'+d+'" fill="none" stroke="#FFE27A" stroke-width="4.5" stroke-linecap="round"/>';
+  }else{
+    h+='<rect width="340" height="220" fill="#3E8E4F"/><g fill="#357D45"><circle cx="40" cy="190" r="22"/><circle cx="300" cy="30" r="20"/><circle cx="230" cy="130" r="16"/></g>'
+     +'<path d="'+d+'" fill="none" stroke="#2A2F3A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
+     +'<path id="wp" d="'+d+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" opacity=".85"/>'
+     +'<path id="wt" d="'+d+'" fill="none" stroke="#FFD84A" stroke-width="3.5" stroke-linecap="round"/>';
+  }
+  h+='<g id="wstops"></g><g id="wveh"></g></svg>';
+  return {html:h,f:f,plane:plane}}
+function walMount(host,sc,goal,bal,kid){
+  var NS='http://www.w3.org/2000/svg',svg=host.querySelector('svg'),P=svg.querySelector('#wp'),T=svg.querySelector('#wt'),L=P.getTotalLength();
+  T.setAttribute('stroke-dasharray','0 '+L);
+  var stops=svg.querySelector('#wstops'),veh=svg.querySelector('#wveh');
+  [0.25,0.5,0.75,1].forEach(function(fr,i){
+    var pt=P.getPointAtLength(L*fr),amt=Math.round(goal*fr),pass=bal>=amt-0.001,g=document.createElementNS(NS,'g');
+    g.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+    var fin=fr===1;
+    if(sc.plane){
+      g.innerHTML='<circle r="'+(fin?11:8)+'" fill="'+(pass?'#4CD97B':'#fff')+'" stroke="#1F3A6B" stroke-width="2"/><text y="'+(fin?4:3)+'" text-anchor="middle" font-size="'+(fin?11:9)+'" font-weight="800" fill="#1F3A6B">'+(fin?'🏁':(pass?'✓':''))+'</text>'
+       +'<text y="'+(fin?-16:-13)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" stroke="#1F3A6B" stroke-width="3" paint-order="stroke">'+amt+' kr</text>';
+    }else{
+      g.innerHTML='<rect x="-9" y="-9" width="18" height="18" rx="4" fill="'+(pass?'#4CD97B':'#fff')+'" stroke="#1F2430" stroke-width="2"/>'
+       +'<text y="4" text-anchor="middle" font-size="'+(fin?11:9)+'" font-weight="800" fill="#1F2430">'+(fin?'🏁':(pass?'✓':''))+'</text>'
+       +'<text y="-15" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" stroke="#1F2430" stroke-width="3" paint-order="stroke">'+amt+' kr</text>';
+    }
+    stops.appendChild(g)});
+  veh.innerHTML=sc.plane
+   ?'<g transform="scale(1.15)"><path d="M-16 0L-6 -3L4 -17L9 -17L4 -3L12 -3L16 -8L19 -8L16 0L19 8L16 8L12 3L4 3L9 17L4 17L-6 3Z" fill="#fff" stroke="#1F3A6B" stroke-width="1.6" stroke-linejoin="round"/><circle cx="11" cy="0" r="2.2" fill="#4AA3FF"/></g>'
+   :'<g transform="scale(1.1)"><rect x="-17" y="-8" width="34" height="16" rx="7" fill="#E5364B" stroke="#4A0E18" stroke-width="1.6"/><rect x="-3" y="-5" width="10" height="10" rx="3" fill="#BFE6FF" stroke="#4A0E18" stroke-width="1"/><rect x="-12" y="-11" width="7" height="4" rx="1.5" fill="#222"/><rect x="-12" y="7" width="7" height="4" rx="1.5" fill="#222"/><rect x="7" y="-11" width="7" height="4" rx="1.5" fill="#222"/><rect x="7" y="7" width="7" height="4" rx="1.5" fill="#222"/></g>';
+  function put(fr){
+    var l=L*fr,a=P.getPointAtLength(l),b=P.getPointAtLength(Math.min(L,l+3)),c=P.getPointAtLength(Math.max(0,l-3));
+    var ang=Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI;
+    veh.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+ang+')');
+    T.setAttribute('stroke-dasharray',l+' '+L)}
+  var from=WAL.pos[kid]==null?0:WAL.pos[kid],to=sc.f,t0=null;WAL.pos[kid]=to;
+  if(Math.abs(to-from)<0.002){put(to);return}
+  function step(ts){if(!svg.isConnected)return;if(t0==null)t0=ts;var k=Math.min(1,(ts-t0)/1300),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;put(from+(to-from)*e);if(k<1)requestAnimationFrame(step)}
+  put(from);requestAnimationFrame(step)}
+function renderWallet(){
+  var v=$('v-wallet');v.innerHTML='';
+  var kids=kidsList();
+  if(!kids.length){v.innerHTML='<div class="kempty">Nėra vaikų. Pridėkite vaikus nustatymuose.</div>';return}
+  if(!WAL.kid||!kids.some(function(k){return k.name===WAL.kid}))WAL.kid=kids[0].name;
+  var kid=WAL.kid,it=walItem(kid,false)||{goal:0,goalName:'',theme:'plane',rate:1,tx:[]},bal=walBal(it),goal=+it.goal||0;
+  var w=document.createElement('div');w.className='wal';
+  var chips=document.createElement('div');chips.className='chips';
+  kids.forEach(function(k){var b=document.createElement('button');b.className='chip'+(k.name===kid?' on':'');b.textContent=k.name;b.onclick=function(){WAL.kid=k.name;renderWallet()};chips.appendChild(b)});
+  w.appendChild(chips);
+  var bl=document.createElement('div');bl.className='wbal';bl.innerHTML='<b>'+kr(bal)+'</b>'+(goal>0?'<span>iš '+kr(goal)+'</span>':'');w.appendChild(bl);
+  if(goal>0){
+    var gn=document.createElement('div');gn.className='wgoal';gn.textContent=(it.goalName?'🎯 '+it.goalName:'🎯 Tikslas');w.appendChild(gn);
+    var nx=document.createElement('div');nx.className='wnext';
+    if(bal>=goal)nx.textContent='🎉 Tikslas pasiektas! Galite apsipirkti.';
+    else{var st=[.25,.5,.75,1].map(function(f){return Math.round(goal*f)}).filter(function(a){return a>bal+0.001})[0];nx.textContent='Iki tikslo liko '+kr(goal-bal)+' · kitas sustojimas: '+kr(st)+' (liko '+kr(st-bal)+')'}
+    w.appendChild(nx);
+    var sc=walScene(it.theme,goal,bal,kid),host=document.createElement('div');host.className='wscene';host.innerHTML=sc.html;w.appendChild(host);
+    setTimeout(function(){if(host.isConnected)walMount(host,sc,goal,bal,kid)},30);
+  }else{
+    var em=document.createElement('div');em.className='kempty';em.textContent='Nustatykite tikslą (pvz. 300 kr), ir pamatysite kelią iki jo.';w.appendChild(em)}
+  var bt=document.createElement('div');bt.className='wbtns';
+  [['+ Įdėti','dep'],['− Išimti','wd'],['🪙 Iš monetų','coin'],['🎯 Tikslas','goal']].forEach(function(a){var b=document.createElement('button');b.textContent=a[0];if(a[1]==='goal')b.className='soft';b.onclick=function(){walAct(a[1])};bt.appendChild(b)});
+  w.appendChild(bt);
+  var hi=document.createElement('div');hi.className='whist';
+  var tx=(it.tx||[]).slice().sort(function(a,b){return b.ts-a.ts}).slice(0,12);
+  if(tx.length){hi.innerHTML='<h3>Istorija</h3>';tx.forEach(function(t){var r=document.createElement('div');r.className='wrow';var d=new Date(t.ts);
+    r.innerHTML='<div>'+(t.note?String(t.note).replace(/</g,'&lt;'):(t.amt>0?'Įdėta':'Išimta'))+'<small>'+galDate(t.ts)+'</small></div><div class="'+(t.amt>0?'pl':'mi')+'">'+(t.amt>0?'+':'−')+kr(Math.abs(t.amt))+'</div>';
+    hi.appendChild(r)});w.appendChild(hi)}
+  v.appendChild(w)}
+function walAdd(kid,amt,note,src){var it=walItem(kid,true);it.tx.push({ts:Date.now(),amt:amt,note:note||'',src:src||'manual'});touch(it);save()}
+function walAct(a){
+  var kid=WAL.kid,it=walItem(kid,false)||{rate:1,goal:0,goalName:'',theme:'plane'};
+  if(a==='dep')walAsk('Įdėti į piniginę — '+kid,[{k:'a',label:'Suma (kr)',type:'number',ph:'20'},{k:'n',label:'Pastaba (nebūtina)',ph:'Kišenpinigiai'}],'Įdėti',function(o){var n=walNum(o.a);if(n<=0){toast('Įveskite sumą');return false}walAdd(kid,n,o.n||'Įdėta');renderWallet()});
+  else if(a==='wd'){var bal=walBal(it);walAsk('Išimti iš piniginės — '+kid,[{k:'a',label:'Suma (kr), turima '+kr(bal),type:'number',ph:'20'},{k:'n',label:'Ką nupirko?',ph:'Ledai'}],'Išimti',function(o){var n=walNum(o.a);if(n<=0){toast('Įveskite sumą');return false}if(n>bal+0.001){toast('Piniginėje tik '+kr(bal));return false}walAdd(kid,-n,o.n||'Išimta');renderWallet()})}
+  else if(a==='coin'){var av=availPts(kid),rate=+it.rate||1;
+    if(av<=0){toast('Nėra monetų, kurias galima iškeisti');return}
+    walAsk('Iškeisti monetas — '+kid,[{k:'a',label:'Kiek monetų (turima '+av+', 1 moneta = '+kr(rate)+')',type:'number',value:av}],'Iškeisti',function(o){var n=Math.floor(walNum(o.a));if(n<=0||n>av){toast('Galima 1–'+av+' monetų');return false}
+      var sp=spentItem(kid,true);sp.log.push({t:'Į piniginę',e:'💰',cost:n,ts:Date.now()});touch(sp);
+      walAdd(kid,n*rate,n+' monetų → pinigai','coins');renderWallet();try{renderChores();renderHome()}catch(e){}})}
+  else if(a==='goal')walAsk('Tikslas — '+kid,[{k:'name',label:'Ko norite?',ph:'Lego rinkinys',value:it.goalName||''},{k:'goal',label:'Suma (kr)',type:'number',ph:'300',value:it.goal||''},{k:'theme',label:'Kaip rodyti kelią',type:'theme',value:it.theme||'plane'},{k:'rate',label:'Kiek kr vertas 1 moneta?',type:'number',value:it.rate||1}],'Išsaugoti',function(o){
+    var g=walNum(o.goal);if(g<=0){toast('Įveskite tikslo sumą');return false}var x=walItem(kid,true);x.goal=g;x.goalName=o.name||'';x.theme=o.theme||'plane';x.rate=walNum(o.rate)>0?walNum(o.rate):1;touch(x);save();WAL.pos[kid]=0;renderWallet()})}
 function galCv(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 function galUrl(src,max,q){var w=src.naturalWidth||src.width,h=src.naturalHeight||src.height,sc=Math.min(1,max/Math.max(w,h)),c=galCv(w*sc,h*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
 function galHomog(q){
