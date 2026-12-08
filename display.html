@@ -89,7 +89,7 @@ main{flex:1;position:relative;margin-top:1.4vh}
 @media (prefers-reduced-motion:reduce){#s-car .carimg.in,#s-car .carimg.leave,#s-car .acts.in,#s-car .acts.leave,#s-car .seathint.in,#s-car .carimg.in .hs{animation-duration:.01s!important;animation-delay:0s!important}}
 #s-car .twg{position:absolute;inset:0;pointer-events:none;opacity:0;clip-path:polygon(34.5% 18%,41% 15.5%,45% 18.5%,45% 67.5%,41% 73.5%,34.5% 71.5%,29.5% 62%,28.5% 45%,29.5% 29%);-webkit-clip-path:polygon(34.5% 18%,41% 15.5%,45% 18.5%,45% 67.5%,41% 73.5%,34.5% 71.5%,29.5% 62%,28.5% 45%,29.5% 29%);background:linear-gradient(to right,rgba(255,45,35,0) 0%,rgba(255,45,35,.95) 28.5%,rgba(255,45,35,.5) 36%,rgba(255,45,35,0) 45%);mix-blend-mode:screen;z-index:1}
 #s-car .carimg.heat .twg{animation:wspulse 4.2s ease-in-out infinite}
-#s-car .acts{position:absolute;left:1.6vw;top:0;bottom:0;height:max-content;margin:auto 0;display:flex;flex-direction:column;gap:1.2vh;z-index:3}
+#s-car .acts{position:absolute;left:1.6vw;top:0;bottom:0;height:max-content;margin:auto 0;display:flex;flex-direction:column;gap:1.2vh;z-index:5}
 #s-car .abtn{display:flex;align-items:center;gap:.7vw;padding:1vh 1.3vw;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:inherit;font-weight:800;font-size:2.2vh;color:var(--ink);cursor:pointer}
 #s-car .abtn svg{width:3vh;height:3vh;stroke:var(--muted);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #s-car .abtn.on{border-color:var(--ok)}#s-car .abtn.on svg{stroke:var(--ok)}
@@ -633,7 +633,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v60');return}
+  if(DEMO){note('Demo-data · v61');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -654,7 +654,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v60 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v61 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null}
     else{
       var k=h.car;
