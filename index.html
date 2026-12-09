@@ -3309,7 +3309,13 @@ function walEngine(kind){
     var out=c.createGain();out.gain.value=0.0001;out.connect(c.destination);var src=[],o=null;
     function noise(type,fr,q){var n=c.createBufferSource();n.buffer=WNB;n.loop=true;var f=c.createBiquadFilter();f.type=type;f.frequency.value=fr;if(q)f.Q.value=q;n.connect(f);f.connect(out);n.start();src.push(n);return f}
     var nf=null,base=0,mx=.05;
-    if(kind==='race'){o=c.createOscillator();o.type='sawtooth';var lf=c.createBiquadFilter();lf.type='lowpass';lf.frequency.value=900;o.connect(lf);lf.connect(out);o.start();src.push(o);base=70;mx=.04}
+    if(kind==='race'){o=c.createOscillator();o.type='sawtooth';var lf=c.createBiquadFilter();lf.type='lowpass';lf.frequency.value=1100;lf.Q.value=2;o.connect(lf);lf.connect(out);o.start();src.push(o);
+      var o2=c.createOscillator();o2.type='square';var g2=c.createGain();g2.gain.value=.5;o2.connect(g2);g2.connect(lf);o2.start();src.push(o2);
+      var o3=c.createOscillator();o3.type='sawtooth';o3.detune.value=14;var g3=c.createGain();g3.gain.value=.6;o3.connect(g3);g3.connect(lf);o3.start();src.push(o3);
+      var vb=c.createOscillator();vb.frequency.value=19;var vg=c.createGain();vg.gain.value=5;vb.connect(vg);vg.connect(o.frequency);vb.start();src.push(vb);
+      nf=noise('bandpass',1800,.5);mx=.04;out.gain.exponentialRampToValueAtTime(mx,c.currentTime+.35);
+      var rset=function(sp){var tt=c.currentTime,gr=Math.min(4,Math.floor(sp*5)),fr=sp*5-gr,f=95+fr*210+gr*22;o.frequency.setTargetAtTime(f,tt,.03);o2.frequency.setTargetAtTime(f*.5,tt,.03);o3.frequency.setTargetAtTime(f*1.003,tt,.03);lf.frequency.setTargetAtTime(700+f*4,tt,.05);nf.frequency.setTargetAtTime(1200+sp*2500,tt,.1)};
+      var rr=null;return {set:function(sp){try{rset(sp)}catch(e){}},stop:function(){try{var tt=c.currentTime;out.gain.cancelScheduledValues(tt);out.gain.setTargetAtTime(0.0001,tt,.12);setTimeout(function(){src.forEach(function(n){try{n.stop()}catch(e){}});try{out.disconnect()}catch(e){}},700)}catch(e){}}}}
     else if(kind==='plane'){o=c.createOscillator();o.type='sawtooth';var lf2=c.createBiquadFilter();lf2.type='lowpass';lf2.frequency.value=380;o.connect(lf2);lf2.connect(out);o.start();src.push(o);nf=noise('bandpass',900,.6);base=62;mx=.035}
     else if(kind==='rocket'){nf=noise('lowpass',260);o=c.createOscillator();o.type='sine';o.frequency.value=52;o.connect(out);o.start();src.push(o);mx=.06}
     else{nf=noise('lowpass',520);mx=.03}
@@ -3750,7 +3756,7 @@ TW.plane=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(7),LEG=1
   return W};
 
 TW.race=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(3);
-  X.L.set(-.45,.7,.55).normalize();sun.color.set(0xfff2dc);sun.intensity=3.1;X.hemi.color.set(0xbcd8ff);X.hemi.groundColor.set(0x4a6a3a);X.hemi.intensity=1.0;
+  X.L.set(-.22,.92,.3).normalize();sun.color.set(0xfff2dc);sun.intensity=3.1;X.hemi.color.set(0xbcd8ff);X.hemi.groundColor.set(0x4a6a3a);X.hemi.intensity=1.0;
   var W={eng:'race',up:[0,1,0],shadow:18,dotS:.5,dotY:.5,camK:4,bank:.9};
   var XZ=[[0,0],[0,40],[25,82],[70,102],[112,86],[132,50],[117,8],[82,-18],[42,-44],[-8,-58],[-52,-34],[-70,8],[-60,52],[-30,92],[2,126],[42,152],[92,160],[142,148]];
   W.cp=[[XZ[0][0],0,XZ[0][1]]].concat(XZ.map(function(q){return [q[0],0,q[1]]}),[[XZ[XZ.length-1][0]+20,0,XZ[XZ.length-1][1]-10]]);
@@ -3789,7 +3795,9 @@ TW.race=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(3);
   function wheel(x,y,r,w){return gXf(gCyl(r,r,w,14,dk,true),m4mul(m4tr(x,y,.5),m4rz(Math.PI/2)))}
   var car=gMerge([gXf(gBox(1.5,3.4,.5,red),m4tr(0,0,.7)),gXf(gCyl(.45,.2,1.8,12,red,true),m4tr(0,2.4,.55)),gXf(gBox(2.4,.5,.1,wh),m4tr(0,3.1,.4)),gXf(gBox(1.6,.45,.08,red),m4tr(0,-1.9,1.5)),gXf(gBox(.1,.4,.7,dk),m4tr(.5,-1.9,1.15)),gXf(gBox(.1,.4,.7,dk),m4tr(-.5,-1.9,1.15)),
     gXf(gBox(.7,1.5,.35,[.12,.12,.16]),m4tr(0,-.5,1.1)),gXf(gSphere(.3,12,10,function(){return [.95,.85,.2]}),m4tr(0,-.2,1.25)),wheel(-1,1.7,.42,.5),wheel(1,1.7,.42,.5),wheel(-1.08,-1.35,.48,.62),wheel(1.08,-1.35,.48,.62),gXf(gBox(.9,1.2,.1,wh),m4tr(0,1,.98))]);
-  var cm=mesh(car,.4,.2,true,false);cm.position.z=0;veh.add(cm);veh.scale.setScalar(1.1);W.veh=veh;
+  var cm=mesh(car,.4,.2,true,false);cm.position.z=0;veh.add(cm);
+  (function(){var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.6,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+    var bl=new T3.Mesh(new T3.PlaneGeometry(3.4,5.6),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));bl.position.set(0,0,.07);bl.renderOrder=2;veh.add(bl)})();veh.scale.setScalar(1.1);W.veh=veh;
   W.fx=function(){};
   W.adjust=function(P){P[1]=.03};
   W.cam=function(P,T,Xv,Zv,frac){return {p:vadd(vadd(P,vmul(T,-10)),vadd(vmul(Zv,3.6),vmul(Xv,1.4))),t:vadd(P,vadd(vmul(T,5),[0,.6,0]))}};
