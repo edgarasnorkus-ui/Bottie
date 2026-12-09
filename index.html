@@ -3627,12 +3627,12 @@ function walMountT(host,sc,goal,bal,kid){
   var camP=null,camT=null,F=goal>0?Math.max(0,Math.min(1,bal/goal)):0,mm=new T3.Matrix4(),v1=new T3.Vector3(),bk=0,sb=sun.shadow.camera,SB=W.shadow||14;
   sb.left=-SB;sb.right=SB;sb.top=SB;sb.bottom=-SB;sb.near=1;sb.far=160;sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;
   function render(frac,thrust){
-    var q=at(frac*.985),P=q.p.slice(),T=q.t;if(W.adjust)W.adjust(P,tNow);
+    var q=at(frac*.985),P=q.p.slice(),T=q.t,id=render.idle||0;if(W.adjust)W.adjust(P,tNow);if(W.sway)P[1]+=Math.sin(tNow*1.7)*W.sway*id;
     var up=W.upAt?W.upAt(P):W.up,Xv=vnrm(vcross(T,up));if(Math.abs(vdot(T,vnrm(up)))>.97)Xv=[1,0,0];var Zv=vcross(Xv,T);
-    if(W.bank){var q2=at(Math.min(1,frac*.985+.012)).t,tr=vdot(q2,Xv)*W.bank,tg=Math.max(-.7,Math.min(.7,tr));bk+=(tg-bk)*Math.min(1,render.dt*5);var cb=Math.cos(bk),sb2=Math.sin(bk),X2=vsub(vmul(Xv,cb),vmul(Zv,sb2)),Z2=vadd(vmul(Zv,cb),vmul(Xv,sb2));Xv=X2;Zv=Z2}
+    if(W.bank){var q2=at(Math.min(1,frac*.985+.012)).t,tr=vdot(q2,Xv)*W.bank,tg=Math.max(-.7,Math.min(.7,tr))*(W.bankAlt?wsmooth(1.8,7,P[1]):1);bk+=(tg+(W.sway?Math.sin(tNow*1.1)*.07*id:0)-bk)*Math.min(1,render.dt*5);var cb=Math.cos(bk),sb2=Math.sin(bk),X2=vsub(vmul(Xv,cb),vmul(Zv,sb2)),Z2=vadd(vmul(Zv,cb),vmul(Xv,sb2));Xv=X2;Zv=Z2}
     mm.makeBasis(new T3.Vector3(Xv[0],Xv[1],Xv[2]),new T3.Vector3(T[0],T[1],T[2]),new T3.Vector3(Zv[0],Zv[1],Zv[2]));mm.setPosition(P[0],P[1],P[2]);veh.matrix.copy(mm);veh.matrixWorldNeedsUpdate=true;veh.updateMatrixWorld(true);
     if(W.fx)W.fx(thrust,render.dt,tNow);
-    var wc=W.cam(P,T,Xv,Zv,frac),kk=Math.min(1,render.dt*(W.camK||3.2));
+    var wc=W.cam(P,T,Xv,Zv,frac);wc.p=vadd(wc.p,vmul(Xv,Math.sin(tNow*.35)*3*id));var kk=Math.min(1,render.dt*(W.camK||3.2));
     if(!camP){camP=wc.p;camT=wc.t}else{camP=vlerp(camP,wc.p,kk);camT=vlerp(camT,wc.t,kk)}
     cam.position.set(camP[0],camP[1],camP[2]);cam.lookAt(camT[0],camT[1],camT[2]);cam.updateMatrixWorld(true);
     sun.position.set(P[0]+X.L.x*60,P[1]+X.L.y*60,P[2]+X.L.z*60);sun.target.position.set(P[0],P[1],P[2]);sun.target.updateMatrixWorld();
@@ -3648,28 +3648,27 @@ function walMountT(host,sc,goal,bal,kid){
   function stepParts(dt){for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.t+=dt;if(p.t>=p.life){parts.splice(j,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}}
   var from=WAL.pos[kid]==null?0:WAL.pos[kid],to=F;WAL.pos[kid]=to;
   var dist=Math.abs(to-from);
-  if(dist<0.002){render(to,0);return}
-  var dur=Math.max(3000,Math.min(8000,dist*10000)),t0=null,last=null,eng=walEngine(W.eng),lastF=from,dings=[.25,.5,.75,1],done=false,celeb=false;
+  var dur=Math.max(3000,Math.min(8000,dist*10000))*(W.slow||1),t0=null,last=null,eng=walEngine(W.eng),lastF=from,dings=[.25,.5,.75,1],done=dist<0.002,celeb=false,idle=done?1:0;
   try{var key='wal-done:'+kid+':'+goal;if(to>=1&&from<1&&bal>=goal&&!localStorage.getItem(key)){celeb=true;localStorage.setItem(key,'1')}}catch(e){}
   render(from,0);
   function step(ts){
     if(tok!==WAL.tok||!cv.isConnected){eng.stop();return}
+    try{
     if(t0==null){t0=ts;last=ts}var dt=Math.min(.05,(ts-last)/1000);last=ts;render.dt=dt;tNow+=dt;
-    var k=Math.min(1,(ts-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=from+(to-from)*e,dir=to>=from?1:-1;
+    var k=done?1:Math.min(1,(ts-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=done?to:from+(to-from)*e,dir=to>=from?1:-1;
     var spd=Math.min(1,Math.abs(f-lastF)/Math.max(dt,.001)*(dur/1000)/2.4),moving=!done&&k<1;
     var q=at(f);
     if(moving){eng.set(spd);emit(q.p,q.t,spd,f);dings.forEach(function(d){if(dir>0&&lastF<d-1e-6&&f>=d-1e-6&&d<=to+1e-6){if(d>=1){if(!celeb)coinSound()}else coinSound()}})}
+    else{if(!done){done=true;eng.stop();if(celeb){walFanfare();walConfetti()}}idle=Math.min(1,idle+dt*.7);if(W.idleThrust&&Math.random()<.3)emit(q.p,q.t,.3,f)}
     stepParts(dt);lastF=f;
-    render(f,moving?Math.max(.35,spd):0);
-    if(k<1)requestAnimationFrame(step);
-    else{if(!done){done=true;eng.stop();if(celeb){walFanfare();walConfetti()}}
-      if(parts.length)requestAnimationFrame(step)}}
+    render.idle=idle;render(f,moving?Math.max(.35,spd):(W.idleThrust||0)*idle);
+    }catch(err){try{console.log('3D steg',err)}catch(_){}}
+    requestAnimationFrame(step)}
   requestAnimationFrame(step)}
-
 
 TW.rocket=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,L=X.L,sun=X.sun,i;
   var C=[16,292,-10],MR=28,dirE=vnrm([-.22,-.93,.3]),E=vadd(C,vmul(dirE,MR));
-  var W={eng:'rocket',up:[0,0,1],shadow:14,dotS:.32,camK:3.2,
+  var W={eng:'rocket',idleThrust:.3,sway:.12,up:[0,0,1],shadow:14,dotS:.32,camK:3.2,
     cp:[[0,2.4,0],[0,2.4,0],[0,16,0],[3,38,4],[9,66,11],[4,100,18],[-6,138,13],[-10,176,3],[-4,214,-3],vsub(E,vmul(dirE,36)),E,E]};
   var skyA=new T3.Color(.13,.38,.9),skyB=new T3.Color(.0005,.001,.005);S.background=new T3.Color();
   sun.color.set(0xfff0dc);
@@ -3709,7 +3708,7 @@ function wScatterTrees(n,rd,ok,hf,sc){var parts=[];for(var i=0;i<n;i++){var x,z,
 function wVeh(g){return g}
 TW.plane=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(7),LEG=150;
   X.L.set(-.4,.75,.5).normalize();sun.color.set(0xfff4e0);sun.intensity=3.2;X.hemi.color.set(0xbcd8ff);X.hemi.groundColor.set(0x4a6a3a);X.hemi.intensity=1.0;
-  var W={eng:'plane',up:[0,1,0],shadow:24,dotS:.55,dotY:0,camK:2.6,bank:5.5};
+  var W={eng:'plane',bankAlt:1,idleThrust:.3,sway:.3,up:[0,1,0],shadow:24,dotS:.55,dotY:0,camK:2.6,bank:5.5};
   var prof=[[0,1.3],[12,1.3],[32,9],[58,22],[92,22],[118,9],[138,1.3],[150,1.3]],pts=[];
   function zf(x){var s=Math.sin(Math.PI*x/LEG);return 8*s*s}
   for(var l=0;l<4;l++)prof.forEach(function(pp,j){if(l>0&&j===0)return;pts.push([l*LEG+pp[0],pp[1],zf(l*LEG+pp[0])])});
@@ -3792,7 +3791,7 @@ TW.race=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(3);
     gXf(gBox(.7,1.5,.35,[.12,.12,.16]),m4tr(0,-.5,1.1)),gXf(gSphere(.3,12,10,function(){return [.95,.85,.2]}),m4tr(0,-.2,1.25)),wheel(-1,1.7,.42,.5),wheel(1,1.7,.42,.5),wheel(-1.08,-1.35,.48,.62),wheel(1.08,-1.35,.48,.62),gXf(gBox(.9,1.2,.1,wh),m4tr(0,1,.98))]);
   var cm=mesh(car,.4,.2,true,false);cm.position.z=0;veh.add(cm);veh.scale.setScalar(1.1);W.veh=veh;
   W.fx=function(){};
-  W.adjust=function(P){P[1]=.45};
+  W.adjust=function(P){P[1]=.03};
   W.cam=function(P,T,Xv,Zv,frac){return {p:vadd(vadd(P,vmul(T,-10)),vadd(vmul(Zv,3.6),vmul(Xv,1.4))),t:vadd(P,vadd(vmul(T,5),[0,.6,0]))}};
   W.frame=function(frac,P,dt,tn,cam){dome.position.copy(cam.position)};
   W.emit=function(parts,P,T,spd,f,PN){var Xv=vnrm(vcross(T,[0,1,0]));for(var k=0;k<2;k++){if(parts.length>=PN-4)parts.shift();var sd=k?1:-1,back=vsub(vadd(P,vmul(Xv,sd*1.1)),vmul(T,1.6));
@@ -3800,7 +3799,7 @@ TW.race=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(3);
     if(Math.random()<.5){if(parts.length>=PN-4)parts.shift();var b2=vsub(P,vmul(T,2.2));parts.push({x:b2[0],y:.5,z:b2[2],vx:-T[0]*8+(Math.random()-.5)*3,vy:.5+Math.random()*2,vz:-T[2]*8+(Math.random()-.5)*3,t:0,life:.35,s0:.25,s1:.05,c:[1,.7,.25],a:1})}};
   return W};
 
-var WV=[[1,.3,22,.62],[-.6,.8,14,.36],[.2,-1,9,.2],[.9,.7,6,.12]];
+var WV=[[1,.3,30,.55],[-.6,.8,19,.32],[.2,-1,13,.17],[.9,.7,10,.09]];
 WV.forEach(function(w){var l=Math.hypot(w[0],w[1]);w[0]/=l;w[1]/=l;w[4]=2*Math.PI/w[2];w[5]=Math.sqrt(9.8*w[4])*.55});
 function wWave(x,z,t){var h=0;for(var i=0;i<4;i++){var w=WV[i];h+=w[3]*Math.sin(w[4]*(w[0]*x+w[1]*z)-w[5]*t)}return h}
 function wWaveG(x,z,t){var gx=0,gz=0;for(var i=0;i<4;i++){var w=WV[i],c=w[3]*w[4]*Math.cos(w[4]*(w[0]*x+w[1]*z)-w[5]*t);gx+=c*w[0];gz+=c*w[1]}return [gx,gz]}
@@ -3811,7 +3810,7 @@ function wPalm(x,z,h,sc,rt){var parts=[],bx=0,bz=0,ang=rt()*6.28,lean=.12+rt()*.
   return gMerge(parts)}
 TW.boat=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(9);
   X.L.set(-.62,.3,.72).normalize();sun.color.set(0xffd2a0);sun.intensity=3.0;X.hemi.color.set(0xffd0b0);X.hemi.groundColor.set(0x2a5a7a);X.hemi.intensity=1.1;
-  var W={eng:'boat',up:[0,1,0],shadow:14,dotS:.5,dotY:.4,camK:2.4,bank:2.2,labD:120};
+  var W={eng:'boat',slow:2.4,up:[0,1,0],shadow:14,dotS:.5,dotY:.4,camK:2.4,bank:2.2,labD:120};
   var XZ=[[0,0],[40,12],[80,-8],[125,10],[170,-12],[215,6],[260,-8],[305,8],[350,-4]];
   W.cp=[[0,0,0]].concat(XZ.map(function(q){return [q[0],0,q[1]]}),[[360,0,-4]]);
   var FOGC=0xf3b98a;S.fog=new T3.Fog(FOGC,90,520);S.background=new T3.Color(FOGC);
@@ -3820,7 +3819,7 @@ TW.boat=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(9);
     uWv:{value:WV.map(function(w){return new T3.Vector4(w[0],w[1],w[4],w[3])})},uW5:{value:WV.map(function(w){return w[5]})}},
     vertexShader:'uniform float uT;uniform vec4 uWv[4];uniform float uW5[4];varying vec3 vW;varying vec3 vN;varying float vH;void main(){vec4 w=modelMatrix*vec4(position,1.0);float h=0.0;vec2 g=vec2(0.0);for(int i=0;i<4;i++){float ph=uWv[i].z*(uWv[i].x*w.x+uWv[i].y*w.z)-uW5[i]*uT;h+=uWv[i].w*sin(ph);float c=uWv[i].w*uWv[i].z*cos(ph);g+=c*uWv[i].xy;}w.y+=h;vH=h;vN=normalize(vec3(-g.x,1.0,-g.y));vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader:'uniform vec3 uL;uniform vec3 uDeep;uniform vec3 uShal;uniform vec3 uSky;uniform vec3 uFog;varying vec3 vW;varying vec3 vN;varying float vH;void main(){vec3 n=normalize(vN);vec3 v=normalize(cameraPosition-vW);float fr=pow(1.0-max(dot(n,v),0.0),3.0);vec3 c=mix(uDeep,uShal,clamp(vH*.6+.45,0.0,1.0));c=mix(c,uSky,fr*.8);vec3 r=reflect(-uL,n);float sp=pow(max(dot(r,v),0.0),70.0);c+=vec3(1.0,.8,.5)*sp*1.3;float d=length(vW-cameraPosition);c=mix(c,uFog,smoothstep(80.0,520.0,d));gl_FragColor=vec4(c,1.0);}'});
-  var water=new T3.Mesh(new T3.PlaneGeometry(520,520,120,120).rotateX(-Math.PI/2),wm);water.frustumCulled=false;S.add(water);
+  var water=new T3.Mesh(new T3.PlaneGeometry(520,520,180,180).rotateX(-Math.PI/2),wm);water.frustumCulled=false;S.add(water);
   function island(x,z,r,sc,rt,lighthouse){var g=[];g.push(gXf(gCyl(r,r*1.5,1.6,22,[.92,.82,.58],true),m4tr(x,-.2,z)));g.push(gXf(gSphere(r*.9,18,10,function(){return [.4,.6,.28]}),m4mul(m4tr(x,.55,z),m4sc(1,.28,1))));
     for(var k=0;k<4;k++){var a=rt()*6.28,d=rt()*r*.6;g.push(wPalm(x+Math.cos(a)*d,z+Math.sin(a)*d,3.6+rt()*2.4,sc,rt))}return g}
   var bd=[];
@@ -3848,7 +3847,7 @@ TW.boat=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(9);
   var sm1=mesh(main,.9,0,true,true,true),sm2=mesh(jib,.9,0,true,true,true);sm1.material.emissive.set(0x4a4034);sm2.material.emissive.set(0x4a4034);veh.add(sm1);veh.add(sm2);
   veh.add(mesh(gMerge([gXf(gBox(.05,.7,.5,[.9,.25,.3]),m4tr(0,.4,7.0))]),.8,0,false,false,true));
   W.veh=veh;var bobT=0;
-  W.adjust=function(P,t){var y=wWave(P[0],P[2],t);P[1]=y+.15;bobT=t};
+  W.adjust=function(P,t){var y=wWave(P[0],P[2],t);P[1]=y+.6;bobT=t};
   W.upAt=function(P){var g=wWaveG(P[0],P[2],bobT);return vnrm([-g[0]*.8,1,-g[1]*.8])};
   W.fx=function(){};
   W.cam=function(P,T,Xv,Zv,frac){return {p:vadd(vadd(P,vmul(T,-9)),vadd([0,4.2,0],vmul(Xv,-10))),t:vadd(P,vadd(vmul(T,1.5),[0,2.6,0]))}};
