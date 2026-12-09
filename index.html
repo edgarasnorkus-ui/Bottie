@@ -3317,11 +3317,11 @@ function walEngine(kind){
       var rset=function(sp){var tt=c.currentTime,gr=Math.min(4,Math.floor(sp*5)),fr=sp*5-gr,f=95+fr*210+gr*22;o.frequency.setTargetAtTime(f,tt,.03);o2.frequency.setTargetAtTime(f*.5,tt,.03);o3.frequency.setTargetAtTime(f*1.003,tt,.03);lf.frequency.setTargetAtTime(700+f*4,tt,.05);nf.frequency.setTargetAtTime(1200+sp*2500,tt,.1)};
       var rr=null;return {set:function(sp){try{rset(sp)}catch(e){}},stop:function(){try{var tt=c.currentTime;out.gain.cancelScheduledValues(tt);out.gain.setTargetAtTime(0.0001,tt,.12);setTimeout(function(){src.forEach(function(n){try{n.stop()}catch(e){}});try{out.disconnect()}catch(e){}},700)}catch(e){}}}}
     else if(kind==='plane'){o=c.createOscillator();o.type='sawtooth';var lf2=c.createBiquadFilter();lf2.type='lowpass';lf2.frequency.value=380;o.connect(lf2);lf2.connect(out);o.start();src.push(o);nf=noise('bandpass',900,.6);base=62;mx=.035}
-    else if(kind==='rocket'){nf=noise('lowpass',260);o=c.createOscillator();o.type='sine';o.frequency.value=52;o.connect(out);o.start();src.push(o);mx=.06}
-    else{nf=noise('lowpass',520);mx=.03}
+    else if(kind==='rocket'){nf=noise('lowpass',320);var rb2=noise('bandpass',90,.8);o=c.createOscillator();o.type='sawtooth';o.frequency.value=48;var rlf=c.createBiquadFilter();rlf.type='lowpass';rlf.frequency.value=240;o.connect(rlf);rlf.connect(out);o.start();src.push(o);var o4=c.createOscillator();o4.type='sine';o4.frequency.value=36;o4.connect(out);o4.start();src.push(o4);mx=.32}
+    else{nf=noise('lowpass',650);var sw=noise('bandpass',1500,.7),sg=c.createGain();sg.gain.value=.55;var l1=c.createOscillator();l1.frequency.value=.33;var lg=c.createGain();lg.gain.value=380;l1.connect(lg);lg.connect(sw.frequency);l1.start();src.push(l1);var hs=noise('highpass',3500),l2=c.createOscillator();l2.frequency.value=.6;var lg2=c.createGain();lg2.gain.value=900;l2.connect(lg2);lg2.connect(hs.frequency);l2.start();src.push(l2);mx=.2}
     var t=c.currentTime;out.gain.exponentialRampToValueAtTime(mx,t+.35);
-    return {set:function(sp){try{var tt=c.currentTime;if(o&&base)o.frequency.setTargetAtTime(base+sp*(kind==='race'?170:60),tt,.08);if(nf)nf.frequency.setTargetAtTime((kind==='boat'?420:kind==='rocket'?200:800)+sp*(kind==='rocket'?260:500),tt,.1)}catch(e){}},
-      stop:function(){try{var tt=c.currentTime;out.gain.cancelScheduledValues(tt);out.gain.setTargetAtTime(0.0001,tt,.12);setTimeout(function(){src.forEach(function(n){try{n.stop()}catch(e){}});try{out.disconnect()}catch(e){}},700)}catch(e){}}}
+    return {set:function(sp){try{var tt=c.currentTime;if(o&&base)o.frequency.setTargetAtTime(base+sp*(kind==='race'?170:90),tt,.03);if(nf)nf.frequency.setTargetAtTime((kind==='boat'?520:kind==='rocket'?260:800)+sp*(kind==='rocket'?420:kind==='boat'?500:500),tt,.04)}catch(e){}},
+      stop:function(){try{var tt=c.currentTime;out.gain.cancelScheduledValues(tt);out.gain.setTargetAtTime(0.0001,tt,.06);setTimeout(function(){src.forEach(function(n){try{n.stop()}catch(e){}});try{out.disconnect()}catch(e){}},450)}catch(e){}}}
   }catch(e){return {set:function(){},stop:function(){}}}}
 function walConfetti(){
   var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:9400;pointer-events:none';cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);
@@ -3635,7 +3635,7 @@ function walMountT(host,sc,goal,bal,kid){
   function render(frac,thrust){
     var q=at(frac*.985),P=q.p.slice(),T=q.t,id=render.idle||0;if(W.adjust)W.adjust(P,tNow);if(W.sway)P[1]+=Math.sin(tNow*1.7)*W.sway*id;
     var up=W.upAt?W.upAt(P):W.up,Xv=vnrm(vcross(T,up));if(Math.abs(vdot(T,vnrm(up)))>.97)Xv=[1,0,0];var Zv=vcross(Xv,T);
-    if(W.bank){var q2=at(Math.min(1,frac*.985+.012)).t,tr=vdot(q2,Xv)*W.bank,tg=Math.max(-.7,Math.min(.7,tr))*(W.bankAlt?wsmooth(1.8,7,P[1]):1);bk+=(tg+(W.sway?Math.sin(tNow*1.1)*.07*id:0)-bk)*Math.min(1,render.dt*5);var cb=Math.cos(bk),sb2=Math.sin(bk),X2=vsub(vmul(Xv,cb),vmul(Zv,sb2)),Z2=vadd(vmul(Zv,cb),vmul(Xv,sb2));Xv=X2;Zv=Z2}
+    if(W.bank){var q2=at(Math.min(1,frac*.985+.012)).t,tr=vdot(q2,Xv)*W.bank,tg=Math.max(-(W.bankMax||.7),Math.min(W.bankMax||.7,tr))*(W.bankAlt?wsmooth(1.8,7,P[1]):1);bk+=(tg+(W.sway?Math.sin(tNow*1.1)*.07*id:0)-bk)*Math.min(1,render.dt*5);var cb=Math.cos(bk),sb2=Math.sin(bk),X2=vsub(vmul(Xv,cb),vmul(Zv,sb2)),Z2=vadd(vmul(Zv,cb),vmul(Xv,sb2));Xv=X2;Zv=Z2}
     mm.makeBasis(new T3.Vector3(Xv[0],Xv[1],Xv[2]),new T3.Vector3(T[0],T[1],T[2]),new T3.Vector3(Zv[0],Zv[1],Zv[2]));mm.setPosition(P[0],P[1],P[2]);veh.matrix.copy(mm);veh.matrixWorldNeedsUpdate=true;veh.updateMatrixWorld(true);
     if(W.fx)W.fx(thrust,render.dt,tNow);
     var wc=W.cam(P,T,Xv,Zv,frac);wc.p=vadd(wc.p,vmul(Xv,Math.sin(tNow*.35)*3*id));var kk=Math.min(1,render.dt*(W.camK||3.2));
@@ -3654,7 +3654,7 @@ function walMountT(host,sc,goal,bal,kid){
   function stepParts(dt){for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.t+=dt;if(p.t>=p.life){parts.splice(j,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}}
   var from=WAL.pos[kid]==null?0:WAL.pos[kid],to=F;WAL.pos[kid]=to;
   var dist=Math.abs(to-from);
-  var dur=Math.max(3000,Math.min(8000,dist*10000))*(W.slow||1),t0=null,last=null,eng=walEngine(W.eng),lastF=from,dings=[.25,.5,.75,1],done=dist<0.002,celeb=false,idle=done?1:0;
+  var dur=Math.max(3000,Math.min(8000,dist*10000))*(W.slow||1),t0=null,last=null,engR=null,eng={set:function(v){if(!engR)engR=walEngine(W.eng);engR.set(v)},stop:function(){if(engR)engR.stop()}},lastF=from,dings=[.25,.5,.75,1],done=dist<0.002,celeb=false,idle=done?1:0;
   try{var key='wal-done:'+kid+':'+goal;if(to>=1&&from<1&&bal>=goal&&!localStorage.getItem(key)){celeb=true;localStorage.setItem(key,'1')}}catch(e){}
   render(from,0);
   function step(ts){
@@ -3757,7 +3757,7 @@ TW.plane=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(7),LEG=1
 
 TW.race=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(3);
   X.L.set(-.22,.92,.3).normalize();sun.color.set(0xfff2dc);sun.intensity=3.1;X.hemi.color.set(0xbcd8ff);X.hemi.groundColor.set(0x4a6a3a);X.hemi.intensity=1.0;
-  var W={eng:'race',up:[0,1,0],shadow:18,dotS:.5,dotY:.5,camK:4,bank:.9};
+  var W={eng:'race',up:[0,1,0],shadow:18,dotS:.5,dotY:.5,camK:4,bank:.25,bankMax:.07};
   var XZ=[[0,0],[0,40],[25,82],[70,102],[112,86],[132,50],[117,8],[82,-18],[42,-44],[-8,-58],[-52,-34],[-70,8],[-60,52],[-30,92],[2,126],[42,152],[92,160],[142,148]];
   W.cp=[[XZ[0][0],0,XZ[0][1]]].concat(XZ.map(function(q){return [q[0],0,q[1]]}),[[XZ[XZ.length-1][0]+20,0,XZ[XZ.length-1][1]-10]]);
   S.fog=new T3.Fog(0xcfe6ff,140,700);S.background=new T3.Color(0xcfe6ff);
@@ -3818,7 +3818,7 @@ function wPalm(x,z,h,sc,rt){var parts=[],bx=0,bz=0,ang=rt()*6.28,lean=.12+rt()*.
   return gMerge(parts)}
 TW.boat=function(X){var T3=X.T3,S=X.S,mesh=X.mesh,sun=X.sun,i,rd=wRand(9);
   X.L.set(-.62,.3,.72).normalize();sun.color.set(0xffd2a0);sun.intensity=3.0;X.hemi.color.set(0xffd0b0);X.hemi.groundColor.set(0x2a5a7a);X.hemi.intensity=1.1;
-  var W={eng:'boat',slow:2.4,up:[0,1,0],shadow:14,dotS:.5,dotY:.4,camK:2.4,bank:2.2,labD:120};
+  var W={eng:'boat',slow:2.4,up:[0,1,0],shadow:14,dotS:.5,dotY:.4,camK:2.4,bank:2.2,bankMax:.35,labD:120};
   var XZ=[[0,0],[40,12],[80,-8],[125,10],[170,-12],[215,6],[260,-8],[305,8],[350,-4]];
   W.cp=[[0,0,0]].concat(XZ.map(function(q){return [q[0],0,q[1]]}),[[360,0,-4]]);
   var FOGC=0xf3b98a;S.fog=new T3.Fog(FOGC,90,520);S.background=new T3.Color(FOGC);
