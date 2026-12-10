@@ -3182,11 +3182,12 @@ var SSO=(function(){
     Object.keys(shown).forEach(function(k){if(!ids[k]){var s=shown[k];delete shown[k];hide(s.el)}});
     if(!curN&&norm.length&&now-lastRot>(lastRot?3500:0)){var it=norm[rot%norm.length];rot++;
       var el=show(it,bot);curN=el;lastRot=now;setTimeout(function(){hide(el,function(){curN=null;lastRot=Date.now()})},9000)}}
+  var frame=null,pt=[],pi=null;
+  function post(){try{if(!frame||!frame.contentWindow)return;cache=build();frame.contentWindow.postMessage({bottie:'ssitems',items:cache},'*')}catch(e){}}
   return {
-    start:function(){if(root)return;css();root=document.createElement('div');root.id='sso';top=document.createElement('div');top.className='st';bot=document.createElement('div');bot.className='sb';root.appendChild(top);root.appendChild(bot);document.body.appendChild(root);
-      shown={};curN=null;lastRot=Date.now()-2500;lastBuild=0;rot=0;tm=setInterval(tick,1000);setTimeout(tick,1200)},
-    stop:function(){clearInterval(tm);tm=null;if(root&&root.parentNode)root.parentNode.removeChild(root);root=top=bot=null;shown={};curN=null},
-    setCar:function(c){if(!c)return;c.at=Date.now();car=c;try{localStorage.setItem('bottie-sscar',JSON.stringify(c))}catch(e){}lastBuild=0}
+    start:function(f){frame=f;post();pt=[setTimeout(post,1500),setTimeout(post,4000)];pi=setInterval(post,15000)},
+    stop:function(){frame=null;pt.forEach(clearTimeout);pt=[];clearInterval(pi);pi=null},
+    setCar:function(c){if(!c)return;c.at=Date.now();car=c;try{localStorage.setItem('bottie-sscar',JSON.stringify(c))}catch(e){}setTimeout(post,300)}
   }})();
 
 /* Skärmsläckare över hela Bottie (planetsystemet ligger i display.html) */
@@ -3203,7 +3204,7 @@ var SSO=(function(){
     if(fr||document.hidden||!(innerWidth>innerHeight&&innerWidth>=900))return;
     fr=document.createElement('iframe');fr.src='display.html?ss=now&top=1&t='+Date.now();
     fr.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:99999;background:#02030a';
-    document.body.appendChild(fr);SSO.start()}
+    document.body.appendChild(fr);SSO.start(fr)}
   setInterval(function(){if(!fr&&Date.now()-last>IDLE)start()},5000);
 })();
 setInterval(tickClock,1000);
