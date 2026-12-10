@@ -213,6 +213,26 @@ section.view{display:none}section.view.on{display:block}
 .wxf .fc .tn,.wxf .fc .tx{width:34px;flex:none;font-weight:700;font-size:.9rem}.wxf .fc .tn{text-align:right;color:var(--muted);font-weight:500}
 .wxf .fc .bar{flex:1;height:7px;border-radius:99px;background:var(--bg);position:relative}
 .wxf .fc .bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#6aa8ff,#5FD4B0 50%,#FFC83D)}
+@media (min-width:900px) and (orientation:landscape){
+  #v-weather.on{max-width:1240px!important;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:14px;align-items:stretch}
+  #v-weather.on>*{grid-column:1/-1}
+  #v-weather.on>.wxA{grid-column:1;display:flex;flex-direction:column;min-width:0}
+  #v-weather.on>.wxB{grid-column:2;display:flex;flex-direction:column;min-width:0}
+  .wxA .wxh{flex:1;display:flex;flex-direction:column;margin-bottom:12px}
+  .wxA .wxh svg.art{margin-top:auto}
+  .wxB .wxg{flex:1;grid-auto-rows:1fr;margin-bottom:12px}
+  .wxh .t{font-size:4.4rem}
+  #v-weather .wxt{display:flex;flex-direction:column;padding:18px 20px 16px}
+  .wxt .v{font-size:2.7rem;margin:auto 0;min-height:0;padding:8px 0}
+  .wxt .v small{font-size:1.2rem}
+  .wxt .v svg{width:92px;height:92px}
+  .wxt .v svg[width="44"]{width:64px;height:70px}
+  .wxt svg.gx{height:64px!important;margin:6px 0 10px}
+  .wxt .r{font-size:.92rem;padding:3px 0}
+  .wxt .h{font-size:.82rem}
+  .wxf{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .wxf .fc:nth-child(2){border-top:0}
+}
 .wxs{padding:12px 16px;margin-bottom:12px}.wxs b{display:block}.wxs div{font-size:.85rem;color:var(--muted);margin-top:2px}
 .fc{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:2px solid var(--line)}
 .fc:first-child{border-top:0}
@@ -2021,13 +2041,14 @@ function renderWeather(){
   var fl=hero.querySelector('.fl');
   if(cu&&cu.fl!=null){fl.innerHTML='jaučiasi kaip<b></b>';fl.querySelector('b').textContent=deg(Math.round(cu.fl))}else fl.remove();
   hero.insertAdjacentHTML('beforeend',wxScene(WX.now.c,cu));
-  w.appendChild(hero);
+  var colA=document.createElement('div');colA.className='wxA';var colB=document.createElement('div');colB.className='wxB';w.appendChild(colA);w.appendChild(colB);
+  colA.appendChild(hero);
   if(cu&&cu.hr&&cu.hr.length>2){
     var hr=document.createElement('div');hr.className='wxr';hr.innerHTML='<div class="hd">KITOS VALANDOS</div><div class="hrow"></div>';
     var row=hr.querySelector('.hrow');
     cu.hr.forEach(function(h,i){var e=document.createElement('div');e.className='h'+(i===0?' n':'');
       e.innerHTML='<span></span>'+wxMini(h[2],h[3])+'<b></b><i></i>';e.querySelector('span').textContent=i===0?'Dabar':h[0]+':00';e.querySelector('b').textContent=deg(h[1]);e.querySelector('i').textContent=h[4]>0?h[4]+' mm':'';row.appendChild(e)});
-    w.appendChild(hr)}
+    colA.appendChild(hr)}
   if(cu){
     var g=document.createElement('div');g.className='wxg';
     function tl(cls,ic,title,big,rows,extra){var t=document.createElement('div');t.className='wxt '+cls;
@@ -2040,7 +2061,7 @@ function renderWeather(){
     if(cu.pr!=null)g.appendChild(tl('a3','gauge','Slėgis',[Math.round(cu.pr)+'<small>hPa</small>'],[['Tendencija',cu.pt==='up'?'↗ kyla':cu.pt==='down'?'↘ krenta':cu.pt==='flat'?'→ stabilus':'–']],wxSpark(cu.ps,cu.pi)));
     if(cu.uv!=null){var uv=Math.round(cu.uv*10)/10,ul=uv<3?'žemas':uv<6?'vidutinis':uv<8?'aukštas':'labai aukštas';
       g.appendChild(tl('a4','sun','UV indeksas',[String(uv).replace('.',',')],[['Šiandien',ul],['Saulėlydis',cu.ss]],wxUV(uv)))}
-    w.appendChild(g)}
+    colB.appendChild(g)}
   if(WX.sum){
     var sc=document.createElement('div');sc.className='wxs';
     var l1=document.createElement('b');l1.textContent=(WX.alerts&&WX.alerts.length)?'Prognozė artimiausioms 72 val.':'✓ Perspėjimų nėra artimiausias 72 val.';
