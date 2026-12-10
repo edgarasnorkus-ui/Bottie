@@ -172,6 +172,48 @@ section.view{display:none}section.view.on{display:block}
 .tile{text-align:left;width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:14px;font-weight:400}
 .tile h3{margin:0 0 4px;font-size:1rem;color:var(--muted)}
 .big{font-size:2.2rem;font-weight:800;line-height:1.1}
+
+/* Väderflik */
+#v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
+.wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
+.wxh .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wxh .d{font-size:.74rem;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.wxh .t{font-size:3.7rem;line-height:1;font-weight:300;margin:6px 0 2px;letter-spacing:-.03em}
+.wxh .c{font-size:1.15rem;font-weight:600}
+.wxh .pl{font-size:.88rem;color:var(--muted);margin-top:2px}
+.wxh .fl{background:var(--bg);border-radius:16px;padding:8px 12px;text-align:right;font-size:.8rem;color:var(--muted);line-height:1.35;white-space:nowrap}
+.wxh .fl b{display:block;font-size:1.15rem;color:var(--ink);font-weight:700}
+.wxh svg.art{color:var(--ink);display:block;width:calc(100% + 36px);margin:4px -18px 0;height:auto}
+.wxr{padding:12px 6px 12px 14px;margin-bottom:12px}
+.wxr .hd{font-size:.74rem;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:8px}
+.wxr .hrow{display:flex!important;flex-wrap:nowrap!important;gap:6px;overflow-x:auto;padding:2px 8px 4px 0;scrollbar-width:none;margin:0}.wxr .hrow::-webkit-scrollbar{display:none}
+.wxr .h{flex:none;width:58px;text-align:center;padding:8px 0;border-radius:18px;font-size:.8rem;color:var(--muted)}
+.wxr .h.n{background:var(--bg);color:var(--ink)}
+.wxr .h svg{width:26px;height:26px;display:block;margin:6px auto;color:var(--ink)}
+.wxr .h b{display:block;font-size:1.02rem;color:var(--ink);font-weight:700}
+.wxr .h i{display:block;font-style:normal;font-size:.7rem;color:#3a8fe0;height:.9rem}
+.wxg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#v-weather .wxt{padding:14px 14px 12px;min-width:0;overflow:hidden}
+#v-weather .wxt.a1{background:color-mix(in srgb,var(--card) 86%,#5FD4B0)}
+#v-weather .wxt.a2{background:color-mix(in srgb,var(--card) 88%,#3a8fe0)}
+#v-weather .wxt.a3{background:color-mix(in srgb,var(--card) 88%,#9b7bff)}
+#v-weather .wxt.a4{background:color-mix(in srgb,var(--card) 86%,#FFC83D)}
+.wxt .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wxt .h svg{width:17px;height:17px}
+.wxt .v{font-size:1.85rem;font-weight:500;margin:8px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:-.01em;min-height:56px}
+.wxt .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
+.wxt .r{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;color:var(--muted);padding:2px 0}
+.wxt .r b{font-weight:700;color:var(--ink)}
+.wxt svg.gx{display:block;width:100%;height:auto;margin:2px 0 6px}
+.wxf{padding:6px 16px;margin-bottom:12px}
+.wxf .fc{border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent);padding:10px 0;align-items:center;gap:10px}
+.wxf .fc:first-child{border-top:0}
+.wxf .fc .dn{width:104px;flex:none;font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxf .fc .pp{width:40px;white-space:nowrap;flex:none;color:#3a8fe0;font-size:.8rem;font-weight:600}
+.wxf .fc .tn,.wxf .fc .tx{width:34px;flex:none;font-weight:700;font-size:.9rem}.wxf .fc .tn{text-align:right;color:var(--muted);font-weight:500}
+.wxf .fc .bar{flex:1;height:7px;border-radius:99px;background:var(--bg);position:relative}
+.wxf .fc .bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#6aa8ff,#5FD4B0 50%,#FFC83D)}
+.wxs{padding:12px 16px;margin-bottom:12px}.wxs b{display:block}.wxs div{font-size:.85rem;color:var(--muted);margin-top:2px}
 .fc{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:2px solid var(--line)}
 .fc:first-child{border-top:0}
 @media (prefers-reduced-motion:reduce){#sheet,#sheet.open{transition:none}}
@@ -1912,30 +1954,111 @@ function renderHome(){
   t.appendChild(tile('Užrašai',String(live().length),live().length?'Spausk, kad pamatytum visus.':'Spausk, kad parašytum pirmąjį.','notes'));
   h.appendChild(t);
 }
+function wxIco(n){
+  var p={wind:'<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h14a2.5 2.5 0 1 1-2.5 2.5M3 16h7"/>',
+    drop:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+    gauge:'<circle cx="12" cy="12" r="8.5"/><path d="M12 12l3.2-4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'}[n]||'';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+}
+function wxKind(c){return c===0?'clear':c<=2?'part':c===3?'ov':c<=48?'fog':c<=67?'rain':c<=77?'snow':c<=82?'rain':c<=86?'snow':'thun'}
+function wxMini(c,day){
+  var k=wxKind(c),CL='<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/>',MN='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  p=k==='clear'?(day?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>':MN)
+   :k==='part'?(day?'<circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 3v1M3 8.5h1M4.6 4.6l.7.7M12.4 4.6l-.7.7"/>':'<path d="M11 3.5A4.5 4.5 0 1 0 14.5 9 3.6 3.6 0 0 1 11 3.5z"/>')+'<path d="M9 19h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8 13.3 2.9 2.9 0 0 0 9 19z"/>'
+   :k==='ov'?CL:k==='fog'?'<path d="M4 9h16M3 13h14M6 17h14"/>'
+   :k==='rain'?CL+'<path d="M9 20l1-2M13 20l1-2M17 20l1-2"/>':k==='snow'?CL+'<circle cx="9" cy="20" r=".6"/><circle cx="13" cy="21" r=".6"/><circle cx="17" cy="20" r=".6"/>'
+   :CL+'<path d="M12 15l-2 3h3l-2 3"/>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+}
+function wxMin(s){var p=String(s||'').split(':');return (+p[0])*60+(+p[1])}
+function wxScene(c,cu){
+  c=c||'';var snow=/Snieg/.test(c),rain=/Liet|Liūt|Dulks/.test(c),thun=/Perkūn/.test(c),fog=/Rūkas/.test(c),ovc=/Apsiniauk/.test(c),ov=ovc||snow||rain||thun||fog,clear=/^Giedra$/.test(c);
+  var day=cu?cu.day:true,nm=new Date(),now=nm.getHours()*60+nm.getMinutes(),sr=cu&&cu.sr?wxMin(cu.sr):480,ss=cu&&cu.ss?wxMin(cu.ss):960,f;
+  if(now>=sr&&now<=ss)f=(now-sr)/(ss-sr);else{var len=1440-ss+sr,el=now>=ss?now-ss:now+1440-ss;f=el/len;day=false}
+  var cxm=150,cym=88,rx=118,ry=66,mx=cxm-rx*Math.cos(Math.PI*f),my=cym-ry*Math.sin(Math.PI*f),col=day?'#ffb84d':'#ffd27a';
+  var s='<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><defs><radialGradient id="wxg"><stop offset="0" stop-color="'+col+'" stop-opacity=".6"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient><mask id="wxm"><rect width="300" height="120" fill="#fff"/><circle cx="'+(mx+7)+'" cy="'+(my-4)+'" r="12" fill="#000"/></mask></defs>';
+  var dim=(clear||/Daugiausia/.test(c))?1:ovc?.3:0;
+  if(dim>0)s+='<g opacity="'+dim+'"><circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="30" fill="url(#wxg)"/>'+(day?'<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="11" fill="'+col+'"/>':'<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="11" fill="'+col+'" mask="url(#wxm)"/>')+'</g>';
+  var K='M22 50a14 14 0 0 1 2-27.8A22 22 0 0 1 66 20a15 15 0 0 1 12 30z';
+  function cloud(x0,y0,k,o){return '<path d="'+K+'" transform="translate('+x0+' '+y0+') scale('+k+')" fill="var(--card)" stroke="currentColor" stroke-opacity=".7" stroke-width="'+(1.5/k).toFixed(2)+'" stroke-linejoin="round"/>'}
+  var bx;
+  if(ov){bx=70;s+=cloud(78,12,1.15)+cloud(150,8,.8)}else if(!clear){bx=Math.max(8,Math.min(222,mx-4));s+=cloud(bx,Math.max(0,my-24),.8)+cloud(222,12,.45)}else s+=cloud(212,14,.45);
+  if(rain)for(var i=0;i<7;i++){var x1=104+i*16;s+='<path d="M'+x1+' 72l-5 13" stroke="#5aa2f5" stroke-width="1.7" stroke-linecap="round" opacity="'+(.95-i%3*.22)+'"/>'}
+  if(snow)for(var i=0;i<8;i++)s+='<circle cx="'+(100+i*14)+'" cy="'+(76+(i%3)*8)+'" r="1.9" fill="#8fb4de"/>';
+  if(thun)s+='<path d="M146 66l-9 15h7l-4 12 13-17h-8l5-10z" fill="#ffc63a"/>';
+  if(fog)for(var i=0;i<3;i++)s+='<path d="M70 '+(72+i*8)+'h160" stroke="currentColor" stroke-opacity="'+(.4-i*.1)+'" stroke-width="1.6" stroke-linecap="round"/>';
+  s+='<path d="M0 104Q38 90 84 98T176 96T262 100T300 96V120H0z" fill="var(--bg)"/><path d="M0 104Q38 90 84 98T176 96T262 100T300 96" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>';
+  function pine(x,y,k){return '<g transform="translate('+x+' '+y+') scale('+k+')" fill="var(--card)" stroke="currentColor" stroke-opacity=".5" stroke-width="'+(1.3/k).toFixed(2)+'" stroke-linejoin="round"><path d="M0 0v6M0-24l-8 12h4l-6 9h20l-6-9h4z"/></g>'}
+  s+=pine(30,100,1)+pine(46,99,.7)+pine(268,101,1.1)+pine(250,99,.65);
+  if(cu)s+='<text x="'+(cxm-rx)+'" y="116" font-size="9" fill="currentColor" fill-opacity=".55" text-anchor="middle" font-family="inherit">'+cu.sr+'</text><text x="'+(cxm+rx)+'" y="116" font-size="9" fill="currentColor" fill-opacity=".55" text-anchor="middle" font-family="inherit">'+cu.ss+'</text>';
+  return s+'</svg>';
+}
+function wxCompass(deg){
+  return '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" style="color:var(--ink)"><circle cx="30" cy="30" r="27" fill="var(--card)" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/><circle cx="30" cy="30" r="21" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="1 4.2"/><g transform="rotate('+Math.round(deg+180)+' 30 30)"><path d="M30 9l6.5 22L30 27l-6.5 4z" fill="#ff9f5a"/><path d="M30 51l-3-9h6z" fill="currentColor" fill-opacity=".3"/></g><text x="30" y="9" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" fill-opacity=".6" font-family="inherit">Š</text></svg>';
+}
+function wxDirName(d){return ['Š','ŠR','R','PR','P','PV','V','ŠV'][Math.round((((d%360)+360)%360)/45)%8]}
+function wxDrop(rh){
+  var y=44-34*Math.max(0,Math.min(100,rh))/100,P='M24 4c9 11 18 20 18 31a18 18 0 0 1-36 0C6 24 15 15 24 4z';
+  return '<svg viewBox="0 0 48 52" width="44" height="48" aria-hidden="true"><defs><clipPath id="wxd"><path d="'+P+'"/></clipPath></defs><g clip-path="url(#wxd)"><rect x="0" y="0" width="48" height="52" fill="#3a8fe0" fill-opacity=".1"/><path d="M0 '+y+'q6-4 12 0t12 0t12 0t12 0V54H0z" fill="#3a8fe0" fill-opacity=".55"/></g><path d="'+P+'" fill="none" stroke="#3a8fe0" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+}
+function wxSpark(ps,pi){
+  if(!ps||ps.length<3)return '';
+  var mn=Math.min.apply(null,ps),mxv=Math.max.apply(null,ps),rg=Math.max(2,mxv-mn),W=130,H=34,pts=ps.map(function(v,i){return [(i/(ps.length-1)*W).toFixed(1),(H-3-(v-mn)/rg*(H-8)).toFixed(1)]}),d='M'+pts.map(function(p){return p.join(' ')}).join('L'),cp=pts[Math.min(pi,pts.length-1)];
+  return '<svg class="gx" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="height:34px;color:#7a5cf0" aria-hidden="true"><path d="'+d+'L'+W+' '+H+'L0 '+H+'z" fill="currentColor" fill-opacity=".1"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="'+cp[0]+'" cy="'+cp[1]+'" r="3.2" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/></svg>';
+}
+function wxUV(u){
+  var pos=Math.max(0,Math.min(100,u/11*100));
+  return '<div style="position:relative;height:7px;border-radius:99px;background:linear-gradient(90deg,#5FD4B0,#FFC83D 45%,#FF8a4d 75%,#e84a7f);margin:8px 0 10px"><i style="position:absolute;top:-4px;left:calc('+pos+'% - 7px);width:14px;height:14px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink);box-sizing:border-box"></i></div>';
+}
 function renderWeather(){
   var w=$('v-weather');w.innerHTML='';
   if(WX.alerts&&WX.alerts.length)w.appendChild(alertsBox(WX.alerts,false));
+  var cu=WX.cur,hero=document.createElement('div');hero.className='wxh';
+  var dt=new Date().toLocaleDateString('lt-LT',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+  hero.innerHTML='<div class="top"><div><div class="d"></div><div class="t"></div><div class="c"></div><div class="pl"></div></div><div class="fl"></div></div>';
+  var q=hero.querySelector;hero.querySelector('.d').textContent=dt;hero.querySelector('.t').textContent=deg(WX.now.t);hero.querySelector('.c').textContent=WX.now.c;hero.querySelector('.pl').textContent=WX.place;
+  var fl=hero.querySelector('.fl');
+  if(cu&&cu.fl!=null){fl.innerHTML='jaučiasi kaip<b></b>';fl.querySelector('b').textContent=deg(Math.round(cu.fl))}else fl.remove();
+  hero.insertAdjacentHTML('beforeend',wxScene(WX.now.c,cu));
+  w.appendChild(hero);
+  if(cu&&cu.hr&&cu.hr.length>2){
+    var hr=document.createElement('div');hr.className='wxr';hr.innerHTML='<div class="hd">KITOS VALANDOS</div><div class="hrow"></div>';
+    var row=hr.querySelector('.hrow');
+    cu.hr.forEach(function(h,i){var e=document.createElement('div');e.className='h'+(i===0?' n':'');
+      e.innerHTML='<span></span>'+wxMini(h[2],h[3])+'<b></b><i></i>';e.querySelector('span').textContent=i===0?'Dabar':h[0]+':00';e.querySelector('b').textContent=deg(h[1]);e.querySelector('i').textContent=h[4]>0?h[4]+' mm':'';row.appendChild(e)});
+    w.appendChild(hr)}
+  if(cu){
+    var g=document.createElement('div');g.className='wxg';
+    function tl(cls,ic,title,big,rows,extra){var t=document.createElement('div');t.className='wxt '+cls;
+      t.innerHTML='<div class="h">'+wxIco(ic)+'<span></span></div><div class="v"></div>';t.querySelector('.h span').textContent=title;
+      var v=t.querySelector('.v');var s=document.createElement('span');s.innerHTML=big[0];v.appendChild(s);if(big[1])v.insertAdjacentHTML('beforeend',big[1]);
+      if(extra)t.insertAdjacentHTML('beforeend',extra);
+      rows.forEach(function(r){var d=document.createElement('div');d.className='r';var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('b');b.textContent=r[1];d.appendChild(a);d.appendChild(b);t.appendChild(d)});return t}
+    if(cu.ws!=null)g.appendChild(tl('a1','wind','Vėjas',[Math.round(cu.ws)+'<small>m/s</small>',wxCompass(cu.wd||0)],[['Kryptis',wxDirName(cu.wd||0)+' · '+Math.round(cu.wd||0)+'°'],['Gūsiai',Math.round(cu.wg||0)+' m/s']]));
+    if(cu.rh!=null)g.appendChild(tl('a2','drop','Drėgmė',[cu.rh+'<small>%</small>',wxDrop(cu.rh)],[['Rasos taškas',cu.dew!=null?deg(Math.round(cu.dew*10)/10):'–'],['Debesuotumas',cu.cl+' %']]));
+    if(cu.pr!=null)g.appendChild(tl('a3','gauge','Slėgis',[Math.round(cu.pr)+'<small>hPa</small>'],[['Tendencija',cu.pt==='up'?'↗ kyla':cu.pt==='down'?'↘ krenta':cu.pt==='flat'?'→ stabilus':'–']],wxSpark(cu.ps,cu.pi)));
+    if(cu.uv!=null){var uv=Math.round(cu.uv*10)/10,ul=uv<3?'žemas':uv<6?'vidutinis':uv<8?'aukštas':'labai aukštas';
+      g.appendChild(tl('a4','sun','UV indeksas',[String(uv).replace('.',',')],[['Šiandien',ul],['Saulėlydis',cu.ss]],wxUV(uv)))}
+    w.appendChild(g)}
   if(WX.sum){
-    var sc=document.createElement('div');sc.className='card';sc.style.marginBottom='12px';
-    var l1=document.createElement('div');l1.style.fontWeight='700';
-    l1.textContent=(WX.alerts&&WX.alerts.length)?'Prognozė artimiausioms 72 val.':'✓ Perspėjimų nėra artimiausias 72 val.';
-    var l2=document.createElement('div');l2.className='meta';
+    var sc=document.createElement('div');sc.className='wxs';
+    var l1=document.createElement('b');l1.textContent=(WX.alerts&&WX.alerts.length)?'Prognozė artimiausioms 72 val.':'✓ Perspėjimų nėra artimiausias 72 val.';
+    var l2=document.createElement('div');
     l2.textContent='Stipriausi gūsiai '+WX.sum.g+' m/s'+(WX.sum.gt?' ('+WX.sum.gt+')':'')+' · sniego '+WX.sum.sn+' cm · lietaus '+WX.sum.rn+' mm';
     sc.appendChild(l1);sc.appendChild(l2);w.appendChild(sc);
   }
-  var c=document.createElement('div');c.className='card';
-  var top=document.createElement('div');top.innerHTML='<div class="meta"></div><div class="big"></div><div></div>';
-  top.children[0].textContent=WX.place;top.children[1].textContent='☁️ '+deg(WX.now.t);top.children[2].textContent=WX.now.c;
-  c.appendChild(top);
-  var box=document.createElement('div');box.style.marginTop='10px';
+  var c=document.createElement('div');c.className='wxf';
+  var lo=Math.min.apply(null,WX.days.map(function(d){return d[2]})),hi=Math.max.apply(null,WX.days.map(function(d){return d[1]})),sp=Math.max(1,hi-lo);
   WX.days.forEach(function(d){
     var r=document.createElement('div');r.className='fc';
-    var a=document.createElement('span');a.textContent=dayFull(d[0]);
-    var b=document.createElement('span');b.textContent='💧 '+d[3]+' %';
-    var e=document.createElement('strong');e.textContent=deg(d[1])+' / '+deg(d[2]);
-    r.appendChild(a);r.appendChild(b);r.appendChild(e);box.appendChild(r);
+    r.innerHTML='<span class="dn"></span><span class="pp"></span><span class="tn"></span><span class="bar"><i></i></span><span class="tx"></span>';
+    r.querySelector('.dn').textContent=dayFull(d[0]);r.querySelector('.pp').textContent=d[3]>0?'💧'+d[3]:'';
+    r.querySelector('.tn').textContent=deg(d[2]);r.querySelector('.tx').textContent=deg(d[1]);
+    var bi=r.querySelector('i');bi.style.left=((d[2]-lo)/sp*100)+'%';bi.style.width=Math.max(6,(d[1]-d[2])/sp*100)+'%';
+    c.appendChild(r);
   });
-  c.appendChild(box);w.appendChild(c);
+  w.appendChild(c);
   var n=document.createElement('p');n.className='meta';n.textContent=WX.live?'Tiesioginė prognozė iš Open-Meteo, gauta '+WX.at+'.':'Rodoma išsaugota prognozė, gauta '+WX.at+'. Šiuo metu nėra ryšio.';w.appendChild(n);
 }
 function toggleSet(){setView($('v-set').classList.contains('on')?'home':'set')}
@@ -2191,12 +2314,24 @@ function weatherSummary(h){
   }
   return {g:Math.round(g),gt:gt,sn:Math.round(sn),rn:Math.round(rn)};
 }
+function wxCur(j){
+  try{var c=j.current,d=j.daily,h=j.hourly||{},ix=-1,pt='';
+    try{ix=h.time.indexOf(String(c.time).slice(0,13)+':00')}catch(e){}
+    if(ix>=3&&h.pressure_msl){var df=h.pressure_msl[ix]-h.pressure_msl[ix-3];pt=df>1?'up':df<-1?'down':'flat'}
+    var T=c.temperature_2m,rh=c.relative_humidity_2m,dew=null;
+    if(rh>0){var a=17.62,b=243.12,g=Math.log(rh/100)+a*T/(b+T);dew=b*g/(a-g)}
+    return {fl:c.apparent_temperature,rh:rh,dew:dew,ws:c.wind_speed_10m,wd:c.wind_direction_10m,wg:c.wind_gusts_10m,pr:c.surface_pressure,pt:pt,cl:c.cloud_cover,day:c.is_day!==0,
+      sr:d.sunrise[0].slice(11,16),ss:d.sunset[0].slice(11,16),sr1:d.sunrise[1]?d.sunrise[1].slice(11,16):'',uv:d.uv_index_max[0],
+      hr:(function(){var o=[];if(ix<0)return o;for(var i=ix;i<Math.min(h.time.length,ix+13);i++)o.push([h.time[i].slice(11,13),Math.round(h.temperature_2m[i]),h.weather_code[i],h.is_day?h.is_day[i]:1,Math.round((h.precipitation[i]||0)*10)/10]);return o})(),
+      ps:(function(){var o=[];if(ix<0||!h.pressure_msl)return o;for(var i=Math.max(0,ix-12);i<Math.min(h.time.length,ix+13);i++)o.push(h.pressure_msl[i]);return o})(),pi:Math.min(12,Math.max(0,ix))}}
+  catch(e){return null}
+}
 function loadWeather(lat,lon,place){
-  var u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,snowfall,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=temperature_2m,precipitation,snowfall,wind_gusts_10m,weather_code&wind_speed_unit=ms&timezone=auto';
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,snowfall,precipitation,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,is_day,cloud_cover&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&hourly=temperature_2m,precipitation,snowfall,wind_gusts_10m,weather_code,pressure_msl,is_day&wind_speed_unit=ms&timezone=auto';
   fetch(u).then(function(r){return r.json()}).then(function(j){
     var d=j.daily,days=[];
     for(var i=0;i<d.time.length;i++){days.push([i===0?'Šiandien':(function(w){return w.charAt(0).toUpperCase()+w.slice(1)})(new Date(d.time[i]+'T12:00').toLocaleDateString('lt-LT',{weekday:'long'})),Math.round(d.temperature_2m_max[i]),Math.round(d.temperature_2m_min[i]),d.precipitation_probability_max[i]||0])}
-    WX={place:place,live:true,at:new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'}),now:{t:Math.round(j.current.temperature_2m),c:nowLabel(j)},days:days,alerts:calcAlerts(j.hourly),sum:weatherSummary(j.hourly),ts:Date.now()};
+    WX={place:place,live:true,at:new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'}),now:{t:Math.round(j.current.temperature_2m),c:nowLabel(j)},days:days,alerts:calcAlerts(j.hourly),sum:weatherSummary(j.hourly),cur:wxCur(j),ts:Date.now()};
     try{localStorage.setItem('bottie-wx',JSON.stringify(WX))}catch(e){}
     renderWeather();if($('v-home').classList.contains('on'))renderHome();
   }).catch(function(){});
