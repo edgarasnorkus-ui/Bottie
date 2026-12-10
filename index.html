@@ -4312,7 +4312,7 @@ function renderChores(){
   v.appendChild(grid);
 }
 (function(){var cf=cfgItem();if(!cf.petSeed){cf.petSeed=1;if(!person('Ozzy')){cf.children.push({name:'Ozzy',color:'#E8B04A',adult:false,pet:true})}touch(cf);save()}})();
-try{if(sessionStorage.getItem('wasdisp')==='1'){sessionStorage.removeItem('wasdisp');setTimeout(function(){try{toast('Puslapis buvo perkrautas')}catch(e){}},800)}}catch(e){}
+try{if(sessionStorage.getItem('wasdisp')==='1'){sessionStorage.removeItem('wasdisp');setTimeout(function(){try{var tb=$('tabs'),r=tb.getBoundingClientRect(),el=document.elementFromPoint(innerWidth/2,r.top+r.height/2);toast('Puslapis buvo perkrautas · v3D12 · tabs '+tb.scrollWidth+'/'+tb.clientWidth+' · '+(el?(el.id||el.tagName):'?')+' · '+document.body.className+' · '+(window.THREE?'T':'-')+(WAL.tr?'G':'-'))}catch(e){}},800)}}catch(e){}
 render();check();setView('home');
 setInterval(function(){check();render();if($('v-home').classList.contains('on'))renderHome()},5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
