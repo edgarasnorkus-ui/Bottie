@@ -637,7 +637,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v82');return}
+  if(DEMO){note('Demo-data · v84');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -658,7 +658,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v82 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v84 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null;D.people=null}
     else{
       var k=h.car;
@@ -742,18 +742,20 @@ function genPlanetTex(name){
 function mkPlanetR(name,rpx,tilt){
   var n=Math.max(6,Math.round(rpx)),S=n*2,cv=document.createElement('canvas');cv.width=S;cv.height=S;var cx=cv.getContext('2d'),img=cx.createImageData(S,S),dat=img.data;
   var nx=new Float32Array(S*S),ny=new Float32Array(S*S),nz=new Float32Array(S*S),lon=new Float32Array(S*S),lat=new Float32Array(S*S),m=new Uint8Array(S*S),ct=Math.cos(tilt),st=Math.sin(tilt);
-  for(var j=0;j<S;j++)for(var i=0;i<S;i++){var x=(i+.5)/n-1,y=(j+.5)/n-1,dd=x*x+y*y,k=j*S+i;if(dd>1){m[k]=0;continue}m[k]=1;var z=Math.sqrt(1-dd);nx[k]=x;ny[k]=y;nz[k]=z;
+  for(var j=0;j<S;j++)for(var i=0;i<S;i++){var x=(i+.5)/n-1,y=(j+.5)/n-1,dd=x*x+y*y,k=j*S+i;var rho=Math.sqrt(dd),al=(1+.5/n-rho)*n;if(al<=0){m[k]=0;continue}m[k]=al>=1?255:(al*255|0);var z=Math.sqrt(Math.max(0,1-dd));if(dd>1){x/=rho;y/=rho;z=0}nx[k]=x;ny[k]=y;nz[k]=z;
     var up=x*st-y*ct,rt=x*ct+y*st;lat[k]=Math.asin(Math.max(-1,Math.min(1,up)));lon[k]=Math.atan2(rt,z)}
   var rim=PTEX[name].rim;
   return {cv:cv,S:S,draw:function(tex,rot,lx,ly){
     var L2=Math.hypot(lx,ly,.35),Lx=lx/L2,Ly=ly/L2,Lz=.35/L2,PI=Math.PI,TW=PTW,TH=PTH;
     for(var k=0;k<S*S;k++){var p=k*4;if(!m[k]){dat[p+3]=0;continue}
       var u=(((lon[k]+rot)/(2*PI))%1+1)%1,v=.5-lat[k]/PI;if(v<0)v=0;if(v>.999)v=.999;
-      var ti=((v*TH|0)*TW+(u*TW|0))*4,r=tex[ti],g=tex[ti+1],b=tex[ti+2];
+      var fu=u*TW-.5,i0=Math.floor(fu),fx=fu-i0,i1=(i0+1+TW)%TW;i0=(i0+TW)%TW;var fv=v*TH-.5,j0=Math.floor(fv),fy=fv-j0,j1=j0+1;if(j0<0)j0=0;if(j1>TH-1)j1=TH-1;if(j0>TH-1)j0=TH-1;
+      var t00=(j0*TW+i0)*4,t10=(j0*TW+i1)*4,t01=(j1*TW+i0)*4,t11=(j1*TW+i1)*4,w00=(1-fx)*(1-fy),w10=fx*(1-fy),w01=(1-fx)*fy,w11=fx*fy,
+      r=tex[t00]*w00+tex[t10]*w10+tex[t01]*w01+tex[t11]*w11,g=tex[t00+1]*w00+tex[t10+1]*w10+tex[t01+1]*w01+tex[t11+1]*w11,b=tex[t00+2]*w00+tex[t10+2]*w10+tex[t01+2]*w01+tex[t11+2]*w11;
       var dif=nx[k]*Lx+ny[k]*Ly+nz[k]*Lz,day=dif<=-.08?0:dif>=.3?1:(dif+.08)/.38,sh=.07+.93*Math.max(0,dif);sh*=.62+.38*Math.pow(nz[k],.45);
       var nr=r*sh*day+r*.04*(1-day),ng=g*sh*day+g*.04*(1-day),nb=b*sh*day+b*.07*(1-day);
       var rm=Math.pow(1-nz[k],2.6)*(.18+.82*Math.max(0,dif+.25));nr+=rim[0]*130*rm;ng+=rim[1]*130*rm;nb+=rim[2]*130*rm;
-      dat[p]=nr>255?255:nr;dat[p+1]=ng>255?255:ng;dat[p+2]=nb>255?255:nb;dat[p+3]=255}
+      dat[p]=nr>255?255:nr;dat[p+1]=ng>255?255:ng;dat[p+2]=nb>255?255:nb;dat[p+3]=m[k]}
     cx.putImageData(img,0,0);return cv}}}
 
 window.addEventListener('message',function(e){if(e.data&&e.data.bottie==='ssitems'){SS.items=e.data.items||[];SS.morning=e.data.morning||null;SS.kids=e.data.kids||[];SS.iss=e.data.iss||0}});
@@ -865,7 +867,7 @@ function ssStart(){
     E.nx=new Float32Array(S*S);E.ny=new Float32Array(S*S);E.nz=new Float32Array(S*S);E.lon=new Float32Array(S*S);E.lat=new Float32Array(S*S);E.m=new Uint8Array(S*S);
     var tilt=.41,ct=Math.cos(tilt),st=Math.sin(tilt);
     for(var j=0;j<S;j++)for(var i=0;i<S;i++){var x=(i+.5)/n-1,y=(j+.5)/n-1,d=x*x+y*y,k=j*S+i;
-      if(d>1){E.m[k]=0;continue}E.m[k]=1;var z=Math.sqrt(1-d);E.nx[k]=x;E.ny[k]=y;E.nz[k]=z;
+      var rho=Math.sqrt(d),al=(1+.5/n-rho)*n;if(al<=0){E.m[k]=0;continue}E.m[k]=al>=1?255:(al*255|0);var z=Math.sqrt(Math.max(0,1-d));if(d>1){x/=rho;y/=rho;z=0}E.nx[k]=x;E.ny[k]=y;E.nz[k]=z;
       var yy=-y*ct-z*st,zz=-y*st+z*ct;E.lat[k]=Math.asin(Math.max(-1,Math.min(1,yy)));E.lon[k]=Math.atan2(x,zz)}
   }
   function earthDraw(rot,lx,ly){
@@ -886,7 +888,7 @@ function ssStart(){
       var rim=Math.pow(1-E.nz[k],2.4)*(.25+.75*Math.max(0,dif+.3));nr+=70*rim;ng+=130*rim;nb+=230*rim;
       // solglitter i havet
       if(!land&&ca<.3&&dif>0){var rz=2*dif*E.nz[k]-Lz,sp=rz>0?Math.pow(rz,90)*55*(1-ca):0;nr+=sp;ng+=sp;nb+=sp}
-      d[p]=nr>255?255:nr;d[p+1]=ng>255?255:ng;d[p+2]=nb>255?255:nb;d[p+3]=255}
+      d[p]=nr>255?255:nr;d[p+1]=ng>255?255:ng;d[p+2]=nb>255?255:nb;d[p+3]=E.m[k]}
     E.cx.putImageData(E.img,0,0);return E.cv}
   function nightF(){
     if(/[?&]night=1/.test(location.search))return 1;
@@ -900,8 +902,8 @@ function ssStart(){
       if(SS.on)SS.raf=requestAnimationFrame(frame)}}
   function frame0(now){
     if(!SS.on)return;
-    if(now-(SS.lf||0)<28){SS.raf=requestAnimationFrame(frame);return}
-    SS.lf=now;SS.nf=nightF();
+    var iv=(SS.nf||0)>.5?33.3:22.2;if(now<(SS.nt||0)-2){SS.raf=requestAnimationFrame(frame);return}
+    SS.nt=Math.max((SS.nt||now)+iv,now-iv);SS.lf=now;SS.nf=nightF();
     var t=(now-t0)/1000,dtf=Math.min(.05,t-(SS.tp||t));SS.tp=t;var cx=W/2,cy=H/2,maxR=Math.min(W*.46,H*.95),u=Math.min(W,H)/820;
     ctx.clearRect(0,0,W,H);
     // stjärnor
