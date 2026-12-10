@@ -3287,6 +3287,44 @@ function dispPage(n,quiet){
   window.addEventListener('message',function(e){if(e.data&&e.data.bottie==='back')dispPage(0)});
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
+var ISSP=(function(){
+  var pass=null,lastCalc=0,loading=false,R=Math.PI/180;
+  function sunPos(d){var n=d/864e5+2440587.5-2451545,L=(280.46+.9856474*n)%360,g=((357.528+.9856003*n)%360)*R,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,eps=(23.439-4e-7*n)*R;
+    return {ra:Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec:Math.asin(Math.sin(eps)*Math.sin(lam)),lam:lam,eps:eps,n:n}}
+  function sunAlt(d,lat,lon){var p=sunPos(d),gm=((280.46061837+360.98564736629*p.n)%360)*R,H=gm+lon*R-p.ra;
+    return Math.asin(Math.sin(lat*R)*Math.sin(p.dec)+Math.cos(lat*R)*Math.cos(p.dec)*Math.cos(H))/R}
+  function sunlit(S,eci,d){var p=sunPos(d),sx=Math.cos(p.dec)*Math.cos(p.ra),sy=Math.cos(p.dec)*Math.sin(p.ra),sz=Math.sin(p.dec),
+    dot=eci.x*sx+eci.y*sy+eci.z*sz;if(dot>0)return true;var r2=eci.x*eci.x+eci.y*eci.y+eci.z*eci.z,perp=Math.sqrt(Math.max(0,r2-dot*dot));return perp>6371}
+  function calc(S,tle){
+    var l=myLoc(),rec=S.twoline2satrec(tle[0],tle[1]),obs={latitude:l.lat*R,longitude:l.lon*R,height:.1},t0=Date.now(),best=null,cur=null,step=15e3;
+    for(var t=t0-6e5;t<t0+3*864e5;t+=step){
+      var d=new Date(t),pv=S.propagate(rec,d);if(!pv||!pv.position)continue;
+      var gm=S.gstime(d),la=S.ecfToLookAngles(obs,S.eciToEcf(pv.position,gm)),el=la.elevation/R,vis=el>=10&&sunAlt(d,l.lat,l.lon)<=-6&&sunlit(S,pv.position,d);
+      if(vis){if(!cur)cur={st:t,en:t,mx:el,az0:la.azimuth/R,az1:la.azimuth/R,azm:la.azimuth/R};cur.en=t;cur.az1=la.azimuth/R;if(el>cur.mx){cur.mx=el;cur.azm=la.azimuth/R}}
+      else if(cur){if(cur.en>t0&&!best){best=cur}cur=null;if(best)break}}
+    if(cur&&!best&&cur.en>t0)best=cur;
+    return best}
+  function load(cb){
+    if(window.satellite)return cb(window.satellite);
+    var sc=document.createElement('script');sc.src='satellite.min.js';sc.onload=function(){cb(window.satellite)};sc.onerror=function(){};document.head.appendChild(sc)}
+  function getTle(cb){
+    var c=null;try{c=JSON.parse(localStorage.getItem('bottie-tle')||'null')}catch(e){}
+    if(c&&Date.now()-c.t<432e5)return cb(c.l);
+    fetch('https://api.wheretheiss.at/v1/satellites/25544/tles').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.line1)throw 0;var l=[j.line1,j.line2];try{localStorage.setItem('bottie-tle',JSON.stringify({t:Date.now(),l:l}))}catch(e){}cb(l)}).catch(function(){if(c)cb(c.l)})}
+  function refresh(){
+    if(loading||Date.now()-lastCalc<18e5)return;loading=true;lastCalc=Date.now();
+    getTle(function(tle){load(function(S){try{pass=calc(S,tle)}catch(e){}loading=false})});
+    setTimeout(function(){loading=false},20000)}
+  function dn(a){return wxDirName(a)}
+  function item(){
+    refresh();if(!pass)return null;var now=Date.now();if(pass.en<now){pass=null;lastCalc=0;return null}
+    var m=Math.round((pass.st-now)/6e4),dur=Math.max(1,Math.round((pass.en-pass.st)/6e4)),on=pass.st<=now;
+    if(!on&&m>60)return null;
+    var hh=new Date(pass.st);hh=('0'+hh.getHours()).slice(-2)+':'+('0'+hh.getMinutes()).slice(-2);
+    return {id:'iss',ico:'🛰️',lab:'Tarptautinė kosminė stotis',big:on?'Matosi dabar!':'ISS po '+m+' min.',sub:(on?'':hh+' · ')+dn(pass.az0)+' → '+dn(pass.az1)+' · aukštis '+Math.round(pass.mx)+'° · '+dur+' min.',lv:(on||m<=10)?1:0,pin:(on||m<=10)?1:0}}
+  return {item:item,soon:function(){if(!pass)return 0;var n=Date.now();return pass.st-n<6e5&&pass.en>n?1:0}}
+})();
 var SSO=(function(){
   var people=[],prevSt={},arr={},carDone=0,root=null,top=null,bot=null,tm=null,shown={},rot=0,lastRot=0,cache=[],lastBuild=0,car=null,curN=null;
   try{car=JSON.parse(localStorage.getItem('bottie-sscar')||'null')}catch(e){}
@@ -3332,6 +3370,7 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
       if(p.st==='home'){if(arr[nm]&&now<arr[nm])o.push({id:'hmok'+nm,ico:'🏠',lab:nm,big:'Namie!',sub:'ką tik parvyko',ok:1,pin:1,lv:0})}
       else{var et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null;
         if((et!=null&&et<=45)||(p.dir==='towards'&&km!=null&&km<=25))o.push({id:'hm'+nm,ico:'🚗',lab:nm+' · pakeliui namo',big:et!=null?'~'+et+' min.':(Math.round(km*10)/10+' km').replace('.',','),sub:(et!=null&&km!=null)?(Math.round(km*10)/10+' km nuo namų').replace('.',','):'artėja prie namų',lv:(et!=null&&et<=10)?1:0,pin:1})}})}catch(e){}
+    try{var ip=ISSP.item();if(ip)o.push(ip)}catch(e){}
     try{var nx=null;o.forEach(function(i){if(i.mins>0&&(!nx||i.mins<nx.mins))nx=i});
       if(nx){nx.id='next';nx.pin=1;nx.lab='Toliau · '+nx.lab}}catch(e){}
     return o}
@@ -3359,7 +3398,7 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
     try{var dk=dkey(d);dayList(new Date(new Date().setHours(0,0,0,0))).filter(function(e){return !(e.acks&&e.acks[dk])}).slice(0,5).forEach(function(e){o.ev.push({t:e.time||'',title:e.title,child:e.child||''})})}catch(e){}
     try{var cs=currentSlot(),pk=priceInfo();if(cs)o.pr={now:ore(cs.total),best:pk?hhmm(pk.best):'',bv:pk?pk.bv:null}}catch(e){}
     return o}
-  function post(){try{if(!frame||!frame.contentWindow)return;cache=build();var mo=morningData();if(mo)cache=cache.filter(function(i){return !/^(wx|pr|day)$/.test(i.id)});frame.contentWindow.postMessage({bottie:'ssitems',items:cache,morning:mo,kids:kidsData()},'*')}catch(e){}}
+  function post(){try{if(!frame||!frame.contentWindow)return;cache=build();var mo=morningData();if(mo)cache=cache.filter(function(i){return !/^(wx|pr|day)$/.test(i.id)});frame.contentWindow.postMessage({bottie:'ssitems',items:cache,morning:mo,kids:kidsData(),iss:ISSP.soon()},'*')}catch(e){}}
   return {
     items:function(){return cache||[]},
     start:function(f){frame=f;post();pt=[setTimeout(post,1500),setTimeout(post,4000)];pi=setInterval(post,15000)},
