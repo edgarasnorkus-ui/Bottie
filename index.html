@@ -3288,7 +3288,7 @@ function dispPage(n,quiet){
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
 var SSO=(function(){
-  var root=null,top=null,bot=null,tm=null,shown={},rot=0,lastRot=0,cache=[],lastBuild=0,car=null,curN=null;
+  var carDone=0,root=null,top=null,bot=null,tm=null,shown={},rot=0,lastRot=0,cache=[],lastBuild=0,car=null,curN=null;
   try{car=JSON.parse(localStorage.getItem('bottie-sscar')||'null')}catch(e){}
   function css(){if(document.getElementById('sso-css'))return;var s=document.createElement('style');s.id='sso-css';s.textContent=
    '#sso{position:fixed;inset:0;z-index:100000;pointer-events:none;font-family:inherit;color:#fff}'+
@@ -3308,20 +3308,24 @@ var SSO=(function(){
     try{notes.filter(isDue).slice(0,2).forEach(function(n){o.push({id:'due'+n.id,ico:'🔔',lab:'Priminimas',big:String(n.text).slice(0,70),sub:'dabar',lv:2})})}catch(e){}
     try{var evs=dayList(new Date(new Date().setHours(0,0,0,0)));
       evs.filter(function(e){return e.time&&!(e.acks&&e.acks[dk])}).forEach(function(e){var p=e.time.split(':'),m=(+p[0])*60+(+p[1]),df=m-mins;
-        if(df<-15)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'⏰',lab:'Pavėlavo · '+(e.child?e.child+' · ':'')+e.time,big:e.title,sub:'prieš '+(-df<60?(-df)+' min.':Math.floor(-df/60)+' val. '+((-df)%60)+' min.'),lv:2});else if(df>=-15&&df<=180)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'📅',lab:(e.child?e.child+' · ':'')+e.time,big:e.title,sub:df>0?'po '+(df<60?df+' min.':Math.floor(df/60)+' val. '+(df%60)+' min.'):'prasideda dabar',lv:df<=60?1:0})});
+        if(df<-15)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'⏰',lab:'Pavėlavo · '+(e.child?e.child+' · ':'')+e.time,big:e.title,sub:'prieš '+(-df<60?(-df)+' min.':Math.floor(-df/60)+' val. '+((-df)%60)+' min.'),lv:2});else if(df>=-15&&df<=180)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'📅',lab:(e.child?e.child+' · ':'')+e.time,big:e.title,sub:df>0?'po '+(df<60?df+' min.':Math.floor(df/60)+' val. '+(df%60)+' min.'):'prasideda dabar',lv:df<=60?1:0,mins:df,go:'cal'})});
       var opn=evs.filter(function(e){return !(e.acks&&e.acks[dk])});
       if(evs.length)o.push({id:'day',ico:'✅',lab:'Šiandienos veiklos',big:opn.length+' liko',sub:opn[0]?((opn[0].time?opn[0].time+' ':'')+opn[0].title):'Viskas atlikta!',lv:0})}catch(e){}
     try{var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind&&n.due>now}).sort(function(a,b){return a.due-b.due})[0];
-      if(up&&up.due-now<864e5)o.push({id:'up'+up.id,ico:'⏰',lab:'Kitas priminimas',big:String(up.text).slice(0,70),sub:fmt(up.due),lv:(up.due-now<36e5?1:0)})}catch(e){}
+      if(up&&up.due-now<864e5)o.push({id:'up'+up.id,ico:'⏰',lab:'Kitas priminimas',big:String(up.text).slice(0,70),sub:fmt(up.due),lv:(up.due-now<36e5?1:0),mins:Math.round((up.due-now)/6e4),go:'notes'})}catch(e){}
     try{if(WX&&WX.now){if(WX.alerts&&WX.alerts.length)o.push({id:'wxa',ico:'⚠️',lab:'Orų perspėjimas',big:WX.alerts[0].txt,sub:WX.alerts[0].day||'',lv:1});
       o.push({id:'wx',ico:'☁️',lab:'Orai · '+WX.place,big:deg(WX.now.t),sub:WX.now.c+' · kritulių tikimybė '+WX.days[0][3]+' %',lv:0})}}catch(e){}
-    try{var cs=currentSlot();if(cs)o.push({id:'pr',ico:'⚡',lab:'Elektros kaina dabar',big:ore(cs.total)+' öre',sub:(LV[cs.level]||'')+' · už kWh',lv:/EXPENSIVE/.test(cs.level||'')?1:0})}catch(e){}
+    try{var cs=currentSlot();if(cs)var pk=(function(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0=Date.now(),vs=[],ts=[];all.forEach(function(s){var st=new Date(s.startsAt).getTime();if(st+36e5>t0&&st<t0+12*36e5){vs.push(ore(s.total));ts.push(st)}});
+          if(vs.length<3)return null;var idx=vs.map(function(v,i){return i}).sort(function(a,b){return vs[a]-vs[b]}),n=Math.max(1,Math.round(vs.length/6)),ch=idx.slice(1,n+1);ch.push(idx[0]);return {vs:vs,ch:ch,best:ts[idx[0]],bv:vs[idx[0]]}}catch(e){return null}})();
+        o.push({id:'pr',ico:'⚡',lab:'Elektros kaina dabar',big:ore(cs.total)+' öre',sub:pk&&pk.vs[0]!==pk.bv?'pigiausia '+hhmm(pk.best)+' · '+pk.bv+' öre':(LV[cs.level]||'')+' · už kWh',lv:/EXPENSIVE/.test(cs.level||'')?1:0,spark:pk?pk.vs:null,cheap:pk?pk.ch:null,go:'price'})}catch(e){}
     try{kidsList().forEach(function(k){var it=walItem(k.name,false);if(it&&+it.goal>0){var b=walBal(it),g=+it.goal,nx=[.25,.5,.75,1].map(function(s){return Math.round(g*s)}).filter(function(a){return a>b})[0];
       o.push({id:'wal'+k.name,ico:'🐷',lab:'Piniginė · '+k.name,big:kr(b)+' / '+kr(g),sub:Math.round(100*b/g)+' %'+(nx&&nx<g?' · kitas sustojimas '+kr(nx):(b>=g?' · tikslas pasiektas!':'')),bar:Math.min(1,b/g),lv:0})}})}catch(e){}
     try{var kk=kidsList();if(kk.length)o.push({id:'pts',ico:'🟡',lab:'Užduotys šią savaitę',big:kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🟡',sub:kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · '),lv:0})}catch(e){}
-    try{if(car&&car.soc!=null&&now-(car.at||0)<6*36e5){var low=car.soc<20&&!car.charging;
-      o.push({id:'car',ico:car.charging?'🔌':'🚗',lab:'Automobilis'+(car.name?' · '+car.name:''),big:car.soc+' %'+(car.charging?' ⚡':''),
+    try{if(car&&car.soc!=null&&now-(car.at||0)<6*36e5){var low=car.soc<20&&!car.charging,fin=now<carDone;
+      o.push({id:'car',chg:car.charging?1:0,ok:fin?1:0,pin:fin?1:0,go:'disp',ico:car.charging?'🔌':fin?'✅':'🚗',lab:(fin?'Įkrauta · ':'Automobilis')+(car.name?(fin?'':' · ')+car.name:''),big:car.soc+' %'+(car.charging?' ⚡':''),
         sub:(car.charging?'kraunasi'+(car.power?' · '+car.power+' kW':'')+(car.limit?' · iki '+car.limit+' %':''):(car.plugged?'prijungtas, nekraunama':'neprijungtas'))+' · '+car.range+' km'+(car.place?' · '+car.place:''),bar:car.soc/100,lv:low?1:0})}}catch(e){}
+    try{var nx=null;o.forEach(function(i){if(i.mins>0&&(!nx||i.mins<nx.mins))nx=i});
+      if(nx){nx.id='next';nx.pin=1;nx.lab='Toliau · '+nx.lab}}catch(e){}
     return o}
   function html(it){return '<div class="l"><b>'+it.ico+'</b><span></span></div><div class="b"></div><div class="s"></div>'+(it.bar!=null?'<div class="bar"><i style="width:0"></i></div>':'')}
   function fill(el,it){el.querySelector('.l span').textContent=it.lab;el.querySelector('.b').textContent=it.big;el.querySelector('.s').textContent=it.sub||'';el.querySelector('.l b').textContent=it.ico;
@@ -3341,9 +3345,10 @@ var SSO=(function(){
   var frame=null,pt=[],pi=null;
   function post(){try{if(!frame||!frame.contentWindow)return;cache=build();frame.contentWindow.postMessage({bottie:'ssitems',items:cache},'*')}catch(e){}}
   return {
+    items:function(){return cache||[]},
     start:function(f){frame=f;post();pt=[setTimeout(post,1500),setTimeout(post,4000)];pi=setInterval(post,15000)},
     stop:function(){frame=null;pt.forEach(clearTimeout);pt=[];clearInterval(pi);pi=null},
-    setCar:function(c){if(!c)return;c.at=Date.now();car=c;try{localStorage.setItem('bottie-sscar',JSON.stringify(c))}catch(e){}setTimeout(post,300)}
+    setCar:function(c){if(!c)return;c.at=Date.now();try{if(car&&car.charging&&!c.charging&&c.soc!=null&&(c.limit?c.soc>=c.limit-2:c.soc>=80))carDone=Date.now()+10*60000}catch(e){}car=c;try{localStorage.setItem('bottie-sscar',JSON.stringify(c))}catch(e){}setTimeout(post,300)}
   }})();
 
 /* Skärmsläckare över hela Bottie (planetsystemet ligger i display.html) */
@@ -3360,10 +3365,10 @@ var SSO=(function(){
   window.addEventListener('message',function(e){
     var m=e.data&&e.data.bottie;if(!m)return;
     if(m==='act')act();else if(m==='ssend')stop();
-    else if(m==='ssopen'){var id=String(e.data.id||''),v=null;stop();
+    else if(m==='ssopen'){var id=String(e.data.id||''),v=null,it0=null;try{it0=SSO.items().filter(function(i){return i.id===id})[0]}catch(x){}stop();
       if(/^wal/.test(id)){var kn=id.slice(3);try{if(kidsList().some(function(k){return k.name===kn}))WAL.kid=kn}catch(x){}v='wallet'}
       else if(/^(due|up)/.test(id))v='notes';else if(/^(ev|day)/.test(id))v='cal';else if(/^wx/.test(id))v='weather';else if(id==='pr')v='price';else if(id==='pts')v='kids';else if(id==='car')v='disp';
-      if(v)setTimeout(function(){try{setView(v)}catch(x){}},80)}
+      if(it0&&it0.go)v=it0.go;if(v)setTimeout(function(){try{setView(v)}catch(x){}},80)}
     else if(false){}else if(m==='ssdata'){SSO.setCar(e.data.car)}});
   function start(){
     if(fr||document.hidden||!(innerWidth>innerHeight&&innerWidth>=900))return;
