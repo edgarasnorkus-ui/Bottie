@@ -3654,11 +3654,13 @@ function walMountT(host,sc,goal,bal,kid){
   function stepParts(dt){for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.t+=dt;if(p.t>=p.life){parts.splice(j,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}}
   var from=WAL.pos[kid]==null?0:WAL.pos[kid],to=F;WAL.pos[kid]=to;
   var dist=Math.abs(to-from);
-  var dur=Math.max(3000,Math.min(8000,dist*10000))*(W.slow||1),t0=null,last=null,engR=null,eng={set:function(v){if(!engR)engR=walEngine(W.eng);engR.set(v)},stop:function(){if(engR)engR.stop()}},lastF=from,dings=[.25,.5,.75,1],done=dist<0.002,celeb=false,idle=done?1:0;
+  var dur=Math.max(3000,Math.min(8000,dist*10000))*(W.slow||1),t0=null,last=null,engR=null,eng={set:function(v){if(!engR)engR=walEngine(W.eng);engR.set(v)},stop:function(){if(engR)engR.stop()}},lastF=from,dings=[.25,.5,.75,1],done=dist<0.002,celeb=false,idle=done?1:0,skipF=false;
   try{var key='wal-done:'+kid+':'+goal;if(to>=1&&from<1&&bal>=goal&&!localStorage.getItem(key)){celeb=true;localStorage.setItem(key,'1')}}catch(e){}
   render(from,0);
   function step(ts){
     if(tok!==WAL.tok||!cv.isConnected){eng.stop();return}
+    if(!cv.offsetParent||document.hidden){eng.stop();try{if(WAL.tr===R){R.dispose();R.forceContextLoss&&R.forceContextLoss();WAL.tr=null}}catch(e){}WAL.pos[kid]=to;return}
+    if(done&&((skipF=!skipF)))return requestAnimationFrame(step);
     try{
     if(t0==null){t0=ts;last=ts}var dt=Math.min(.05,(ts-last)/1000);last=ts;render.dt=dt;tNow+=dt;
     var k=done?1:Math.min(1,(ts-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=done?to:from+(to-from)*e,dir=to>=from?1:-1;
@@ -4312,6 +4314,7 @@ try{if(sessionStorage.getItem('wasdisp')==='1'){sessionStorage.removeItem('wasdi
 render();check();setView('home');
 setInterval(function(){check();render();if($('v-home').classList.contains('on'))renderHome()},5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+document.addEventListener('visibilitychange',function(){try{var w=$('v-wallet');if(!document.hidden&&w&&w.classList.contains('on')&&!(WAL.tr))renderWallet()}catch(e){}});
 $('updapp').onclick=function(){
   $('updapp').classList.add('spin');try{toast('Atnaujinama…')}catch(e){}
   var base=location.pathname.replace(/[^\/]*$/,'');
