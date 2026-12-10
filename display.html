@@ -637,7 +637,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v81');return}
+  if(DEMO){note('Demo-data · v82');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -658,7 +658,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v81 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v82 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null;D.people=null}
     else{
       var k=h.car;
@@ -894,6 +894,11 @@ function ssStart(){
     var d=new Date(),m=d.getHours()*60+d.getMinutes();function cl(v){return v<0?0:v>1?1:v}
     return m>=1290?cl((m-1290)/60):m<450?cl((450-m)/60):0}
   function frame(now){
+    try{frame0(now)}catch(e){
+      try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='rgba(255,90,90,.95)';ctx.font='13px monospace';ctx.textAlign='left';
+        var m=String(e&&e.message||e),st=String(e&&e.stack||'').split('\n')[0].slice(-60);ctx.fillText('Fel: '+m.slice(0,90)+' '+st,10,H-12)}catch(e2){}
+      if(SS.on)SS.raf=requestAnimationFrame(frame)}}
+  function frame0(now){
     if(!SS.on)return;
     if(now-(SS.lf||0)<28){SS.raf=requestAnimationFrame(frame);return}
     SS.lf=now;SS.nf=nightF();
