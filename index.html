@@ -233,6 +233,19 @@ section.view{display:none}section.view.on{display:block}
   .wxf{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
   .wxf .fc:nth-child(2){border-top:0}
 }
+@media (min-width:900px) and (orientation:landscape) and (max-height:900px){
+  #v-weather.on{column-gap:10px}
+  .wxh{padding:12px 16px 2px;margin-bottom:10px}.wxh .t{font-size:3.4rem;margin:2px 0}.wxh .fl{padding:5px 10px}
+  .wxA .wxh{margin-bottom:10px}
+  .wxr{padding:8px 4px 8px 12px;margin-bottom:10px}.wxr .hd{margin-bottom:4px}
+  .wxr .h{padding:5px 0}.wxr .h svg{width:22px;height:22px;margin:3px auto}
+  .wxB .wxg{gap:10px;margin-bottom:10px}
+  #v-weather .wxt{padding:10px 14px 9px}
+  .wxt .v{font-size:2.1rem;padding:2px 0}.wxt .v svg{width:64px;height:64px}.wxt .v svg[width="44"]{width:44px;height:50px}
+  .wxt .gx{height:40px!important;margin:2px 0 6px}.wxt .r{font-size:.84rem;padding:1px 0}
+  .wxs{padding:8px 14px;margin-bottom:10px}
+  .wxf{padding:2px 16px;margin-bottom:6px}.wxf .fc{padding:6px 0}
+}
 .wxs{padding:12px 16px;margin-bottom:12px}.wxs b{display:block}.wxs div{font-size:.85rem;color:var(--muted);margin-top:2px}
 .fc{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:2px solid var(--line)}
 .fc:first-child{border-top:0}
@@ -3287,6 +3300,14 @@ function dispPage(n,quiet){
   window.addEventListener('message',function(e){if(e.data&&e.data.bottie==='back')dispPage(0)});
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
+/* Väder: passa i liggande skärm */
+function wxFit(){try{var w=document.getElementById('v-weather');if(!w||!w.classList.contains('on'))return;w.style.zoom='';
+  if(!(innerWidth>=900&&innerWidth>innerHeight))return;
+  var av=innerHeight-16,h=w.offsetHeight;if(h>av){var z=Math.max(.7,av/h);w.style.zoom=z.toFixed(3)}
+  window.scrollTo(0,Math.max(0,w.getBoundingClientRect().top+window.scrollY-8))}catch(e){}}
+(function(){var rw=renderWeather;renderWeather=function(){var r=rw.apply(this,arguments);setTimeout(wxFit,30);return r};
+ var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='weather')setTimeout(wxFit,80);else{try{var w=document.getElementById('v-weather');if(w)w.style.zoom=''}catch(e){}}return r};
+ window.addEventListener('resize',function(){setTimeout(wxFit,120)})})();
 var ISSP=(function(){
   var pass=null,lastCalc=0,loading=false,R=Math.PI/180;
   function sunPos(d){var n=d/864e5+2440587.5-2451545,L=(280.46+.9856474*n)%360,g=((357.528+.9856003*n)%360)*R,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,eps=(23.439-4e-7*n)*R;
