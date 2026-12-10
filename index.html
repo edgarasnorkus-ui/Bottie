@@ -3288,7 +3288,7 @@ function dispPage(n,quiet){
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
 var SSO=(function(){
-  var carDone=0,root=null,top=null,bot=null,tm=null,shown={},rot=0,lastRot=0,cache=[],lastBuild=0,car=null,curN=null;
+  var people=[],prevSt={},arr={},carDone=0,root=null,top=null,bot=null,tm=null,shown={},rot=0,lastRot=0,cache=[],lastBuild=0,car=null,curN=null;
   try{car=JSON.parse(localStorage.getItem('bottie-sscar')||'null')}catch(e){}
   function css(){if(document.getElementById('sso-css'))return;var s=document.createElement('style');s.id='sso-css';s.textContent=
    '#sso{position:fixed;inset:0;z-index:100000;pointer-events:none;font-family:inherit;color:#fff}'+
@@ -3303,6 +3303,8 @@ var SSO=(function(){
    '@keyframes ssp1{0%,100%{box-shadow:0 0 0 0 rgba(255,200,90,0),0 1vmin 5vmin rgba(0,0,0,.45)}50%{box-shadow:0 0 0 1.2vmin rgba(255,200,90,.18),0 1vmin 5vmin rgba(0,0,0,.45)}}'+
    '@keyframes ssp2{0%,100%{box-shadow:0 0 0 0 rgba(255,110,130,0),0 1vmin 5vmin rgba(0,0,0,.45)}50%{box-shadow:0 0 0 1.8vmin rgba(255,110,130,.25),0 1vmin 5vmin rgba(0,0,0,.45)}}';
    document.head.appendChild(s)}
+function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0=Date.now(),vs=[],ts=[];all.forEach(function(s){var st=new Date(s.startsAt).getTime();if(st+36e5>t0&&st<t0+12*36e5){vs.push(ore(s.total));ts.push(st)}});
+    if(vs.length<3)return null;var idx=vs.map(function(v,i){return i}).sort(function(a,b){return vs[a]-vs[b]}),n=Math.max(1,Math.round(vs.length/6)),ch=idx.slice(1,n+1);ch.push(idx[0]);return {vs:vs,ch:ch,best:ts[idx[0]],bv:vs[idx[0]]}}catch(e){return null}}
   function build(){
     var o=[],now=Date.now(),d=new Date(),mins=d.getHours()*60+d.getMinutes(),dk=dkey(d);
     try{notes.filter(isDue).slice(0,2).forEach(function(n){o.push({id:'due'+n.id,ico:'🔔',lab:'Priminimas',big:String(n.text).slice(0,70),sub:'dabar',lv:2})})}catch(e){}
@@ -3315,8 +3317,7 @@ var SSO=(function(){
       if(up&&up.due-now<864e5)o.push({id:'up'+up.id,ico:'⏰',lab:'Kitas priminimas',big:String(up.text).slice(0,70),sub:fmt(up.due),lv:(up.due-now<36e5?1:0),mins:Math.round((up.due-now)/6e4),go:'notes'})}catch(e){}
     try{if(WX&&WX.now){if(WX.alerts&&WX.alerts.length)o.push({id:'wxa',ico:'⚠️',lab:'Orų perspėjimas',big:WX.alerts[0].txt,sub:WX.alerts[0].day||'',lv:1});
       o.push({id:'wx',ico:'☁️',lab:'Orai · '+WX.place,big:deg(WX.now.t),sub:WX.now.c+' · kritulių tikimybė '+WX.days[0][3]+' %',lv:0})}}catch(e){}
-    try{var cs=currentSlot();if(cs)var pk=(function(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0=Date.now(),vs=[],ts=[];all.forEach(function(s){var st=new Date(s.startsAt).getTime();if(st+36e5>t0&&st<t0+12*36e5){vs.push(ore(s.total));ts.push(st)}});
-          if(vs.length<3)return null;var idx=vs.map(function(v,i){return i}).sort(function(a,b){return vs[a]-vs[b]}),n=Math.max(1,Math.round(vs.length/6)),ch=idx.slice(1,n+1);ch.push(idx[0]);return {vs:vs,ch:ch,best:ts[idx[0]],bv:vs[idx[0]]}}catch(e){return null}})();
+    try{var cs=currentSlot();if(cs)var pk=priceInfo();
         o.push({id:'pr',ico:'⚡',lab:'Elektros kaina dabar',big:ore(cs.total)+' öre',sub:pk&&pk.vs[0]!==pk.bv?'pigiausia '+hhmm(pk.best)+' · '+pk.bv+' öre':(LV[cs.level]||'')+' · už kWh',lv:/EXPENSIVE/.test(cs.level||'')?1:0,spark:pk?pk.vs:null,cheap:pk?pk.ch:null,go:'price'})}catch(e){}
     try{kidsList().forEach(function(k){var it=walItem(k.name,false);if(it&&+it.goal>0){var b=walBal(it),g=+it.goal,nx=[.25,.5,.75,1].map(function(s){return Math.round(g*s)}).filter(function(a){return a>b})[0];
       o.push({id:'wal'+k.name,ico:'🐷',lab:'Piniginė · '+k.name,big:kr(b)+' / '+kr(g),sub:Math.round(100*b/g)+' %'+(nx&&nx<g?' · kitas sustojimas '+kr(nx):(b>=g?' · tikslas pasiektas!':'')),bar:Math.min(1,b/g),lv:0})}})}catch(e){}
@@ -3324,6 +3325,13 @@ var SSO=(function(){
     try{if(car&&car.soc!=null&&now-(car.at||0)<6*36e5){var low=car.soc<20&&!car.charging,fin=now<carDone;
       o.push({id:'car',chg:car.charging?1:0,ok:fin?1:0,pin:fin?1:0,go:'disp',ico:car.charging?'🔌':fin?'✅':'🚗',lab:(fin?'Įkrauta · ':'Automobilis')+(car.name?(fin?'':' · ')+car.name:''),big:car.soc+' %'+(car.charging?' ⚡':''),
         sub:(car.charging?'kraunasi'+(car.power?' · '+car.power+' kW':'')+(car.limit?' · iki '+car.limit+' %':''):(car.plugged?'prijungtas, nekraunama':'neprijungtas'))+' · '+car.range+' km'+(car.place?' · '+car.place:''),bar:car.soc/100,lv:low?1:0})}}catch(e){}
+    try{var CH=/sop|šiukšl|atliek|avfall|renhåll|soptöm|tunna|trash|garbage|konteiner|pakuot|stikl|popier|plastik|återvinn/i,hh=d.getHours()+d.getMinutes()/60,tmr=new Date(d);tmr.setDate(tmr.getDate()+1);
+      if(hh>=17)dayList(tmr).forEach(function(e){if(CH.test(e.title||''))o.push({id:'ch'+(e.id||e.title),ico:'🗑️',lab:'Rytoj',big:e.title,sub:'neužmiršk išnešti vakare',lv:1,pin:1,go:'cal'})});
+      else if(hh>=5&&hh<10)dayList(d).forEach(function(e){if(CH.test(e.title||'')&&!(e.acks&&e.acks[dk]))o.push({id:'ch'+(e.id||e.title),ico:'🗑️',lab:'Šiandien',big:e.title,sub:'ar jau išnešta?',lv:1,pin:1,go:'cal'})})}catch(e){}
+    try{people.forEach(function(p){var nm=p.n;
+      if(p.st==='home'){if(arr[nm]&&now<arr[nm])o.push({id:'hmok'+nm,ico:'🏠',lab:nm,big:'Namie!',sub:'ką tik parvyko',ok:1,pin:1,lv:0})}
+      else{var et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null;
+        if((et!=null&&et<=45)||(p.dir==='towards'&&km!=null&&km<=25))o.push({id:'hm'+nm,ico:'🚗',lab:nm+' · pakeliui namo',big:et!=null?'~'+et+' min.':(Math.round(km*10)/10+' km').replace('.',','),sub:(et!=null&&km!=null)?(Math.round(km*10)/10+' km nuo namų').replace('.',','):'artėja prie namų',lv:(et!=null&&et<=10)?1:0,pin:1})}})}catch(e){}
     try{var nx=null;o.forEach(function(i){if(i.mins>0&&(!nx||i.mins<nx.mins))nx=i});
       if(nx){nx.id='next';nx.pin=1;nx.lab='Toliau · '+nx.lab}}catch(e){}
     return o}
@@ -3343,11 +3351,20 @@ var SSO=(function(){
     if(!curN&&norm.length&&now-lastRot>(lastRot?3500:0)){var it=norm[rot%norm.length];rot++;
       var el=show(it,bot);curN=el;lastRot=now;setTimeout(function(){hide(el,function(){curN=null;lastRot=Date.now()})},9000)}}
   var frame=null,pt=[],pi=null;
-  function post(){try{if(!frame||!frame.contentWindow)return;cache=build();frame.contentWindow.postMessage({bottie:'ssitems',items:cache},'*')}catch(e){}}
+  function kidsData(){var r=[];try{kidsList().forEach(function(k){var it=walItem(k.name,false);if(it&&+it.goal>0){var b=walBal(it),g=+it.goal;r.push({n:k.name,p:Math.max(0,Math.min(1,b/g)),done:b>=g})}})}catch(e){}return r}
+  function morningData(){
+    var d=new Date(),m=d.getHours()*60+d.getMinutes();if(m<390||m>510)return null;
+    var o={date:d.toLocaleDateString('lt-LT',{weekday:'long',month:'long',day:'numeric'}),wx:null,ev:[],pr:null};
+    try{if(WX&&WX.now)o.wx={t:deg(WX.now.t),c:WX.now.c,rain:WX.days&&WX.days[0]?WX.days[0][3]:null,lo:WX.days&&WX.days[0]?deg(WX.days[0][2]):'',hi:WX.days&&WX.days[0]?deg(WX.days[0][1]):''}}catch(e){}
+    try{var dk=dkey(d);dayList(new Date(new Date().setHours(0,0,0,0))).filter(function(e){return !(e.acks&&e.acks[dk])}).slice(0,5).forEach(function(e){o.ev.push({t:e.time||'',title:e.title,child:e.child||''})})}catch(e){}
+    try{var cs=currentSlot(),pk=priceInfo();if(cs)o.pr={now:ore(cs.total),best:pk?hhmm(pk.best):'',bv:pk?pk.bv:null}}catch(e){}
+    return o}
+  function post(){try{if(!frame||!frame.contentWindow)return;cache=build();var mo=morningData();if(mo)cache=cache.filter(function(i){return !/^(wx|pr|day)$/.test(i.id)});frame.contentWindow.postMessage({bottie:'ssitems',items:cache,morning:mo,kids:kidsData()},'*')}catch(e){}}
   return {
     items:function(){return cache||[]},
     start:function(f){frame=f;post();pt=[setTimeout(post,1500),setTimeout(post,4000)];pi=setInterval(post,15000)},
     stop:function(){frame=null;pt.forEach(clearTimeout);pt=[];clearInterval(pi);pi=null},
+    setPeople:function(l){try{(l||[]).forEach(function(p){if(prevSt[p.n]&&prevSt[p.n]!=='home'&&p.st==='home')arr[p.n]=Date.now()+3*60000;prevSt[p.n]=p.st});people=l||[];setTimeout(post,300)}catch(e){}},
     setCar:function(c){if(!c)return;c.at=Date.now();try{if(car&&car.charging&&!c.charging&&c.soc!=null&&(c.limit?c.soc>=c.limit-2:c.soc>=80))carDone=Date.now()+10*60000}catch(e){}car=c;try{localStorage.setItem('bottie-sscar',JSON.stringify(c))}catch(e){}setTimeout(post,300)}
   }})();
 
@@ -3369,7 +3386,7 @@ var SSO=(function(){
       if(/^wal/.test(id)){var kn=id.slice(3);try{if(kidsList().some(function(k){return k.name===kn}))WAL.kid=kn}catch(x){}v='wallet'}
       else if(/^(due|up)/.test(id))v='notes';else if(/^(ev|day)/.test(id))v='cal';else if(/^wx/.test(id))v='weather';else if(id==='pr')v='price';else if(id==='pts')v='kids';else if(id==='car')v='disp';
       if(it0&&it0.go)v=it0.go;if(v)setTimeout(function(){try{setView(v)}catch(x){}},80)}
-    else if(false){}else if(m==='ssdata'){SSO.setCar(e.data.car)}});
+    else if(false){}else if(m==='ssdata'){SSO.setCar(e.data.car);if(e.data.people)SSO.setPeople(e.data.people)}});
   function start(){
     if(fr||document.hidden||!(innerWidth>innerHeight&&innerWidth>=900))return;
     fr=document.createElement('iframe');fr.src='display.html?ss=now&top=1&t='+Date.now();
