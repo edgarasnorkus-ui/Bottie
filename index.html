@@ -204,7 +204,7 @@ section.view{display:none}section.view.on{display:block}
 .wxt .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
 .wxt .r{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;color:var(--muted);padding:2px 0}
 .wxt .r b{font-weight:700;color:var(--ink)}
-.wxt svg.gx{display:block;width:100%;height:auto;margin:2px 0 6px}
+.wxt .gx{height:40px}
 .wxf{padding:6px 16px;margin-bottom:12px}
 .wxf .fc{border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent);padding:10px 0;align-items:center;gap:10px}
 .wxf .fc:first-child{border-top:0}
@@ -227,7 +227,7 @@ section.view{display:none}section.view.on{display:block}
   .wxt .v small{font-size:1.2rem}
   .wxt .v svg{width:92px;height:92px}
   .wxt .v svg[width="44"]{width:64px;height:70px}
-  .wxt svg.gx{height:64px!important;margin:6px 0 10px}
+  .wxt .gx{height:64px!important;margin:6px 0 10px}
   .wxt .r{font-size:.92rem;padding:3px 0}
   .wxt .h{font-size:.82rem}
   .wxf{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
@@ -2024,8 +2024,8 @@ function wxDrop(rh){
 }
 function wxSpark(ps,pi){
   if(!ps||ps.length<3)return '';
-  var mn=Math.min.apply(null,ps),mxv=Math.max.apply(null,ps),rg=Math.max(2,mxv-mn),W=130,H=34,pts=ps.map(function(v,i){return [(i/(ps.length-1)*W).toFixed(1),(H-3-(v-mn)/rg*(H-8)).toFixed(1)]}),d='M'+pts.map(function(p){return p.join(' ')}).join('L'),cp=pts[Math.min(pi,pts.length-1)];
-  return '<svg class="gx" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="height:34px;color:#7a5cf0" aria-hidden="true"><path d="'+d+'L'+W+' '+H+'L0 '+H+'z" fill="currentColor" fill-opacity=".1"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="'+cp[0]+'" cy="'+cp[1]+'" r="3.2" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/></svg>';
+  var mn=Math.min.apply(null,ps),mxv=Math.max.apply(null,ps),rg=Math.max(2,mxv-mn),W=130,H=34,pad=8,pts=ps.map(function(v,i){return [(i/(ps.length-1)*W).toFixed(1),(H-pad-(v-mn)/rg*(H-2*pad)).toFixed(1)]}),d='M'+pts.map(function(p){return p.join(' ')}).join('L'),k=Math.min(pi,pts.length-1),cp=pts[k];
+  return '<div class="gx" style="position:relative;color:#7a5cf0;margin:2px 0 6px"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:visible" aria-hidden="true"><path d="'+d+'L'+W+' '+H+'L0 '+H+'z" fill="currentColor" fill-opacity=".1"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i style="position:absolute;left:'+(cp[0]/W*100).toFixed(2)+'%;top:'+(cp[1]/H*100).toFixed(2)+'%;width:11px;height:11px;border-radius:50%;background:var(--card);border:2.5px solid currentColor;box-sizing:border-box;transform:translate(-50%,-50%)"></i></div>';
 }
 function wxUV(u){
   var pos=Math.max(0,Math.min(100,u/11*100));
