@@ -3152,7 +3152,7 @@ var SSO=(function(){
     try{notes.filter(isDue).slice(0,2).forEach(function(n){o.push({id:'due'+n.id,ico:'🔔',lab:'Priminimas',big:String(n.text).slice(0,70),sub:'dabar',lv:2})})}catch(e){}
     try{var evs=dayList(new Date(new Date().setHours(0,0,0,0)));
       evs.filter(function(e){return e.time&&!(e.acks&&e.acks[dk])}).forEach(function(e){var p=e.time.split(':'),m=(+p[0])*60+(+p[1]),df=m-mins;
-        if(df>=-15&&df<=180)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'📅',lab:(e.child?e.child+' · ':'')+e.time,big:e.title,sub:df>0?'po '+(df<60?df+' min.':Math.floor(df/60)+' val. '+(df%60)+' min.'):'prasideda dabar',lv:df<=60?1:0})});
+        if(df<-15)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'⏰',lab:'Pavėlavo · '+(e.child?e.child+' · ':'')+e.time,big:e.title,sub:'prieš '+(-df<60?(-df)+' min.':Math.floor(-df/60)+' val. '+((-df)%60)+' min.'),lv:2});else if(df>=-15&&df<=180)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'📅',lab:(e.child?e.child+' · ':'')+e.time,big:e.title,sub:df>0?'po '+(df<60?df+' min.':Math.floor(df/60)+' val. '+(df%60)+' min.'):'prasideda dabar',lv:df<=60?1:0})});
       var opn=evs.filter(function(e){return !(e.acks&&e.acks[dk])});
       if(evs.length)o.push({id:'day',ico:'✅',lab:'Šiandienos veiklos',big:opn.length+' liko',sub:opn[0]?((opn[0].time?opn[0].time+' ':'')+opn[0].title):'Viskas atlikta!',lv:0})}catch(e){}
     try{var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind&&n.due>now}).sort(function(a,b){return a.due-b.due})[0];
@@ -3203,7 +3203,12 @@ var SSO=(function(){
   function stop(){if(fr){fr.remove();fr=null;blk=Date.now()+600}SSO.stop();dark(0);last=Date.now()}
   window.addEventListener('message',function(e){
     var m=e.data&&e.data.bottie;if(!m)return;
-    if(m==='act')act();else if(m==='ssend')stop();else if(m==='ssdata'){SSO.setCar(e.data.car)}});
+    if(m==='act')act();else if(m==='ssend')stop();
+    else if(m==='ssopen'){var id=String(e.data.id||''),v=null;stop();
+      if(/^wal/.test(id)){var kn=id.slice(3);try{if(kidsList().some(function(k){return k.name===kn}))WAL.kid=kn}catch(x){}v='wallet'}
+      else if(/^(due|up)/.test(id))v='notes';else if(/^(ev|day)/.test(id))v='cal';else if(/^wx/.test(id))v='weather';else if(id==='pr')v='price';else if(id==='pts')v='kids';else if(id==='car')v='disp';
+      if(v)setTimeout(function(){try{setView(v)}catch(x){}},80)}
+    else if(false){}else if(m==='ssdata'){SSO.setCar(e.data.car)}});
   function start(){
     if(fr||document.hidden||!(innerWidth>innerHeight&&innerWidth>=900))return;
     fr=document.createElement('iframe');fr.src='display.html?ss=now&top=1&t='+Date.now();
