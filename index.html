@@ -3570,7 +3570,7 @@ function galLoad(force){
   GAL.busy=true;GAL.err='';renderKids();
   galPost({act:'list'}).then(function(j){if(seq!==GAL.seq)return;GAL.items=(j.items||[]).map(function(x){if(j.url){x.t=j.url+x.base+'T.jpg';x.f=j.url+x.base+'F.jpg'}return x})}).catch(function(e){if(seq!==GAL.seq)return;GAL.err='Nepavyko įkelti: '+e.message;if(!GAL.items)GAL.items=[]}).then(function(){if(seq!==GAL.seq)return;GAL.busy=false;if($('v-kids').classList.contains('on'))renderKids()})
 }
-function galDate(ts){try{var d=new Date(ts);return ['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'][d.getMonth()]+' '+d.getDate()+' d.'}catch(e){return ''}}
+function galDate(ts){try{var d=new Date(ts);return ['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'][d.getMonth()]+' '+d.getDate()+' d., '+d.getFullYear()+' m.'}catch(e){return ''}}
 function galSettings(v){
   var d=document.createElement('div');d.className='gset';d.style.cssText='margin-top:22px;text-align:right';
   var b=document.createElement('button');b.className='chip';b.textContent='⚙';b.setAttribute('aria-label','Nustatymai');b.style.cssText='min-width:44px;opacity:.35;padding:4px 12px';d.appendChild(b);
