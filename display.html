@@ -585,11 +585,11 @@ function buildHome(){
 
 /* ======= ROTATION ======= */
 var SL=[{id:'s-price',t:'⚡ Elektra',b:buildPrice},{id:'s-car',t:'🚗 Automobilis',b:buildCar},{id:'s-home',t:'🔒 Spynos',b:buildHome}];
-var EMB=/embed=1/.test(location.search);
+var EMB=/embed=1/.test(location.search);if(EMB)window.addEventListener('error',function(e){try{parent.bc('d:err:'+String(e.message||'').slice(0,40))}catch(x){}});
 var cur=0,t0=0,paused=EMB;
 if(EMB){document.documentElement.classList.add('emb')}
 $('dots').innerHTML=SL.map(function(){return '<i></i>'}).join('');
-function show(i){
+function show(i){try{if(EMB&&parent!==window&&parent.bc)parent.bc('d:s'+i)}catch(e){}
   cur=(i+SL.length)%SL.length;
   SL.forEach(function(s,k){$(s.id).classList.toggle('on',k===cur)});
   Array.prototype.forEach.call($('dots').children,function(d,k){d.classList.toggle('on',k===cur)});
@@ -637,7 +637,7 @@ if(k!==null){k=k.trim();try{if(k)localStorage.setItem('disp-home-key',k);else lo
 loadLive()})})();
 function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function loadLive(){
-  if(DEMO){note('Demo-data · v90');return}
+  if(DEMO){note('Demo-data · v91');return}
   var c=cfgGet();if(!c){showSetup();return}
   fetch(c.url,{method:'POST',body:JSON.stringify({op:'energy',key:c.key})}).then(function(r){return r.json()}).then(function(j){
     if(j.error){note('Klaida: '+j.error);if(j.error==='unauthorized')showSetup();return}
@@ -658,7 +658,7 @@ try{var _m=location.search.match(/[?&]hurl=([^&]+)/);if(_m){localStorage.setItem
 function loadHome(c){
   fetch(homeUrl(c),{method:'POST',body:JSON.stringify({op:'home',key:homeKey(c)})}).then(function(r){return r.json()}).then(function(j){
     var h=j&&j.data;
-    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v90 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s'+' [def='+h.car.defrost+' sät='+h.car.seatL+'/'+h.car.seatR+' kl='+h.car.climate+']':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
+    try{$('note').textContent=($('note').textContent||'').split(' · HA')[0]+' · v91 · URL '+String(homeUrl(c)||'').replace(/\/exec.*$/,'').slice(-8)+' · HA: '+(j&&j.error?j.error:(h?(h.car?'ok '+j.age+'s'+' [def='+h.car.defrost+' sät='+h.car.seatL+'/'+h.car.seatR+' kl='+h.car.climate+']':'be car '+Object.keys(h).join(',')):'nėra duomenų'))}catch(e){}
     if(!h||j.age==null||j.age>1800){D.car=null;D.locks=null;D.people=null}
     else{
       var k=h.car;

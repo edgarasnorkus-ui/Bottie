@@ -2240,7 +2240,7 @@ function renderSchool(){
   });
   if(r.at){var f=document.createElement('div');f.className='meta';f.style.marginTop='12px';f.textContent='Atnaujinta '+hhmm(r.at);v.appendChild(f)}
 }
-function bc(x){try{var a=JSON.parse(localStorage.getItem('bottie-bc')||'[]');a.push([Date.now(),x]);localStorage.setItem('bottie-bc',JSON.stringify(a.slice(-6)))}catch(e){}}
+function bc(x){try{var a=JSON.parse(localStorage.getItem('bottie-bc')||'[]');a.push([Date.now(),x]);localStorage.setItem('bottie-bc',JSON.stringify(a.slice(-14)))}catch(e){}}
 function setView(v){
   bc('v:'+v);
   try{
@@ -4643,8 +4643,15 @@ function renderChores(){
   v.appendChild(grid);
 }
 (function(){var cf=cfgItem();if(!cf.petSeed){cf.petSeed=1;if(!person('Ozzy')){cf.children.push({name:'Ozzy',color:'#E8B04A',adult:false,pet:true})}touch(cf);save()}})();
-var __boot=Date.now();try{if(sessionStorage.getItem('wasdisp')==='1'){sessionStorage.removeItem('wasdisp');setTimeout(function(){try{var tb=$('tabs'),r=tb.getBoundingClientRect(),el=document.elementFromPoint(innerWidth/2,r.top+r.height/2);toast('Puslapis buvo perkrautas · v3D13 · '+(function(){try{var a=JSON.parse(localStorage.getItem('bottie-bc')||'[]'),n=Date.now();return a.filter(function(q){return q[0]<__boot}).slice(-4).map(function(q){return q[1]+' -'+Math.round((n-q[0])/1000)+'s'}).join(' | ')}catch(e){return ''}})())}catch(e){}},800)}}catch(e){}
+var __boot=Date.now();try{if(sessionStorage.getItem('wasdisp')==='1'){sessionStorage.removeItem('wasdisp');setTimeout(function(){try{var tb=$('tabs'),r=tb.getBoundingClientRect(),el=document.elementFromPoint(innerWidth/2,r.top+r.height/2);toast('Puslapis buvo perkrautas · v3D13 · '+(function(){try{var a=JSON.parse(localStorage.getItem('bottie-bc')||'[]'),n=Date.now();return a.filter(function(q){return q[0]<__boot}).slice(-8).map(function(q){return q[1]+' -'+Math.round((n-q[0])/1000)+'s'}).join(' | ')}catch(e){return ''}})())}catch(e){}},800)}}catch(e){}
 render();check();setView('home');
+/* Skydas mot iOS-bakåtsvep (kantsvep) som annars laddar om sidan */
+try{history.pushState({bg:1},'');window.addEventListener('popstate',function(){bc('pop');try{history.pushState({bg:1},'')}catch(e){}
+  if(document.body.classList.contains('disp')||$('v-disp2').classList.contains('on')){window.__exitBy='popstate';setView('home')}})}catch(e){}
+window.addEventListener('pagehide',function(e){bc('pagehide'+(e.persisted?'P':''))});
+document.addEventListener('visibilitychange',function(){bc('vis:'+document.visibilityState)});
+window.addEventListener('error',function(e){bc('err:'+String(e.message||'').slice(0,50))});
+window.addEventListener('unhandledrejection',function(e){bc('rej:'+String(e.reason&&e.reason.message||e.reason).slice(0,50))});
 setInterval(function(){check();render();if($('v-home').classList.contains('on'))renderHome()},5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 document.addEventListener('visibilitychange',function(){try{var w=$('v-wallet');if(!document.hidden&&w&&w.classList.contains('on')&&!(WAL.tr))renderWallet()}catch(e){}});
