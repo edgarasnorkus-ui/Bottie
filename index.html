@@ -233,6 +233,10 @@ section.view{display:none}section.view.on{display:block}
   .wxf{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
   .wxf .fc:nth-child(2){border-top:0}
 }
+@media (min-width:900px) and (orientation:landscape){
+  body.wxl header{margin-bottom:4px}body.wxl header #logo{width:46px;height:46px;margin:-2px 0 -2px -4px}body.wxl header p{display:none}
+  body.wxl #tabs{padding:2px 4px 6px;margin:-2px -4px 4px}body.wxl #tabs button{padding:5px 12px;font-size:.85rem;white-space:nowrap;line-height:1.15}
+}
 @media (min-width:900px) and (orientation:landscape) and (max-height:900px){
   #v-weather.on{column-gap:10px}
   .wxh{padding:12px 16px 2px;margin-bottom:10px}.wxh .t{font-size:3.4rem;margin:2px 0}.wxh .fl{padding:5px 10px}
@@ -3301,12 +3305,12 @@ function dispPage(n,quiet){
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
 /* Väder: passa i liggande skärm */
-function wxFit(){try{var w=document.getElementById('v-weather');if(!w||!w.classList.contains('on'))return;w.style.zoom='';
-  if(!(innerWidth>=900&&innerWidth>innerHeight))return;
-  var av=innerHeight-16,h=w.offsetHeight;if(h>av){var z=Math.max(.7,av/h);w.style.zoom=z.toFixed(3)}
-  window.scrollTo(0,Math.max(0,w.getBoundingClientRect().top+window.scrollY-8))}catch(e){}}
+function wxFit(){try{var w=document.getElementById('v-weather'),B=document.body;if(!w)return;w.style.zoom='';
+  var on=w.classList.contains('on')&&innerWidth>=900&&innerWidth>innerHeight;B.classList.toggle('wxl',on);if(!on)return;
+  window.scrollTo(0,0);var top=w.getBoundingClientRect().top+window.scrollY,av=innerHeight-top-12,h=w.offsetHeight;
+  if(h>av)w.style.zoom=Math.max(.6,av/h).toFixed(3)}catch(e){}}
 (function(){var rw=renderWeather;renderWeather=function(){var r=rw.apply(this,arguments);setTimeout(wxFit,30);return r};
- var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='weather')setTimeout(wxFit,80);else{try{var w=document.getElementById('v-weather');if(w)w.style.zoom=''}catch(e){}}return r};
+ var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='weather')setTimeout(wxFit,80);else{try{var w=document.getElementById('v-weather');if(w)w.style.zoom='';document.body.classList.remove('wxl')}catch(e){}}return r};
  window.addEventListener('resize',function(){setTimeout(wxFit,120)})})();
 var ISSP=(function(){
   var pass=null,lastCalc=0,loading=false,R=Math.PI/180;
