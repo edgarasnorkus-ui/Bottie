@@ -1496,7 +1496,7 @@ function voiceReply(r){
   if(r.t==='done'){
     var fo=function(x){return String(x).toLowerCase().replace(/[ąä]/g,'a').replace(/č/g,'c').replace(/[ęė]/g,'e').replace(/į/g,'i').replace(/š/g,'s').replace(/[ųū]/g,'u').replace(/ž/g,'z')};
     var dd0=new Date(d0),fr=fo(r.raw);if(/\bvakar\b/.test(fr))dd0.setDate(dd0.getDate()-1);
-    var dkd=dkey(dd0),open1=dayList(dd0).filter(function(e){return !(e.acks&&e.acks[dkd])});
+    var dkd=dkey(dd0),open1=dayList(dd0).filter(function(e){return !(e.acks&&e.acks[dkd])&&!roPast(e)});
     var stop=/^(pazymek\w*|pazymeti|uzbrauk\w*|uzbraukti|atlikt\w*|atlikau|atlikome|atlikom|padaryt\w*|padariau|bocka\w*|klart|kaip|ka|kad|tai|sia|siandien|vakar|ivyki\w*|ivyk\w*|kalendori\w*|visus|viska|visi|is|ir|man|mums|jau|jis|ji|tas|tą|ta)$/;
     var ws=fr.split(/[^a-z0-9]+/).filter(function(w){return w.length>=3&&!stop.test(w)});
     var all=/\b(visus|viska|visi|visas)\b/.test(fr),hit;
@@ -1997,7 +1997,7 @@ function renderHome(){
   var cs=currentSlot();
   t.appendChild(tile('Elektros kaina dabar',cs?ore(cs.total)+' öre':'–',cs?(LV[cs.level]||'')+' · öre už kWh':'Pridėk savo Tibber raktą skiltyje „Elektros kaina“.','price'));
   var tdl=dayList(new Date(new Date().setHours(0,0,0,0))),dkT=dkey(new Date());
-  var opn=tdl.filter(function(e){return !(e.acks&&e.acks[dkT])});
+  var opn=tdl.filter(function(e){return !(e.acks&&e.acks[dkT])&&!roPast(e)});
   t.appendChild(tile('Šiandienos veiklos',opn.length+' liko',opn.length?((opn[0].time?opn[0].time+' ':'')+opn[0].title):(tdl.length?'Viskas atlikta!':'Nieko neplanuota'),'cal'));
   var kk=kidsList();
   if(kk.length)t.appendChild(tile('Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🟡',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · ')+' šią savaitę','tasks'));
@@ -2828,6 +2828,7 @@ function missed(e,dk){
   if(!e.time)return false;
   return ('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)>e.time;
 }
+function roPast(e){if(!e.ro||!e.time)return false;var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);return hm>(e._te||e.time)}
 function occurs(e,d){var df=Math.round((d-dparse(e.date))/864e5);return df===0||(e.weekly&&df>0&&df%7===0)}
 function dayList(d){
   return notes.filter(function(n){return n.kind==='event'&&!n.deleted&&occurs(n,d)}).concat(feedEvents(dkey(d)))
@@ -3395,9 +3396,9 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
     var o=[],now=Date.now(),d=new Date(),mins=d.getHours()*60+d.getMinutes(),dk=dkey(d);
     try{notes.filter(isDue).slice(0,2).forEach(function(n){o.push({id:'due'+n.id,ico:'🔔',lab:'Priminimas',big:String(n.text).slice(0,70),sub:'dabar',lv:2})})}catch(e){}
     try{var evs=dayList(new Date(new Date().setHours(0,0,0,0)));
-      evs.filter(function(e){return e.time&&!(e.acks&&e.acks[dk])}).forEach(function(e){var p=e.time.split(':'),m=(+p[0])*60+(+p[1]),df=m-mins;
-        if(df<-15)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'⏰',lab:'Pavėlavo · '+(e.child?e.child+' · ':'')+e.time,big:e.title,sub:'prieš '+(-df<60?(-df)+' min.':Math.floor(-df/60)+' val. '+((-df)%60)+' min.'),lv:2});else if(df>=-15&&df<=180)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'📅',lab:(e.child?e.child+' · ':'')+e.time,big:e.title,sub:df>0?'po '+(df<60?df+' min.':Math.floor(df/60)+' val. '+(df%60)+' min.'):'prasideda dabar',lv:df<=60?1:0,mins:df,go:'cal'})});
-      var opn=evs.filter(function(e){return !(e.acks&&e.acks[dk])});
+      evs.filter(function(e){return e.time&&!(e.acks&&e.acks[dk])&&!roPast(e)}).forEach(function(e){var p=e.time.split(':'),m=(+p[0])*60+(+p[1]),df=m-mins;
+        if(df<-15&&e.ro){}else if(df<-15)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'⏰',lab:'Pavėlavo · '+(e.child?e.child+' · ':'')+e.time,big:e.title,sub:'prieš '+(-df<60?(-df)+' min.':Math.floor(-df/60)+' val. '+((-df)%60)+' min.'),lv:2});else if(df>=-15&&df<=180)o.push({id:'ev'+(e.id||e.title)+e.time,ico:'📅',lab:(e.child?e.child+' · ':'')+e.time,big:e.title,sub:df>0?'po '+(df<60?df+' min.':Math.floor(df/60)+' val. '+(df%60)+' min.'):'prasideda dabar',lv:df<=60?1:0,mins:df,go:'cal'})});
+      var opn=evs.filter(function(e){return !(e.acks&&e.acks[dk])&&!roPast(e)});
       if(evs.length)o.push({id:'day',ico:'✅',lab:'Šiandienos veiklos',big:opn.length+' liko',sub:opn[0]?((opn[0].time?opn[0].time+' ':'')+opn[0].title):'Viskas atlikta!',lv:0})}catch(e){}
     try{var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind&&n.due>now}).sort(function(a,b){return a.due-b.due})[0];
       if(up&&up.due-now<864e5)o.push({id:'up'+up.id,ico:'⏰',lab:'Kitas priminimas',big:String(up.text).slice(0,70),sub:fmt(up.due),lv:(up.due-now<36e5?1:0),mins:Math.round((up.due-now)/6e4),go:'notes'})}catch(e){}
