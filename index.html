@@ -235,7 +235,7 @@ section.view{display:none}section.view.on{display:block}
 }
 @media (min-width:900px) and (orientation:landscape){
   body.wxl header{margin-bottom:4px}body.wxl header #logo{width:46px;height:46px;margin:-2px 0 -2px -4px}body.wxl header p{display:none}
-  body.wxl #tabs{padding:2px 4px 6px;margin:-2px -4px 4px}body.wxl #tabs button{padding:5px 12px;font-size:.85rem;white-space:nowrap;line-height:1.15}
+  body.wxl #tabs{padding:2px 4px 8px;margin:-2px -4px 12px}body.wxl #tabs button{padding:5px 12px;font-size:.85rem;white-space:nowrap;line-height:1.15}
 }
 @media (min-width:900px) and (orientation:landscape) and (max-height:900px){
   #v-weather.on{column-gap:10px}
@@ -3305,12 +3305,20 @@ function dispPage(n,quiet){
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
 /* Väder: passa i liggande skärm */
-function wxFit(){try{var w=document.getElementById('v-weather'),B=document.body;if(!w)return;w.style.zoom='';
+function wxReset(w){w.style.zoom='';w.style.transform='';w.style.transformOrigin='';w.style.width='';w.style.marginBottom='';w.style.removeProperty('max-width')}
+function wxFit(){try{var w=document.getElementById('v-weather'),B=document.body;if(!w)return;wxReset(w);
   var on=w.classList.contains('on')&&innerWidth>=900&&innerWidth>innerHeight;B.classList.toggle('wxl',on);if(!on)return;
-  window.scrollTo(0,0);var top=w.getBoundingClientRect().top+window.scrollY,av=innerHeight-top-12,h=w.offsetHeight;
-  if(h>av)w.style.zoom=Math.max(.6,av/h).toFixed(3)}catch(e){}}
+  window.scrollTo(0,0);
+  var vh=Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||1e5,document.documentElement.clientHeight||1e5),
+      top=w.getBoundingClientRect().top+window.scrollY,h=w.offsetHeight,av=vh-top-30;
+  if(h>av){var z=Math.max(.55,av/h);
+    for(var i=0;i<4;i++){
+      w.style.transformOrigin='0 0';w.style.transform='scale('+z.toFixed(3)+')';w.style.width=(100/z).toFixed(2)+'%';w.style.setProperty('max-width',(1240/z).toFixed(0)+'px','important');
+      var hh=w.offsetHeight;w.style.marginBottom=(-(hh*(1-z))).toFixed(0)+'px';
+      var bt=w.getBoundingClientRect().bottom;if(bt<=vh-22||z<=.55)break;z=Math.max(.55,z*(vh-26-top)/(bt-top))}}
+  }catch(e){}}
 (function(){var rw=renderWeather;renderWeather=function(){var r=rw.apply(this,arguments);setTimeout(wxFit,30);return r};
- var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='weather')setTimeout(wxFit,80);else{try{var w=document.getElementById('v-weather');if(w)w.style.zoom='';document.body.classList.remove('wxl')}catch(e){}}return r};
+ var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='weather')setTimeout(wxFit,80);else{try{var w=document.getElementById('v-weather');if(w)wxReset(w);document.body.classList.remove('wxl')}catch(e){}}return r};
  window.addEventListener('resize',function(){setTimeout(wxFit,120)})})();
 var ISSP=(function(){
   var pass=null,lastCalc=0,loading=false,R=Math.PI/180;
