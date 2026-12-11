@@ -341,6 +341,21 @@ body.dpg2 #dpdots{display:none}
 .pen{flex:none;background:transparent;color:var(--muted);border:2px solid var(--line);min-height:40px;min-width:40px;padding:0;font-size:1.15rem;border-radius:50%}
 .calf{margin-left:8px;vertical-align:middle;font:inherit;font-size:.85rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 10px;max-width:42%}
 .wtitle{font-size:1.15rem;font-weight:700;margin-top:14px}
+/* Kalendorius: tvarkingesnė juosta */
+#v-cal .cbar{display:flex;align-items:center;gap:10px}
+#v-cal .cnav{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+#v-cal .cnav button{border:0;border-radius:0;min-height:44px;padding:6px 16px;background:transparent;color:var(--ink)}
+#v-cal .cnav button+button{border-left:2px solid var(--line)}
+#v-cal .cnav .ic{font-size:1.5rem;line-height:1;padding:4px 15px}
+#v-cal #evnew{margin-left:auto;border-radius:999px;padding:6px 18px;min-height:44px;white-space:nowrap}
+#v-cal .seg{display:flex;width:100%;margin-top:10px}#v-cal .seg button{flex:1;padding:6px 10px}
+#v-cal .wtitle{font-size:1.02rem;margin-top:12px;opacity:.85}
+#v-cal #kidchips{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:8px -2px 0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#v-cal #kidchips::-webkit-scrollbar{display:none}
+#v-cal #kidchips .chip{flex:0 0 auto;min-height:36px;padding:3px 12px 3px 4px;font-size:.92rem;white-space:nowrap;display:inline-flex;align-items:center}
+#v-cal #kidchips .chip:first-child{padding-left:14px}
+#v-cal #kidchips .chip .av{width:26px;height:26px;margin-right:6px}
+
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{min-height:40px;padding:6px 14px;background:transparent;color:var(--ink);border:2px solid var(--line)}
 .chip.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
@@ -621,7 +636,7 @@ body.disp main{padding:10px 22px 48px}
   <section class="view" id="v-kids"></section>
   <section class="view" id="v-wallet"></section>
   <section class="view" id="v-cal">
-    <div class="row" style="margin-top:0"><button class="soft" id="wprev" type="button">‹ Ankstesnė</button><button class="soft" id="wnow" type="button">Šiandien</button><button class="soft" id="wnext" type="button">Kita ›</button><button id="evnew" type="button" style="margin-left:auto">+ Veikla</button></div>
+    <div class="cbar"><div class="cnav"><button class="soft ic" id="wprev" type="button" aria-label="Ankstesnė">‹</button><button class="soft" id="wnow" type="button">Šiandien</button><button class="soft ic" id="wnext" type="button" aria-label="Kita">›</button></div><button id="evnew" type="button">+ Veikla</button></div>
     <div class="seg" id="calmode"><button type="button" data-m="week">Savaitė</button><button type="button" data-m="month">Mėnuo</button></div>
     <div id="wtitle" class="wtitle"></div>
     <div id="kidchips" class="chips"></div>
@@ -2943,7 +2958,7 @@ function renderCal(){
   var today=dkey(new Date());
   var base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-((base.getDay()+6)%7)+wOff*7);
   var end=new Date(base);end.setDate(end.getDate()+6);
-  var f=function(d){return d.toLocaleDateString('lt-LT',{month:'long',day:'numeric'})};
+  var f=function(d){return d.getDate()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'};
   $('wtitle').textContent=isoWeek(base)+' savaitė · '+f(base)+' – '+f(end);
   var box=$('cal');box.innerHTML='';
   for(var i=0;i<7;i++){
