@@ -789,7 +789,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 141</div>
+    <div id="verset">Versija 142</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3771,7 +3771,7 @@ function renderHomeA(){
       pe.appendChild(av);pe.appendChild(haMk('div','ha-pn',String(p.n||'').split(' ')[0]));pe.appendChild(s2);row.appendChild(pe)});
     fc.appendChild(row)}
   else fc.appendChild(haMk('div','ha-sub',FAMDBG||'Kraunama…'));
-  try{var raw=fp.map(function(p){return String(p.n||'').split(' ')[0]+'='+p.st}).join(', ');fc.appendChild(haMk('div','ha-sub','HA: '+(FAMAGE!=null?'prieš '+Math.max(0,Math.round(FAMAGE/60))+' min.':'nėra duomenų')+(raw?' · '+raw:'')))}catch(e){}
+  try{if(localStorage.getItem('bottie-dbg')!=='1')throw 0;var raw=fp.map(function(p){return String(p.n||'').split(' ')[0]+'='+p.st}).join(', ');fc.appendChild(haMk('div','ha-sub','HA: '+(FAMAGE!=null?'prieš '+Math.max(0,Math.round(FAMAGE/60))+' min.':'nėra duomenų')+(raw?' · '+raw:'')))}catch(e){}
   h.appendChild(fc);
   // elektra + auto
   var g=haMk('div','ha-grid');
