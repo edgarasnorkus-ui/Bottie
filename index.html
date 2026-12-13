@@ -358,7 +358,7 @@ html[data-look="a"] #v-cal .cnav,html[data-look="a"] .seg{border-color:transpare
 html[data-look="a"] #v-cal .cnav button,html[data-look="a"] .seg button{border-color:transparent;background:transparent;box-shadow:none}
 html[data-look="a"] .seg button.on,html[data-look="a"] .seg button.sel{background:#fff;color:#1F6F60;box-shadow:0 3px 10px rgba(31,42,68,.12);border-radius:999px}
 html[data-look="a"] #tabs{display:none}
-#bnav{display:none}html.kb #bnav{display:none!important}
+#bnav{display:none}html.kb #bnav,html:has(#sheet.open) #bnav{display:none!important}
 html[data-look="a"] #bnav{display:flex;position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;height:68px;border-radius:34px;background:var(--navbg,rgba(255,255,255,.72));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--nav-sh,0 12px 32px rgba(31,42,68,.16));border:var(--nav-bd,0);align-items:center;justify-content:space-around;padding:0 8px}
 html[data-look="a"] body.disp #bnav{display:none}
 #bnav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;max-width:84px;padding:8px 0;border-radius:24px;color:var(--muted);font-size:.66rem;font-weight:800;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 #bmore .sh{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:30px;padding:16px;box-shadow:0 20px 50px rgba(31,42,68,.25);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #bmore .sh button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 6px;border-radius:20px;background:var(--bg);color:var(--ink);font-weight:800;font-size:.84rem;line-height:1.2}
 :root{--t1:#E3F6EF;--t2:#E6EEFB;--t3:#EAE6FA;--t4:#FFF0E0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ha-ln:rgba(190,205,240,.45);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ha-ln:rgba(205,218,248,.62);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}}
 :root[data-theme="dark"]{--ha-ln:rgba(180,195,230,.28);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}
 .ha-head{padding:6px 4px 16px}
 .ha-date{font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--muted)}
@@ -796,7 +796,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 152</div>
+    <div id="verset">Versija 154</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
