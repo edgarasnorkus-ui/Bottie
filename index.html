@@ -369,8 +369,8 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 #bmore .sh{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:30px;padding:16px;box-shadow:0 20px 50px rgba(31,42,68,.25);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #bmore .sh button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 6px;border-radius:20px;background:var(--bg);color:var(--ink);font-weight:800;font-size:.84rem;line-height:1.2}
 :root{--t1:#E3F6EF;--t2:#E6EEFB;--t3:#EAE6FA;--t4:#FFF0E0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}}
-:root[data-theme="dark"]{--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ha-ln:rgba(180,195,230,.28);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}}
+:root[data-theme="dark"]{--ha-ln:rgba(180,195,230,.28);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}
 .ha-head{padding:6px 4px 16px}
 .ha-date{font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--muted)}
 .ha-hello{font-size:1.65rem;font-weight:800;line-height:1.15;margin-top:4px}
@@ -398,7 +398,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .ha-tl .b{font-size:1.5rem;font-weight:800;margin-top:6px;letter-spacing:-.01em;line-height:1.15}
 .ha-tl .m{font-size:.76rem;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ha-bar{height:6px;border-radius:3px;background:rgba(43,92,158,.15);margin-top:8px}.ha-bar i{display:block;height:6px;border-radius:3px;background:#5B9BE3}
-.ha-ev{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid rgba(120,135,165,.18);font-weight:700;font-size:.92rem}
+.ha-ev{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--ha-ln,rgba(120,135,165,.38));font-weight:700;font-size:.92rem}
 .ha-ev:first-of-type{border-top:0}
 .ha-ev time{width:52px;flex:none;font-weight:800;font-size:.84rem;color:#B8860B}
 .ha-ev.done{opacity:.45;text-decoration:line-through}
@@ -789,7 +789,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 149</div>
+    <div id="verset">Versija 150</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3816,7 +3816,7 @@ function renderHomeA(){
   try{var tdo=todoList().filter(function(n){return !n.done});g2.appendChild(tl('var(--t3)','Darbų sąrašas',tdo.length+' liko',tdo.length?String(tdo[0].text).slice(0,50):'Viskas padaryta','todo'))}catch(e){}
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
   var nn=live().length;
-  g2.appendChild(tl(up?'var(--t4)':'var(--t1)','Užrašai',String(nn),up?'⏰ '+fmt(up.due)+' · '+up.text.slice(0,40):(nn?'Spausk, kad pamatytum':'Parašyk pirmąjį'),'notes'));
+  g2.appendChild(tl(up?'var(--t4)':'var(--t1)','Užrašai/priminimai',String(nn),up?'⏰ '+fmt(up.due)+' · '+up.text.slice(0,40):(nn?'Spausk, kad pamatytum':'Parašyk pirmąjį'),'notes'));
   h.appendChild(g2);
 }
 var BN_PRIM=[['home','Apžvalga','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/>'],['cal','Kalendorius','<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>'],['todo','Darbai','<path d="M9 7h10M9 12h10M9 17h10"/><path d="m4.5 7 1 1 1.8-2M4.5 12l1 1 1.8-2M4.5 17l1 1 1.8-2"/>'],['weather','Orai','<path d="M7.5 18.5h9a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7.5 18.5z"/>'],['more','Daugiau','<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>']];
