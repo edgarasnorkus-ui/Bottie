@@ -387,6 +387,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .ha-fam{display:flex;gap:4px}
 .ha-p{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
 .ha-av{position:relative;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.ha-av .av{width:50px;height:50px}
 .ha-av i{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;border:3px solid var(--card)}
 .ha-pn{font-size:.84rem;font-weight:800}.ha-ps{font-size:.72rem;font-weight:800}
 .ha-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -786,7 +787,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 139</div>
+    <div id="verset">Versija 140</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -2733,6 +2734,10 @@ function avFor(p,size){
   }
   return e;
 }
+function famPerson(n){
+  function nm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+  var k=nm(n),f=k.split(/\s+/)[0],l=[];try{l=cfgItem().children||[]}catch(e){}
+  return l.filter(function(c){return nm(c.name)===k})[0]||l.filter(function(c){return nm(c.name).split(/\s+/)[0]===f})[0]||null}
 function avEl(name,size){return avFor(person(name),size)}
 function swRow(label,list,idx){
   var w=document.createElement('div');w.className='avrow';
@@ -3755,6 +3760,7 @@ function renderHomeA(){
     var pal=[['#D9F3EB','#1F6F60'],['#FFE3EA','#B23A5C'],['#E4E0FA','#4B3FA8'],['#FFF0D4','#9A6A00']],row=haMk('div','ha-fam');
     fp.forEach(function(p,i){
       var c=pal[i%pal.length],pe=haMk('div','ha-p'),av=haMk('div','ha-av',String(p.n||'?').charAt(0).toUpperCase());av.style.background=c[0];av.style.color=c[1];
+      try{var pr=famPerson(p.n);if(pr){var ae=avFor(pr,50);if(ae){av.textContent='';av.style.background='none';av.appendChild(ae)}}}catch(e){}
       var home=p.st==='home',et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null,near=!home&&((et!=null&&et<=90)||(p.dir==='towards'&&km!=null&&km<=25));
       var dot=haMk('i');dot.style.background=home?'#5FD4B0':near?'#FFC83D':'#C3C9D9';av.appendChild(dot);
       var st=home?'Namie':near?(et!=null?et+' min. iki namų':'artėja'):'Ne namie';
