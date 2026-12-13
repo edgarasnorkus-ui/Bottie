@@ -419,8 +419,9 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .tkrow .av{flex:none}.tkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .tkt b{font-size:1.15rem}.tkm{font-size:.82rem;font-weight:700;color:var(--muted)}
 .tkbar{height:6px;border-radius:4px;background:rgba(91,155,227,.2);overflow:hidden;margin-top:2px}.tkbar i{display:block;height:100%;border-radius:4px;background:#5B9BE3}
-.ha-ev{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1.5px solid var(--ha-ln,rgba(100,115,150,.5));font-weight:700;font-size:.92rem}
-.ha-ev:first-of-type{border-top:0}
+.ha-ev{position:relative;display:flex;gap:12px;align-items:center;padding:11px 0;font-weight:700;font-size:.92rem}
+.ha-ev::before{content:'';position:absolute;left:0;right:0;top:0;height:1.5px;background:linear-gradient(90deg,transparent 0,var(--ha-ln,rgba(100,115,150,.5)) 22%,var(--ha-ln,rgba(100,115,150,.5)) 78%,transparent 100%)}
+.ha-ev>i{width:4px;align-self:stretch;border-radius:3px;flex:none}
 .ha-ev time{width:52px;flex:none;font-weight:800;font-size:.84rem;color:#B8860B}
 .ha-ev.done>*{opacity:.45;text-decoration:line-through}
 @media (min-width:900px){html[data-look="a"] #v-home.on{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}html[data-look="a"] #v-home .ha-head{grid-column:1/-1;padding-bottom:2px}html[data-look="a"] #v-home .ha-card{grid-column:span 2;margin-bottom:0}html[data-look="a"] #v-home .ha-grid{display:contents}}
@@ -886,7 +887,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 160</div>
+    <div id="verset">Versija 161</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -4026,7 +4027,7 @@ function renderHomeA(){
   var opn=tdl.filter(function(e){return !(e.acks&&e.acks[dkT])&&!roPast(e)});
   var cnt=haMk('span',null,tdl.length?opn.length+' liko':'laisva');sc.appendChild(cnt);tc.appendChild(sc);
   if(!tdl.length)tc.appendChild(haMk('div','ha-sub','Nieko neplanuota.'));
-  tdl.slice(0,5).forEach(function(e){var r=haMk('div','ha-ev'+((e.acks&&e.acks[dkT])||roPast(e)?' done':''));r.appendChild(haMk('time',null,e.time||'Visą d.'));r.appendChild(haMk('span',null,(e.child?e.child+' · ':'')+e.title));tc.appendChild(r)});
+  tdl.slice(0,5).forEach(function(e){var r=haMk('div','ha-ev'+((e.acks&&e.acks[dkT])||roPast(e)?' done':''));r.appendChild(haMk('time',null,e.time||'Visą d.'));var bar=haMk('i'),pc=null;try{pc=e.child?person(e.child):null}catch(x){}bar.style.background=(pc&&pc.color)||'#5FD4B0';r.appendChild(bar);r.appendChild(haMk('span',null,(e.child?e.child+' · ':'')+e.title));tc.appendChild(r)});
   if(tdl.length>5)tc.appendChild(haMk('div','ha-sub','+ dar '+(tdl.length-5)));
   h.appendChild(tc);
   // kiti
