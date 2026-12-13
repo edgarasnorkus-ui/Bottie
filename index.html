@@ -789,7 +789,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 142</div>
+    <div id="verset">Versija 143</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3810,7 +3810,6 @@ function renderHomeA(){
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
   g2.appendChild(tl('var(--t4)','Priminimas',up?fmt(up.due):'Nėra',up?up.text.slice(0,50):'Sukurk užrašą su laiku','notes'));
   var kk=kidsList();
-  if(kk.length&&car&&car.soc!=null)g2.appendChild(tl('var(--t3)','Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🟡',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · '),'tasks'));
   g2.appendChild(tl('var(--t1)','Užrašai',String(live().length),live().length?'Spausk, kad pamatytum':'Parašyk pirmąjį','notes'));
   h.appendChild(g2);
 }
