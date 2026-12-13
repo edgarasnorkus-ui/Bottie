@@ -358,7 +358,7 @@ html[data-look="a"] #v-cal .cnav,html[data-look="a"] .seg{border-color:transpare
 html[data-look="a"] #v-cal .cnav button,html[data-look="a"] .seg button{border-color:transparent;background:transparent;box-shadow:none}
 html[data-look="a"] .seg button.on,html[data-look="a"] .seg button.sel{background:#fff;color:#1F6F60;box-shadow:0 3px 10px rgba(31,42,68,.12);border-radius:999px}
 html[data-look="a"] #tabs{display:none}
-#bnav{display:none}
+#bnav{display:none}html.kb #bnav{display:none!important}
 html[data-look="a"] #bnav{display:flex;position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;height:68px;border-radius:34px;background:var(--navbg,rgba(255,255,255,.72));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--nav-sh,0 12px 32px rgba(31,42,68,.16));border:var(--nav-bd,0);align-items:center;justify-content:space-around;padding:0 8px}
 html[data-look="a"] body.disp #bnav{display:none}
 #bnav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;max-width:84px;padding:8px 0;border-radius:24px;color:var(--muted);font-size:.66rem;font-weight:800;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 #bmore .sh{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:30px;padding:16px;box-shadow:0 20px 50px rgba(31,42,68,.25);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #bmore .sh button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 6px;border-radius:20px;background:var(--bg);color:var(--ink);font-weight:800;font-size:.84rem;line-height:1.2}
 :root{--t1:#E3F6EF;--t2:#E6EEFB;--t3:#EAE6FA;--t4:#FFF0E0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ha-ln:rgba(180,195,230,.28);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ha-ln:rgba(190,205,240,.45);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}}
 :root[data-theme="dark"]{--ha-ln:rgba(180,195,230,.28);--ha-g:#7FE3C4;--ha-b:#9CC0FF;--ha-g2:#6FE0BE;--ha-w:#FFD27A;--navbg:rgba(38,56,94,.94);--navon:rgba(255,255,255,.16);--ha-sh:0 10px 30px rgba(0,0,0,.28);--ha-sh2:0 10px 30px rgba(0,0,0,.28);--nav-sh:0 10px 30px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.1);--navonc:#7FE3C4;--t1:rgba(95,212,176,.16);--t2:rgba(120,160,255,.16);--t3:rgba(170,150,255,.16);--t4:rgba(255,190,110,.14)}
 .ha-head{padding:6px 4px 16px}
 .ha-date{font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--muted)}
@@ -398,7 +398,14 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .ha-tl .b{font-size:1.5rem;font-weight:800;margin-top:6px;letter-spacing:-.01em;line-height:1.15}
 .ha-tl .m{font-size:.76rem;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ha-bar{height:6px;border-radius:3px;background:rgba(43,92,158,.15);margin-top:8px}.ha-bar i{display:block;height:6px;border-radius:3px;background:#5B9BE3}
-.ha-ev{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--ha-ln,rgba(120,135,165,.38));font-weight:700;font-size:.92rem}
+.ha-el .ha-elrow{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}.ha-elbig{font-size:2.3rem;font-weight:800;line-height:1}.ha-elu{font-size:.85rem;font-weight:700;color:var(--muted)}
+.ha-sec span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ha-curvew{position:relative;height:64px;margin-top:6px;color:var(--ink)}.ha-curve{width:100%;height:100%;display:block;overflow:visible}
+.ha-nowdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#5B9BE3;border:3px solid var(--card);box-sizing:content-box;transform:translate(-3px,-3px)}
+.ha-elax{display:flex;justify-content:space-between;font-size:.68rem;font-weight:700;color:var(--muted);margin-top:4px}
+.ha-elbest{font-size:.78rem;font-weight:700;color:var(--muted);margin-top:8px}
+@media (max-width:899px){.ha-wide{grid-column:1/-1}}
+.ha-ev{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1.5px solid var(--ha-ln,rgba(100,115,150,.5));font-weight:700;font-size:.92rem}
 .ha-ev:first-of-type{border-top:0}
 .ha-ev time{width:52px;flex:none;font-weight:800;font-size:.84rem;color:#B8860B}
 .ha-ev.done{opacity:.45;text-decoration:line-through}
@@ -789,7 +796,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 150</div>
+    <div id="verset">Versija 152</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3777,7 +3784,36 @@ function renderHomeA(){
   var g=haMk('div','ha-grid');
   function tl(tint,title,big,sub,view){var b=haMk('button','ha-tl');b.type='button';b.style.background=tint;b.onclick=function(){setView(view)};b.appendChild(haMk('h3',null,title));b.appendChild(haMk('div','b',big));if(sub!=null)b.appendChild(haMk('div','m',sub));return b}
   var cs=currentSlot();
-  g.appendChild(tl('var(--t1)','Elektra',cs?ore(cs.total)+' öre':'–',cs?(LV[cs.level]||''):'Pridėk Tibber raktą','price'));
+  (function(){
+    var ec=haMk('button','ha-card ha-el');ec.type='button';ec.onclick=function(){setView('price')};
+    var es=haMk('div','ha-sec');es.appendChild(haMk('b',null,'Elektra'));
+    var lvc={VERY_CHEAP:'#2FBF8F',CHEAP:'#5FD4B0',NORMAL:'#8FA3C8',EXPENSIVE:'#FFB84D',VERY_EXPENSIVE:'#FF6B6B'};
+    var pill=haMk('span',null,cs?(LV[cs.level]||''):'');if(cs&&pill.textContent){var dd=haMk('i');dd.style.background=lvc[cs.level]||'#8FA3C8';pill.insertBefore(dd,pill.firstChild)}es.appendChild(pill);ec.appendChild(es);
+    var row=haMk('div','ha-elrow');row.appendChild(haMk('div','ha-elbig',cs?String(ore(cs.total)):'–'));row.appendChild(haMk('div','ha-elu',cs?'öre/kWh':'Pridėk Tibber raktą'));ec.appendChild(row);
+    var all=(PRICE&&PRICE.today)||[];
+    if(all.length>3){
+      var W=300,H=64,P=6,vals=all.map(function(x){return ore(x.total)}),mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),rg=Math.max(1,mx-mn);
+      var pts=vals.map(function(v,i){return [P+(W-2*P)*i/(vals.length-1),H-P-(H-2*P)*(v-mn)/rg]});
+      var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+      for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],mx2=(a[0]+b[0])/2;d+=' C'+mx2.toFixed(1)+' '+a[1].toFixed(1)+' '+mx2.toFixed(1)+' '+b[1].toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)}
+      var ni=0,nowt=Date.now();for(var k=0;k<all.length;k++){if(new Date(all[k].startsAt).getTime()<=nowt)ni=k}
+      var np=pts[ni];
+      var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" class="ha-curve"><defs><linearGradient id="elg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B9BE3" stop-opacity=".35"/><stop offset="1" stop-color="#5B9BE3" stop-opacity="0"/></linearGradient></defs>'
+        +'<path d="'+d+' L'+pts[pts.length-1][0].toFixed(1)+' '+H+' L'+pts[0][0].toFixed(1)+' '+H+'Z" fill="url(#elg)"/>'
+        +'<path d="'+d+'" fill="none" stroke="#5B9BE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+        +'<line x1="'+np[0].toFixed(1)+'" y1="'+np[1].toFixed(1)+'" x2="'+np[0].toFixed(1)+'" y2="'+H+'" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/></svg>';
+      var cw=haMk('div','ha-curvew');cw.innerHTML=svg;
+      var dot=haMk('i','ha-nowdot');dot.style.left=(np[0]/W*100)+'%';dot.style.top=(np[1]/H*100)+'%';cw.appendChild(dot);ec.appendChild(cw);
+      var ax=haMk('div','ha-elax');ax.innerHTML='<span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>';ec.appendChild(ax);
+      // billigast kommande fönster (3 h)
+      try{var fut=all.concat((PRICE&&PRICE.tomorrow)||[]).filter(function(x){return new Date(x.startsAt).getTime()+36e5>nowt});
+        var step=(new Date(all[1].startsAt)-new Date(all[0].startsAt))/36e5,n=Math.max(1,Math.round(3/step)),best=null,bi=0;
+        for(var q=0;q+n<=fut.length;q++){var sm=0;for(var r=0;r<n;r++)sm+=fut[q+r].total;if(best==null||sm<best){best=sm;bi=q}}
+        if(best!=null){var t0=new Date(fut[bi].startsAt),t1=new Date(t0.getTime()+3*36e5),hh=function(t){return String(t.getHours()).padStart(2,'0')};
+          ec.appendChild(haMk('div','ha-elbest','Pigiausias 3 val. langas '+hh(t0)+'–'+hh(t1)+' · vid. '+ore(best/n)+' öre'))}}catch(e){}
+    }
+    h.appendChild(ec);
+  })();
   var kk0=kidsList();if(kk0.length)g.appendChild(tl('var(--t2)','Užduotys',kk0.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🟡','šią savaitę','tasks'));
   var car=null;try{car=JSON.parse(localStorage.getItem('bottie-sscar')||'null')}catch(e){}
   if(car&&car.soc!=null){
@@ -3813,10 +3849,12 @@ function renderHomeA(){
   h.appendChild(tc);
   // kiti
   var g2=haMk('div','ha-grid');
-  try{var tdo=todoList().filter(function(n){return !n.done});g2.appendChild(tl('var(--t3)','Darbų sąrašas',tdo.length+' liko',tdo.length?String(tdo[0].text).slice(0,50):'Viskas padaryta','todo'))}catch(e){}
+  try{var tdo=todoList().filter(function(n){return !n.done});g.appendChild(tl('var(--t3)','Darbų sąrašas',tdo.length+' liko',tdo.length?String(tdo[0].text).slice(0,50):'Viskas padaryta','todo'))}catch(e){}
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
   var nn=live().length;
   g2.appendChild(tl(up?'var(--t4)':'var(--t1)','Užrašai/priminimai',String(nn),up?'⏰ '+fmt(up.due)+' · '+up.text.slice(0,40):(nn?'Spausk, kad pamatytum':'Parašyk pirmąjį'),'notes'));
+  if(g.children.length===1)g.firstChild.classList.add('ha-wide');
+  g2.lastChild.classList.add('ha-wide');
   h.appendChild(g2);
 }
 var BN_PRIM=[['home','Apžvalga','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/>'],['cal','Kalendorius','<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>'],['todo','Darbai','<path d="M9 7h10M9 12h10M9 17h10"/><path d="m4.5 7 1 1 1.8-2M4.5 12l1 1 1.8-2M4.5 17l1 1 1.8-2"/>'],['weather','Orai','<path d="M7.5 18.5h9a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7.5 18.5z"/>'],['more','Daugiau','<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>']];
@@ -5165,6 +5203,9 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   build();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)build()});
 })();
+
+(function(){var de=document.documentElement,t=null;function on(e){var n=e.target&&e.target.tagName;if(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'){clearTimeout(t);de.classList.add('kb')}}
+document.addEventListener('focusin',on);document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement&&document.activeElement.tagName;if(a!=='INPUT'&&a!=='TEXTAREA'&&a!=='SELECT')de.classList.remove('kb')},150)})})();
 </script>
 </body>
 </html>
