@@ -789,7 +789,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 148</div>
+    <div id="verset">Versija 149</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3815,9 +3815,8 @@ function renderHomeA(){
   var g2=haMk('div','ha-grid');
   try{var tdo=todoList().filter(function(n){return !n.done});g2.appendChild(tl('var(--t3)','Darbų sąrašas',tdo.length+' liko',tdo.length?String(tdo[0].text).slice(0,50):'Viskas padaryta','todo'))}catch(e){}
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
-  g2.appendChild(tl('var(--t4)','Priminimas',up?fmt(up.due):'Nėra',up?up.text.slice(0,50):'Sukurk užrašą su laiku','notes'));
-  var kk=kidsList();
-  g2.appendChild(tl('var(--t1)','Užrašai',String(live().length),live().length?'Spausk, kad pamatytum':'Parašyk pirmąjį','notes'));
+  var nn=live().length;
+  g2.appendChild(tl(up?'var(--t4)':'var(--t1)','Užrašai',String(nn),up?'⏰ '+fmt(up.due)+' · '+up.text.slice(0,40):(nn?'Spausk, kad pamatytum':'Parašyk pirmąjį'),'notes'));
   h.appendChild(g2);
 }
 var BN_PRIM=[['home','Apžvalga','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/>'],['cal','Kalendorius','<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>'],['todo','Darbai','<path d="M9 7h10M9 12h10M9 17h10"/><path d="m4.5 7 1 1 1.8-2M4.5 12l1 1 1.8-2M4.5 17l1 1 1.8-2"/>'],['weather','Orai','<path d="M7.5 18.5h9a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7.5 18.5z"/>'],['more','Daugiau','<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>']];
