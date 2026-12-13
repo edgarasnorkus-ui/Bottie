@@ -722,7 +722,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 135</div>
+    <div id="verset">Versija 136</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -2018,7 +2018,7 @@ function renderHome(){
   if(kk.length)t.appendChild(tile('Užduotys',kk.reduce(function(a,k){return a+weekPtsOf(k.name,0)},0)+' 🟡',kk.map(function(k){return k.name+' '+weekPtsOf(k.name,0)}).join(' · ')+' šią savaitę','tasks'));
   var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind}).sort(function(a,b){return a.due-b.due})[0];
   t.appendChild(tile('Kitas priminimas',up?fmt(up.due):'Nėra',up?up.text.slice(0,80):'Sukurk užrašą su laiku, ir jis atsiras čia.','notes'));
-  try{var fp=famPeople();if(fp.length){var fsu=famSummary(fp);t.appendChild(tile('Šeima',fsu.big,fsu.sub,'disp'))}}catch(e){}
+  try{var fp=famPeople();if(fp.length){var fsu=famSummary(fp);t.appendChild(tile('Šeima',fsu.big,fsu.sub,'disp'))}else t.appendChild(tile('Šeima','–',FAMDBG||'Kraunama…','disp'))}catch(e){}
   try{var tdo=todoList().filter(function(n){return !n.done});t.appendChild(tile('Darbų sąrašas',tdo.length+' liko',tdo.length?String(tdo[0].text).slice(0,60):'Viskas padaryta',"todo"))}catch(e){}
   t.appendChild(tile('Užrašai',String(live().length),live().length?'Spausk, kad pamatytum visus.':'Spausk, kad parašytum pirmąjį.','notes'));
   h.appendChild(t);
@@ -3402,6 +3402,22 @@ function famSummary(pp){
     return nm+' ✕'});
   return {big:home+' / '+pp.length+' namie',sub:parts.join(' · ')}}
 function famPeople(){try{var j=JSON.parse(localStorage.getItem('bottie-people')||'null');if(j&&j.l&&j.l.length&&Date.now()-j.t<30*60000)return j.l}catch(e){}return []}
+var FAMDBG='';
+function famFetch(){
+  try{var c=null;try{c=JSON.parse(localStorage.getItem('disp-cfg')||'null')}catch(e){}
+    if(!c||!c.url||!c.key){try{var b=JSON.parse(localStorage.getItem('bottie-sync')||'null');if(b&&b.url&&b.key)c={url:b.url,key:b.key}}catch(e){}}
+    if(!c||!c.url||!c.key){FAMDBG='nėra serverio nustatymų';return}
+    var url=localStorage.getItem('disp-home')||c.url,key=localStorage.getItem('disp-home-key')||c.key;
+    fetch(url,{method:'POST',body:JSON.stringify({op:'home',key:key})}).then(function(r){return r.json()}).then(function(j){
+      var h=j&&j.data;
+      if(j&&j.error){FAMDBG='klaida: '+j.error;return}
+      if(!h){FAMDBG='HA dar nieko neatsiuntė';return}
+      if(j.age==null||j.age>1800){FAMDBG='HA duomenys seni ('+Math.round(j.age/60)+' min.)';return}
+      if(!h.people||!h.people.length){FAMDBG='HA nesiunčia žmonių (people)';return}
+      FAMDBG='';
+      var l=h.people.map(function(p){return{n:p.n,st:p.st,mins:p.mins,km:p.km,dir:p.dir}});
+      SSO.setPeople(l);
+    }).catch(function(){FAMDBG='nepavyko prisijungti'})}catch(e){FAMDBG='klaida'}}
 var SSO=(function(){
   var people=[],prevSt={},arr={},carDone=0,root=null,top=null,bot=null,tm=null,shown={},rot=0,lastRot=0,cache=[],lastBuild=0,car=null,curN=null;
   try{car=JSON.parse(localStorage.getItem('bottie-sscar')||'null')}catch(e){}
@@ -3485,6 +3501,7 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
     setCar:function(c){if(!c)return;c.at=Date.now();try{if(car&&car.charging&&!c.charging&&c.soc!=null&&(c.limit?c.soc>=c.limit-2:c.soc>=80))carDone=Date.now()+10*60000}catch(e){}car=c;try{localStorage.setItem('bottie-sscar',JSON.stringify(c))}catch(e){}setTimeout(post,300)}
   }})();
 
+setTimeout(famFetch,1500);setInterval(famFetch,120000);
 /* Skärmsläckare över hela Bottie (planetsystemet ligger i display.html) */
 (function(){
   var last=Date.now(),fr=null,blk=0,IDLE=3*60000;
