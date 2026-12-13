@@ -789,7 +789,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 147</div>
+    <div id="verset">Versija 148</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3790,7 +3790,8 @@ function renderHomeA(){
     var cr=haMk('div','ha-carrow');var big=haMk('div','ha-carsoc');big.innerHTML=bat+'<span>'+car.soc+' %</span>';
     big.style.color=car.soc<20&&!car.charging?'#E0584B':car.charging?'var(--ha-g2,#1F8F7A)':'inherit';cr.appendChild(big);
     var inf=haMk('div','ha-carinf');
-    var l1=haMk('div','ha-cl');l1.innerHTML=((car.charging||car.plugged)?'<span class="ci'+(car.charging?' chg':'')+'">'+bolt+'</span>':'')+'<span>'+(car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas'))+'</span>';inf.appendChild(l1);
+    var l1=haMk('div','ha-cl');var plug=SV('<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>'),unpl=SV('<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/><path d="M3 3l18 18"/>');
+    l1.innerHTML='<span class="ci'+(car.charging?' chg':'')+'" style="'+(car.charging||car.plugged?'':'opacity:.55')+'">'+(car.charging?bolt:car.plugged?plug:unpl)+'</span>'+'<span>'+(car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas'))+'</span>';inf.appendChild(l1);
     if(car.range){var l2=haMk('div','ha-cl ha-sub');l2.innerHTML='<span class="ci">'+dist+'</span><span>'+car.range+' km</span>';inf.appendChild(l2)}
     cr.appendChild(inf);cc.appendChild(cr);
     var cbar=haMk('div','ha-bar');var cbi=haMk('i');cbi.style.width=Math.max(2,Math.min(100,car.soc))+'%';cbar.appendChild(cbi);
