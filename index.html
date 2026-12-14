@@ -280,9 +280,9 @@ html[data-look="a"] #v-home .ha-day .ha-ev{padding:7px 0}
 .ha-ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ha-ib:active{background:rgba(150,170,210,.18);opacity:1}
 .ha-upd{opacity:.5;margin-top:4px}
 @media (min-width:900px){
-html[data-look="a"] #bnav{height:42px;border-radius:21px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
-html[data-look="a"] #bnav button{padding:1px 0;gap:0;font-size:.66rem}html[data-look="a"] #bnav button svg{width:22px;height:22px}
-html[data-look="a"] #bnav .bpill{height:36px;margin-top:-18px;border-radius:18px}
+html[data-look="a"] nav#bnav{height:56px;border-radius:28px;padding-top:0;padding-bottom:0;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+html[data-look="a"] nav#bnav button{padding:5px 0;gap:2px;font-size:.66rem}html[data-look="a"] nav#bnav button svg{width:22px;height:22px}
+html[data-look="a"] nav#bnav .bpill{height:48px;margin-top:-24px;border-radius:24px}
 html[data-look="a"] body{overflow-x:hidden}
 html[data-look="a"] #v-home .ha-el .ha-curvew{min-height:48px}
 html[data-look="a"] #v-home .ha-car.ha-card{justify-content:space-between}
@@ -297,6 +297,14 @@ html[data-look="a"] #v-home .ha-tl2 .ha-li{padding:4px 0}
 .ha-cch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ha-cc{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:var(--muted);padding:4px 9px;border-radius:10px;background:rgba(150,170,210,.12)}
 .ha-cc .ha-pi{width:13px;height:13px;margin:0;color:var(--ha-g2,#5FD4B0)}.ha-cc.warn{color:#E8A93A}.ha-cc.warn .ha-pi{color:#E8A93A}
+
+@media (min-width:900px) and (max-height:790px){
+html[data-look="a"] #v-home .ha-card{padding:11px 14px}html[data-look="a"] #v-home .ha-fm{padding:13px 16px}
+html[data-look="a"] #v-home .ha-clk b{font-size:2.5rem}html[data-look="a"] #v-home .ha-head{padding-bottom:0}
+html[data-look="a"] #v-home .ha-fm .ha-av,html[data-look="a"] #v-home .ha-fm .ha-av .av{width:40px;height:40px}html[data-look="a"] #v-home .ha-fm .ha-sec{margin-bottom:10px}
+html[data-look="a"] #v-home .ha-el .ha-curvew{min-height:40px}html[data-look="a"] #v-home .ha-day .ha-ev{padding:5px 0}
+html[data-look="a"] #v-home .ha-sec{margin-bottom:6px}html[data-look="a"] #v-home .ha-tl2 .ha-li{padding:3px 0}
+}
 
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
@@ -1060,7 +1068,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 202</div>
+    <div id="verset">Versija 204</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3747,14 +3755,7 @@ function wxFit(){try{var w=document.getElementById('v-weather'),B=document.body;
  window.addEventListener('resize',function(){setTimeout(wxFit,120)})})();
 
 /* Hem: passa i liggande skärm */
-function haFit(){try{var w=document.getElementById('v-home');if(!w)return;w.style.transform='';w.style.transformOrigin='';w.style.width='';w.style.marginBottom='';
-  if(!(w.classList.contains('on')&&innerWidth>=900&&innerWidth>innerHeight&&lookA()))return;
-  var nv=document.getElementById('bnav'),vh=Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||1e5),lim=(nv&&getComputedStyle(nv).display!=='none'?nv.getBoundingClientRect().top:vh)-18,
-      top=w.getBoundingClientRect().top+window.scrollY,h=w.offsetHeight;if(top+h<=lim)return;
-  var z=Math.max(.74,(lim-top)/h);
-  for(var i=0;i<4;i++){w.style.transformOrigin='0 0';w.style.transform='scale('+z.toFixed(3)+')';w.style.width=(100/z).toFixed(2)+'%';
-    var hh=w.offsetHeight;w.style.marginBottom=(-(hh*(1-z))).toFixed(0)+'px';var bt=w.getBoundingClientRect().bottom;if(bt<=lim||z<=.74)break;z=Math.max(.74,z*(lim-top)/(bt-top))}
-  }catch(e){}}
+function haFit(){try{var w=document.getElementById('v-home');if(!w)return;w.style.transform='';w.style.transformOrigin='';w.style.width='';w.style.marginBottom=''}catch(e){}}
 (function(){var rh=renderHome;renderHome=function(){if(window.__haAnim&&window.__haAnim>Date.now()){clearTimeout(window.__haRt);window.__haRt=setTimeout(renderHome,window.__haAnim-Date.now()+40);return}var r=rh.apply(this,arguments);if(window.__haNew){window.__haNew=false;haFit()}return r};
  var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='home')setTimeout(haFit,90);return r};
  window.addEventListener('resize',function(){setTimeout(haFit,150)});setTimeout(haFit,400);try{document.fonts&&document.fonts.ready.then(function(){setTimeout(haFit,60)})}catch(e){}})();
