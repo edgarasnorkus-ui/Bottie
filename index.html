@@ -908,7 +908,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 171</div>
+    <div id="verset">Versija 172</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3589,7 +3589,7 @@ function famSummary(pp){
     if(p.st==='home')return nm+' 🏠';
     var et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null;
     if(et!=null&&et<=90)return nm+' 🚗 '+et+' min.';
-    if(p.dir==='towards'&&km!=null&&km<=25)return nm+' 🚗 '+(Math.round(km*10)/10+' km').replace('.',',');
+    if(p.dir==='towards'&&km!=null&&km<=HOMEKM)return nm+' 🚗 '+(Math.round(km*10)/10+' km').replace('.',',');
     return nm+' ✕'});
   return {big:home+' / '+pp.length+' namie',sub:parts.join(' · ')}}
 function famPeople(){try{var j=JSON.parse(localStorage.getItem('bottie-people')||'null');if(j&&j.l&&j.l.length&&Date.now()-j.t<30*60000)return j.l}catch(e){}return []}
@@ -3656,7 +3656,7 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
     try{people.forEach(function(p){var nm=p.n;
       if(p.st==='home'){if(arr[nm]&&now<arr[nm])o.push({id:'hmok'+nm,ico:'🏠',lab:nm,big:'Namie!',sub:'ką tik parvyko',ok:1,pin:1,lv:0})}
       else{var et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null;
-        if((et!=null&&et<=45)||(p.dir==='towards'&&km!=null&&km<=25))o.push({id:'hm'+nm,ico:'🚗',lab:nm+' · pakeliui namo',big:et!=null?'~'+et+' min.':(Math.round(km*10)/10+' km').replace('.',','),sub:(et!=null&&km!=null)?(Math.round(km*10)/10+' km nuo namų').replace('.',','):'artėja prie namų',lv:(et!=null&&et<=10)?1:0,pin:1})}})}catch(e){}
+        if((et!=null&&et<=45)||(p.dir==='towards'&&km!=null&&km<=HOMEKM))o.push({id:'hm'+nm,ico:'🚗',lab:nm+' · pakeliui namo',big:et!=null?'~'+et+' min.':(Math.round(km*10)/10+' km').replace('.',','),sub:(et!=null&&km!=null)?(Math.round(km*10)/10+' km nuo namų').replace('.',','):'artėja prie namų',lv:(et!=null&&et<=10)?1:0,pin:1})}})}catch(e){}
     try{var ip=ISSP.item();if(ip)o.push(ip)}catch(e){}
     try{var nx=null;o.forEach(function(i){if(i.mins>0&&(!nx||i.mins<nx.mins))nx=i});
       if(nx){nx.id='next';nx.pin=1;nx.lab='Toliau · '+nx.lab}}catch(e){}
@@ -3860,7 +3860,8 @@ function lookA(){return document.documentElement.getAttribute('data-look')==='a'
 function haMk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
 var FAMLOCKS=[];try{FAMLOCKS=JSON.parse(localStorage.getItem('bottie-locks')||'[]')}catch(e){}
-function famInfo(p){var home=p.st==='home',et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null,near=!home&&((et!=null&&et<=90)||(p.dir==='towards'&&km!=null&&km<=25));
+var HOMEKM=5;
+function famInfo(p){var home=p.st==='home',et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null,near=!home&&((et!=null&&et<=90)||(p.dir==='towards'&&km!=null&&km<=HOMEKM));
   return {n:String(p.n||'').split(' ')[0],k:home?'home':near?'near':'away',txt:home?'Namie':near?'Pakeliui'+(et!=null?' · '+et+' min.':''):'Ne namie'}}
 function haAv(name,size,k){
   var w=haMk('div','hx-av');w.style.width=w.style.height=size+'px';
@@ -3976,7 +3977,7 @@ function renderHomeA(){
     fp.forEach(function(p,i){
       var c=pal[i%pal.length],pe=haMk('div','ha-p'),av=haMk('div','ha-av',String(p.n||'?').charAt(0).toUpperCase());av.style.background=c[0];av.style.color=c[1];
       try{var pr=famPerson(p.n);if(pr){var ae=avFor(pr,50);if(ae){av.textContent='';av.style.background='none';av.appendChild(ae)}}}catch(e){}
-      var home=p.st==='home',et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null,near=!home&&((et!=null&&et<=90)||(p.dir==='towards'&&km!=null&&km<=25));
+      var home=p.st==='home',et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null,near=!home&&((et!=null&&et<=90)||(p.dir==='towards'&&km!=null&&km<=HOMEKM));
       var dot=haMk('i');dot.style.background=home?'#5FD4B0':near?'#FFC83D':'#C3C9D9';av.appendChild(dot);
       var st=home?'Namie':near?(et!=null?et+' min. iki namų':'artėja'):'Ne namie';
       var s2=haMk('div','ha-ps',st);s2.style.color=home?'var(--ha-g2,#1F8F7A)':near?'var(--ha-w,#9A6A00)':'var(--muted)';
