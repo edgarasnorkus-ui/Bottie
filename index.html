@@ -912,7 +912,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 174</div>
+    <div id="verset">Versija 176</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -2199,7 +2199,7 @@ function renderHome(){
   if(lookA())return renderHomeA();
   var h=$('v-home');h.innerHTML='';var t=document.createElement('div');t.className='tiles';
   var d0=WX.days[0];
-  t.appendChild(tile('Orai · '+WX.place,'☁️ '+deg(WX.now.t),WX.now.c+' · kritulių tikimybė šiandien '+d0[3]+' %'+((WX.alerts&&WX.alerts.length)?' · ⚠️ '+WX.alerts[0].txt+' '+WX.alerts[0].day:''),'weather'));
+  t.appendChild(tile('Orai · '+wxPlace(),'☁️ '+deg(WX.now.t),WX.now.c+' · kritulių tikimybė šiandien '+d0[3]+' %'+((WX.alerts&&WX.alerts.length)?' · ⚠️ '+WX.alerts[0].txt+' '+WX.alerts[0].day:''),'weather'));
   var cs=currentSlot();
   t.appendChild(tile('Elektros kaina dabar',cs?ore(cs.total)+' öre':'–',cs?(LV[cs.level]||'')+' · öre už kWh':'Pridėk savo Tibber raktą skiltyje „Elektros kaina“.','price'));
   var tdl=dayList(new Date(new Date().setHours(0,0,0,0))),dkT=dkey(new Date());
@@ -2277,7 +2277,7 @@ function renderWeather(){
   var cu=WX.cur,hero=document.createElement('div');hero.className='wxh';
   var dt=new Date().toLocaleDateString('lt-LT',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
   hero.innerHTML='<div class="top"><div><div class="d"></div><div class="t"></div><div class="c"></div><div class="pl"></div></div><div class="fl"></div></div>';
-  var q=hero.querySelector;hero.querySelector('.d').textContent=dt;hero.querySelector('.t').textContent=deg(WX.now.t);hero.querySelector('.c').textContent=WX.now.c;hero.querySelector('.pl').textContent=WX.place;
+  var q=hero.querySelector;hero.querySelector('.d').textContent=dt;hero.querySelector('.t').textContent=deg(WX.now.t);hero.querySelector('.c').textContent=WX.now.c;hero.querySelector('.pl').textContent=(WXADDR?WXADDR+' · ':'')+WX.place;
   var fl=hero.querySelector('.fl');
   if(cu&&cu.fl!=null){fl.innerHTML='jaučiasi kaip<b></b>';fl.querySelector('b').textContent=deg(Math.round(cu.fl))}else fl.remove();
   hero.insertAdjacentHTML('beforeend',wxScene(WX.now.c,cu));
@@ -2609,9 +2609,19 @@ function placeName(lat,lon){
       return n||'Tavo vieta';
     }).catch(function(){return 'Tavo vieta'});
 }
+function wxPlace(){return (WXADDR?WXADDR+' · ':'')+WX.place}
+var WXADDR='';try{WXADDR=localStorage.getItem('bottie-addr')||''}catch(e){}
+function addrName(lat,lon){
+  var key='bottie-addr-'+(+lat).toFixed(4)+','+(+lon).toFixed(4);
+  try{var c=localStorage.getItem(key);if(c)return Promise.resolve(c)}catch(e){}
+  return fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=lt&lat='+lat+'&lon='+lon)
+    .then(function(r){return r.json()})
+    .then(function(j){var a=j&&j.address||{},rd=a.road||a.pedestrian||a.footway||a.path||a.residential||'',s=rd?rd+(a.house_number?' '+a.house_number:''):'';
+      if(s){try{localStorage.setItem(key,s)}catch(e){}}return s}).catch(function(){return ''});
+}
 function refreshWeather(){
   var go=function(la,lo,p){loadWeather(la,lo,p)};
-  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){try{localStorage.setItem('bottie-loc',JSON.stringify({lat:p.coords.latitude,lon:p.coords.longitude}))}catch(e){}var la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);placeName(la,lo).then(function(n){go(la,lo,n)})},function(){go(58.445,14.141,'Tibro')},{timeout:8000,maximumAge:600000})}
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){try{localStorage.setItem('bottie-loc',JSON.stringify({lat:p.coords.latitude,lon:p.coords.longitude}))}catch(e){}var la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);placeName(la,lo).then(function(n){go(la,lo,n)});addrName(p.coords.latitude,p.coords.longitude).then(function(a){if(!a)return;WXADDR=a;try{localStorage.setItem('bottie-addr',a)}catch(e){}var pl=document.querySelector('#v-weather .pl');if(pl&&WX&&WX.place)pl.textContent=a+' · '+WX.place})},function(){go(58.445,14.141,'Tibro')},{timeout:8000,maximumAge:600000})}
   else go(58.445,14.141,'Tibro');
 }
 try{var sv=JSON.parse(localStorage.getItem('bottie-wx')||'null');if(sv&&sv.days){sv.live=false;if(sv.ts&&Date.now()-sv.ts>216e5)sv.alerts=[];sv.at=sv.at||'tidigare';WX=sv}}catch(e){}
@@ -3363,7 +3373,7 @@ function renderDisp(){
     });
     tcard.appendChild(rowk);
   }
-  var w=dcard('Orai · '+WX.place);w.classList.add('dweather');
+  var w=dcard('Orai · '+wxPlace());w.classList.add('dweather');
   var wt=document.createElement('div');wt.className='big';wt.textContent=(/Snieg/.test(WX.now.c)?'❄️':/Perkūn/.test(WX.now.c)?'⛈️':/Liet|Liūt|Dulks/.test(WX.now.c)?'🌧️':/Rūk/.test(WX.now.c)?'🌫️':/^Giedra/.test(WX.now.c)?'☀️':/Daugiausia giedra/.test(WX.now.c)?'🌤️':'☁️')+' '+deg(WX.now.t);w.appendChild(wt);
   var wc=document.createElement('div');wc.className='meta';wc.style.fontSize='1.1rem';wc.textContent=WX.now.c;w.appendChild(wc);
   if(WX.alerts&&WX.alerts.length){
@@ -3645,7 +3655,7 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
     try{var up=notes.filter(function(n){return n.due&&n.need&&!n.ack&&!n.deleted&&!n.kind&&n.due>now}).sort(function(a,b){return a.due-b.due})[0];
       if(up&&up.due-now<864e5)o.push({id:'up'+up.id,ico:'⏰',lab:'Kitas priminimas',big:String(up.text).slice(0,70),sub:fmt(up.due),lv:(up.due-now<36e5?1:0),mins:Math.round((up.due-now)/6e4),go:'notes'})}catch(e){}
     try{if(WX&&WX.now){if(WX.alerts&&WX.alerts.length)o.push({id:'wxa',ico:'⚠️',lab:'Orų perspėjimas',big:WX.alerts[0].txt,sub:WX.alerts[0].day||'',lv:1});
-      o.push({id:'wx',ico:'☁️',lab:'Orai · '+WX.place,big:deg(WX.now.t),sub:WX.now.c+' · kritulių tikimybė '+WX.days[0][3]+' %',lv:0})}}catch(e){}
+      o.push({id:'wx',ico:'☁️',lab:'Orai · '+wxPlace(),big:deg(WX.now.t),sub:WX.now.c+' · kritulių tikimybė '+WX.days[0][3]+' %',lv:0})}}catch(e){}
     try{var cs=currentSlot();if(cs)var pk=priceInfo();
         o.push({id:'pr',ico:'⚡',lab:'Elektros kaina dabar',big:ore(cs.total)+' öre',sub:pk&&pk.vs[0]!==pk.bv?'pigiausia '+hhmm(pk.best)+' · '+pk.bv+' öre':(LV[cs.level]||'')+' · už kWh',lv:/EXPENSIVE/.test(cs.level||'')?1:0,spark:pk?pk.vs:null,cheap:pk?pk.ch:null,go:'price'})}catch(e){}
     try{kidsList().forEach(function(k){var it=walItem(k.name,false);if(it&&+it.goal>0){var b=walBal(it),g=+it.goal,nx=[.25,.5,.75,1].map(function(s){return Math.round(g*s)}).filter(function(a){return a>b})[0];
@@ -3908,7 +3918,7 @@ function renderHomeB(){
     var ic=haMk('div','hb-ico');ic.style.background=tint||'var(--t1)';ic.innerHTML=ico;b.appendChild(ic);var tx=haMk('div','hb-tx');tx.appendChild(haMk('b',null,title));if(sub)tx.appendChild(haMk('small',null,sub));b.appendChild(tx);
     if(right!=null)b.appendChild(haMk('div','hb-right',right));L.appendChild(b)}
   var cu=WX.cur||null,hh=cu&&cu.hr&&cu.hr[0];
-  row(wxMini(hh?hh[2]:3,hh?hh[3]!==0:true),WX.place+' · '+deg(WX.now.t),WX.now.c+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):''),null,'weather','var(--t2)');
+  row(wxMini(hh?hh[2]:3,hh?hh[3]!==0:true),wxPlace()+' · '+deg(WX.now.t),WX.now.c+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):''),null,'weather','var(--t2)');
   var cs=currentSlot();if(cs)row(hxSvg(HX_I.bolt),'Elektra dabar',cheapSlotTxt()?'Pigiausia šiandien '+cheapSlotTxt():(LV[cs.level]||''),ore(cs.total)+' öre','price','var(--t4)');
   var car=hxCar();if(car){var old=Date.now()-(car.at||0)>6*36e5;row(batSvg(car.soc),car.name||'Automobilis',old?'seni duomenys':(car.charging?'Kraunasi':(car.plugged?'Prijungtas':'Neprijungtas'))+(car.range?' · '+car.range+' km atsargos':''),car.soc+' %','disp','var(--t1)')}
   (FAMLOCKS||[]).forEach(function(k){row(hxSvg(HX_I.lock),k.n,k.locked?'Užrakinta':'Neužrakinta',null,'disp','var(--t3)')});
@@ -3931,7 +3941,7 @@ function renderHomeC(){
   var cu=WX.cur||null,wb=haMk('button','hc-wx');wb.type='button';wb.onclick=function(){setView('weather')};
   var tt=String(WX.now.t).replace('.',',').replace('-','−');var big=haMk('div','hc-temp');big.appendChild(document.createTextNode(tt));big.appendChild(haMk('span',null,'°'));wb.appendChild(big);
   wb.appendChild(haMk('div','hc-cond',WX.now.c));
-  wb.appendChild(haMk('div','hc-sub',WX.place+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):'')+(cu&&cu.sr?' · saulėtekis '+cu.sr:'')));
+  wb.appendChild(haMk('div','hc-sub',wxPlace()+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):'')+(cu&&cu.sr?' · saulėtekis '+cu.sr:'')));
   W.appendChild(wb);
   if(cu&&cu.hr&&cu.hr.length){var hs=haMk('div','hc-hours');cu.hr.slice(0,6).forEach(function(x,i){var c=haMk('div','hc-h');c.appendChild(haMk('small',null,i?String(+x[0]):'Dabar'));var ic=haMk('div','hc-hi');ic.innerHTML=wxMini(x[2],x[3]!==0);c.appendChild(ic);c.appendChild(haMk('b',null,deg(x[1])));hs.appendChild(c)});W.appendChild(hs)}
   var G=haMk('div','hc-grid');
@@ -3971,7 +3981,7 @@ function renderHomeA(){
   var wc=haMk('button','ha-card ha-wx');wc.type='button';wc.onclick=function(){setView('weather')};
   var l=haMk('div');l.appendChild(haMk('div','ha-temp',deg(WX.now.t)));l.appendChild(haMk('div','ha-cond',WX.now.c));
   var cu=WX.cur||null;
-  l.appendChild(haMk('div','ha-sub',WX.place+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):'')));
+  l.appendChild(haMk('div','ha-sub',wxPlace()+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):'')));
   wc.appendChild(l);
   if(cu){var ch=haMk('div','ha-chips');if(cu.ws!=null)ch.appendChild(haMk('div','ha-chip ha-ct1',String(Math.round(cu.ws*10)/10).replace('.',',')+' m/s'));if(cu.rh!=null)ch.appendChild(haMk('div','ha-chip ha-ct2',Math.round(cu.rh)+' %'));wc.appendChild(ch)}
   h.appendChild(wc);
