@@ -307,7 +307,10 @@ html[data-look="a"] #v-home .ha-sec{margin-bottom:6px}html[data-look="a"] #v-hom
 }
 
 @media (min-width:900px) and (orientation:landscape){
-html[data-look="a"] #v-home.on{min-height:var(--hfit,calc(100dvh - 255px));grid-template-rows:auto repeat(3,minmax(auto,1fr));align-content:start}
+html[data-look="a"] #v-home.on{height:var(--hfit,calc(100dvh - 255px));grid-template-rows:auto repeat(3,minmax(0,1fr));align-content:start}
+html[data-look="a"] #v-home.on>.ha-card{min-height:0;overflow:hidden}
+html[data-look="a"] #v-home .ha-tk .ha-tkrow{flex:0 0 auto}
+html[data-look="a"] #v-home.on>.ha-card.ha-day{height:auto;min-height:0;align-self:stretch}
 html[data-look="a"] #v-home .ha-head{height:72px;padding-bottom:2px}
 html[data-look="a"] #v-home .ha-day{height:0;min-height:100%;overflow:hidden}
 html[data-look="a"] #v-home .ha-tl2{display:flex;flex-direction:column}
@@ -1077,7 +1080,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 207</div>
+    <div id="verset">Versija 208</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
