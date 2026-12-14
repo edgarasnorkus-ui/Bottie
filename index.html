@@ -73,6 +73,9 @@ h1{font-size:2rem;margin:0;line-height:1}
 body.disp #talk{display:none}
 #updapp{margin-left:auto;margin-right:-6px;background:transparent;color:var(--muted);border:0;box-shadow:none;min-height:36px;width:36px;padding:0;opacity:.45;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #updapp svg{width:19px;height:19px}
+#sleepb{background:transparent;color:var(--muted);border:0;box-shadow:none;min-height:36px;width:36px;padding:0;opacity:.55;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+#sleepb:active{opacity:1}
+body.disp #sleepb{display:none}
 #updapp.spin{opacity:1;color:#5FD4B0;background:rgba(95,212,176,.18)}
 #updapp.spin svg{animation:uspin .6s linear infinite}
 @keyframes uspin{to{transform:rotate(360deg)}}
@@ -787,6 +790,7 @@ body.disp main{padding:10px 22px 48px}
     <button id="talk" type="button" aria-label="Kalbėtis su Bottie" title="Kalbėtis su Bottie"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M9.5 8.2a5.4 5.4 0 0 1 0 7.6"/><path d="M13.2 5.2a9.6 9.6 0 0 1 0 13.6"/><path d="M16.9 2.4a13.6 13.6 0 0 1 0 19.2"/></svg></button>
     <h1 id="hname">Bottie</h1>
     <button id="updapp" type="button" aria-label="Atnaujinti programą" title="Atnaujinti programą"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    <button id="sleepb" type="button" aria-label="Viloläge" title="Viloläge"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button id="gear" type="button" aria-label="Nustatymai" title="Nustatymai"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <form id="vbox" hidden autocomplete="off"><input id="vin" type="text" enterkeyhint="send" placeholder="Rašyk arba diktuok (mikrofonas klaviatūroje)…" aria-label="Komanda Bottie"><button type="submit" aria-label="Siųsti">➤</button></form>
@@ -908,7 +912,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 173</div>
+    <div id="verset">Versija 174</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -3006,6 +3010,7 @@ function renderPeople(){
     var co=document.createElement('input');co.type='color';co.className='kcol';co.value=/^#[0-9a-f]{6}$/i.test(ch.color||'')?ch.color:'#888888';co.setAttribute('aria-label','Spalva: '+ch.name);
     co.onchange=function(){var cf=cfgItem();cf.children[i].color=co.value;touch(cf);save();renderCal();dispRefresh()};
     bx.appendChild(co);
+    if(!ch.adult&&!ch.pet){var bdi=document.createElement('input');bdi.type='date';bdi.value=ch.bday||'';bdi.title='Gimtadienis';bdi.setAttribute('aria-label','Gimtadienis: '+ch.name);bdi.style.cssText='width:128px;font-size:12px;min-height:34px;border-radius:8px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;padding:2px 6px';bdi.onchange=function(){var cf=cfgItem();cf.children[i].bday=bdi.value||'';touch(cf);save()};bx.appendChild(bdi)}
     var ed=document.createElement('button');ed.className='x';ed.textContent='✎';ed.setAttribute('aria-label','Keisti avatarą: '+ch.name);
     ed.onclick=function(){avEdit=(avEdit&&avEdit.i===i)?null:newAvEdit(ch,i);renderPeople()};
     var x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Ištrinti '+ch.name);
@@ -3677,7 +3682,9 @@ function priceInfo(){try{var all=(PRICE.today||[]).concat(PRICE.tomorrow||[]),t0
     if(!curN&&norm.length&&now-lastRot>(lastRot?3500:0)){var it=norm[rot%norm.length];rot++;
       var el=show(it,bot);curN=el;lastRot=now;setTimeout(function(){hide(el,function(){curN=null;lastRot=Date.now()})},9000)}}
   var frame=null,pt=[],pi=null;
-  function kidsData(){var r=[];try{kidsList().forEach(function(k){var it=walItem(k.name,false);if(it&&+it.goal>0){var b=walBal(it),g=+it.goal;r.push({n:k.name,p:Math.max(0,Math.min(1,b/g)),done:b>=g})}})}catch(e){}return r}
+  function kidsData(){var r=[];try{var nw=new Date();kidsList().forEach(function(k){var it=walItem(k.name,false);if(it&&+it.goal>0){var b=walBal(it),g=+it.goal,lt=null;(it.tx||[]).forEach(function(t){if(t.amt>0&&(!lt||t.ts>lt.ts))lt=t});
+      var bd=null;if(/^\d{4}-\d\d-\d\d$/.test(k.bday||'')){var bp=k.bday.split('-');if(+bp[1]===nw.getMonth()+1&&+bp[2]===nw.getDate())bd={age:nw.getFullYear()-(+bp[0])}}
+      r.push({n:k.name,p:Math.max(0,Math.min(1,b/g)),done:b>=g,bal:b,goal:g,gn:it.goalName||'',last:lt?{amt:lt.amt,ts:lt.ts,d:galDate(lt.ts)}:null,bd:bd,kr:kr(b),krg:kr(g),krl:kr(Math.max(0,g-b)),krla:lt?kr(lt.amt):''})}})}catch(e){}return r}
   function morningData(){
     var d=new Date(),m=d.getHours()*60+d.getMinutes();if(m<390||m>510)return null;
     var o={date:d.toLocaleDateString('lt-LT',{weekday:'long',month:'long',day:'numeric'}),wx:null,ev:[],pr:null};
@@ -3715,13 +3722,15 @@ setTimeout(famFetch,1500);setInterval(famFetch,120000);
       else if(/^(due|up)/.test(id))v='notes';else if(/^(ev|day)/.test(id))v='cal';else if(/^wx/.test(id))v='weather';else if(id==='pr')v='price';else if(id==='pts')v='kids';else if(id==='car')v='disp';
       if(it0&&it0.go)v=it0.go;if(v)setTimeout(function(){try{setView(v)}catch(x){}},80)}
     else if(false){}else if(m==='ssdata'){SSO.setCar(e.data.car);if(e.data.people)SSO.setPeople(e.data.people)}});
-  function start(){
-    if(fr||document.hidden||!(innerWidth>innerHeight&&innerWidth>=900))return;
+  function start(force){
+    if(fr||document.hidden||(!force&&!(innerWidth>innerHeight&&innerWidth>=900)))return;
     fr=document.createElement('iframe');fr.src='display.html?ss=now&top=1&t='+Date.now();
     fr.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:99999;background:#02030a';
     document.body.appendChild(fr);SSO.start(fr);dark(1)}
+  window.bottieSleep=function(){last=Date.now();start(true)};
   setInterval(function(){if(!fr&&Date.now()-last>IDLE)start()},5000);
 })();
+(function(){var b=document.getElementById('sleepb');if(b)b.addEventListener('click',function(){try{window.bottieSleep()}catch(e){}})})();
 setInterval(tickClock,1000);
 setInterval(function(){if($('v-disp').classList.contains('on'))renderDisp()},30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&$('v-disp').classList.contains('on'))wake(true)});
