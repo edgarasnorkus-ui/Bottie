@@ -912,7 +912,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 179</div>
+    <div id="verset">Versija 180</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -2600,11 +2600,11 @@ function loadWeather(lat,lon,place){
 }
 function cleanPlace(n){return String(n||'').replace(/\s+(kommun|municipality|savivaldybė|savivaldybės|stad)$/i,'').trim()}
 function placeName(lat,lon){
-  var key='bottie-place3-'+(+lat).toFixed(2)+','+(+lon).toFixed(2);
+  var key='bottie-place4-'+(+lat).toFixed(2)+','+(+lon).toFixed(2);
   try{var c=localStorage.getItem(key);if(c)return Promise.resolve(cleanPlace(c))}catch(e){}
-  return fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=14&accept-language=sv&lat='+lat+'&lon='+lon)
+  return fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=10&accept-language=sv&lat='+lat+'&lon='+lon)
     .then(function(r){return r.json()})
-    .then(function(j){var a=j&&j.address||{},n=cleanPlace(a.city||a.town||a.village||a.hamlet||a.suburb||a.municipality||'');if(!n)throw 0;try{localStorage.setItem(key,n)}catch(e){}return n})
+    .then(function(j){var a=j&&j.address||{},n=cleanPlace(a.city||a.town||a.municipality||a.village||a.county||a.suburb||a.hamlet||'');if(!n)throw 0;try{localStorage.setItem(key,n)}catch(e){}return n})
     .catch(function(){
       return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=sv')
         .then(function(r){return r.json()}).then(function(j){return cleanPlace(j.city||j.locality||j.principalSubdivision||'')||'Tavo vieta'}).catch(function(){return 'Tavo vieta'})})
