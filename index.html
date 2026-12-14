@@ -384,10 +384,9 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 @keyframes bmgrow{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.55)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes bmitem{from{opacity:0;transform:translateY(10px) scale(.8)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#bmore.open,#bmore.open .sh,#bmore.open .sh button,#bmore.closing,#bmore.closing .sh{animation:none}}
-#bmore.picking .sh button:not(.pick){opacity:.3;transform:scale(.94);transition:opacity .35s ease,transform .35s ease}
-#bmore .sh button.pick{background:var(--bg);animation:bmpick .55s cubic-bezier(.3,1.4,.5,1) forwards}
-#bmore .sh button.pick .ib{box-shadow:0 0 0 4px rgba(95,212,176,.45);transition:box-shadow .3s}
-@keyframes bmpick{0%{transform:scale(1)}40%{transform:scale(.88)}100%{transform:scale(1.1)}}
+#bmore.picking .sh button:not(.pick){opacity:.55;transition:opacity .3s ease}
+#bmore .sh button.pick{animation:bmhop .5s cubic-bezier(.3,1.2,.4,1) forwards}
+@keyframes bmhop{0%{transform:translateY(0)}45%{transform:translateY(-9px)}100%{transform:translateY(-5px)}}
 #bmore .ib{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:18px;color:var(--ink)}
 #bmore .ib svg{width:25px;height:25px}
 #bmore .bl{font-weight:800;font-size:.76rem;line-height:1.15;text-align:center}
@@ -909,7 +908,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 167</div>
+    <div id="verset">Versija 168</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
 </main>
@@ -4102,7 +4101,7 @@ function bnMore(open){var m=$('bmore');if(!m)return;clearTimeout(bmT);
   BN_PRIM.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-k',x[0]);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg><span>'+x[1]+'</span>';
     b.onclick=function(){if(x[0]==='more'){bnMore(!sh.classList.contains('open'));return}bnMore(false);setView(x[0])};nv.appendChild(b)});
   var inner=sh.querySelector('.sh');
-  BN_MORE.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="ib" style="background:var(--t'+(i%4+1)+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg></span><span class="bl">'+x[1]+'</span>';b.onclick=function(){if(sh.classList.contains('picking'))return;sh.classList.add('picking');b.classList.add('pick');setTimeout(function(){bnMore(false);setTimeout(function(){setView(x[0]);sh.classList.remove('picking');b.classList.remove('pick')},320)},520)};inner.appendChild(b)});
+  BN_MORE.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="ib" style="background:var(--t'+(i%4+1)+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg></span><span class="bl">'+x[1]+'</span>';b.onclick=function(){if(sh.classList.contains('picking'))return;sh.classList.add('picking');b.classList.add('pick');setTimeout(function(){bnMore(false);setTimeout(function(){setView(x[0]);sh.classList.remove('picking');b.classList.remove('pick')},320)},460)};inner.appendChild(b)});
   sh.addEventListener('click',function(e){if(e.target===sh)bnMore(false)});
   var _sv=setView;setView=function(v){_sv(v);try{bnSync(v)}catch(e){}};
   bnSync('home');window.addEventListener('load',function(){setTimeout(function(){try{bnSync()}catch(e){}},60)});
