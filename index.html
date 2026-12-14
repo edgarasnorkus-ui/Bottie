@@ -306,6 +306,13 @@ html[data-look="a"] #v-home .ha-el .ha-curvew{min-height:40px}html[data-look="a"
 html[data-look="a"] #v-home .ha-sec{margin-bottom:6px}html[data-look="a"] #v-home .ha-tl2 .ha-li{padding:3px 0}
 }
 
+@media (min-width:900px) and (orientation:landscape){
+html[data-look="a"] #v-home.on{height:var(--hfit,calc(100vh - 270px));grid-template-rows:auto repeat(3,minmax(0,1fr));align-content:start;overflow:hidden}
+html[data-look="a"] #v-home .ha-card{min-height:0;overflow:hidden}
+html[data-look="a"] #v-home .ha-day{height:auto;min-height:0}
+html[data-look="a"] #v-home .ha-tl2{display:flex;flex-direction:column}
+}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1068,7 +1075,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 204</div>
+    <div id="verset">Versija 205</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3755,8 +3762,13 @@ function wxFit(){try{var w=document.getElementById('v-weather'),B=document.body;
  window.addEventListener('resize',function(){setTimeout(wxFit,120)})})();
 
 /* Hem: passa i liggande skärm */
-function haFit(){try{var w=document.getElementById('v-home');if(!w)return;w.style.transform='';w.style.transformOrigin='';w.style.width='';w.style.marginBottom=''}catch(e){}}
-(function(){var rh=renderHome;renderHome=function(){if(window.__haAnim&&window.__haAnim>Date.now()){clearTimeout(window.__haRt);window.__haRt=setTimeout(renderHome,window.__haAnim-Date.now()+40);return}var r=rh.apply(this,arguments);if(window.__haNew){window.__haNew=false;haFit()}return r};
+function haFit(){try{var w=document.getElementById('v-home');if(!w)return;var on=innerWidth>=900&&innerWidth>innerHeight&&lookA();
+  if(!on){w.style.removeProperty('--hfit');return}
+  if(!w.classList.contains('on'))return;
+  var top=w.getBoundingClientRect().top+window.scrollY,nv=document.getElementById('bnav'),nh=nv&&getComputedStyle(nv).display!=='none'?nv.offsetHeight+parseFloat(getComputedStyle(nv).bottom||0):0,
+      vh=Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||1e5),h=Math.max(380,vh-top-nh-16);
+  var cur=parseFloat(w.style.getPropertyValue('--hfit'))||0;if(Math.abs(cur-h)>1.5)w.style.setProperty('--hfit',h.toFixed(0)+'px')}catch(e){}}
+(function(){var rh=renderHome;renderHome=function(){if(window.__haAnim&&window.__haAnim>Date.now()){clearTimeout(window.__haRt);window.__haRt=setTimeout(renderHome,window.__haAnim-Date.now()+40);return}var r=rh.apply(this,arguments);haFit();return r};
  var sv=setView;setView=function(v){var r=sv.apply(this,arguments);if(v==='home')setTimeout(haFit,90);return r};
  window.addEventListener('resize',function(){setTimeout(haFit,150)});setTimeout(haFit,400);try{document.fonts&&document.fonts.ready.then(function(){setTimeout(haFit,60)})}catch(e){}})();
 var ISSP=(function(){
