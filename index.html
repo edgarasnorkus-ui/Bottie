@@ -248,6 +248,28 @@ html[data-look="a"] #v-home .ha-day .ha-evs{flex:1;min-height:0;max-height:none}
 @media (max-width:420px){.ha-head .ha-hello{font-size:1.12rem;flex:1;min-width:0;white-space:nowrap}.ha-clk b{font-size:1.5rem}.ha-clk span{display:none}}
 @media (min-width:900px){html[data-look="a"] #v-home .ha-wxb{gap:8px}html[data-look="a"] #v-home .ha-clk b{font-size:2.3rem}}
 
+/* v196 */
+.ha-clk{display:flex;flex-direction:column;align-items:flex-end}
+.ha-clk b{font-size:2.5rem;font-weight:200;letter-spacing:.01em;background:linear-gradient(115deg,var(--ink) 25%,var(--ha-g2,#5FD4B0) 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.ha-clk b i{font-style:normal;margin:0 1px;animation:hacol 2.4s ease-in-out infinite}
+@keyframes hacol{0%,100%{opacity:1}50%{opacity:.25}}
+.ha-clk span{margin-top:6px;font-size:.74rem;font-weight:600;letter-spacing:.03em;color:var(--muted);text-transform:none}.ha-clk span u{text-decoration:none;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ha-g2,#5FD4B0);font-size:.68rem}
+.ha-free{font-size:.84rem;color:var(--muted);opacity:.75;padding:4px 0 6px 2px;font-style:italic}
+.ha-evw .ha-sb{width:2px;background:transparent}.ha-sb i{background:rgba(170,190,230,.26)}
+.ha-ck{width:18px;height:18px;border-radius:6px;border:1.5px solid rgba(160,180,220,.28);transition:background .4s ease,border-color .4s ease}
+.ha-ck svg{width:12px;height:12px;stroke-width:2.6;transition:stroke-dashoffset .45s ease .08s}
+.ha-li{max-height:60px;overflow:hidden;transition:max-height .45s ease,opacity .45s ease,padding .45s ease,border-color .45s ease}
+.ha-li em{transition:opacity .5s ease,color .5s ease}
+.ha-li.dn em{text-decoration:none;opacity:.4}
+.ha-li.dn .ha-ck{background:rgba(95,212,176,.75);border-color:transparent}
+.ha-li.out{max-height:0!important;opacity:0;padding-top:0;padding-bottom:0;border-color:transparent}
+@media (min-width:900px){
+html[data-look="a"] #v-home .ha-wx{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}html[data-look="a"] #v-home .ha-wx .ha-wxb{flex:1}
+html[data-look="a"] #v-home .ha-el .ha-curvew{min-height:64px}
+html[data-look="a"] #v-home .ha-car{justify-content:space-between}
+html[data-look="a"] #v-home .ha-day .ha-ev{padding:7px 0}
+}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1010,7 +1032,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 195</div>
+    <div id="verset">Versija 196</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4112,9 +4134,11 @@ function renderHomeA(){
   var hd=haMk('div','ha-head');
   var ds=d.toLocaleDateString('lt-LT',{weekday:'long',day:'numeric',month:'long'});
   hd.appendChild(haMk('div','ha-hello',gr+', šeimyna'));
-  var ck=haMk('div','ha-clk'),hm2=function(){var t=new Date();return String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')};
-  var cb=haMk('b',null,hm2());cb.id='haclk';ck.appendChild(cb);ck.appendChild(haMk('span',null,ds.toUpperCase()));hd.appendChild(ck);
-  if(!window.__haClk)window.__haClk=setInterval(function(){var e=document.getElementById('haclk');if(e)e.textContent=hm2()},10000);
+  var ck=haMk('div','ha-clk'),hm2=function(){var t=new Date();return String(t.getHours()).padStart(2,'0')+'<i>:</i>'+String(t.getMinutes()).padStart(2,'0')};
+  var cb=haMk('b');cb.id='haclk';cb.innerHTML=hm2();ck.appendChild(cb);
+  var wdn=d.toLocaleDateString('lt-LT',{weekday:'long'}),dmn=d.toLocaleDateString('lt-LT',{day:'numeric',month:'long'});
+  var cdt=haMk('span');cdt.innerHTML='<u>'+wdn+'</u> · '+dmn;ck.appendChild(cdt);hd.appendChild(ck);
+  if(!window.__haClk)window.__haClk=setInterval(function(){var e=document.getElementById('haclk');if(e)e.innerHTML=hm2()},10000);
   h.appendChild(hd);
   // oras
   var wc=haMk('button','ha-card ha-wx');wc.type='button';wc.onclick=function(){setView('weather')};var wsec=haMk('div','ha-sec');wsec.appendChild(haMk('b',null,'Orai'));wc.appendChild(wsec);var wb=haMk('div','ha-wxb');wc.appendChild(wb);
@@ -4129,7 +4153,7 @@ function renderHomeA(){
   var fc=haMk('button','ha-card ha-fm');fc.type='button';fc.onclick=function(){setView('disp')};
   var fp=[];try{fp=famPeople()}catch(e){}
   var sec=haMk('div','ha-sec');sec.appendChild(haMk('b',null,'Šeima'));
-  if(fp.length){var hm=fp.filter(function(p){return p.st==='home'}).length;var fsp=haMk('span',null,hm===fp.length?'Visi namie':hm+' iš '+fp.length+' namie');if(hm===fp.length)fsp.insertBefore(icoSvg('<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6 10v9.5h12V10"/>'),fsp.firstChild);sec.appendChild(fsp)}
+  if(fp.length){var hm=fp.filter(function(p){return p.st==='home'}).length;var fsp=haMk('span',null,hm===fp.length?'Visi namie':hm+' iš '+fp.length+' namie');if(hm===fp.length)fsp.insertBefore(icoSvg('<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.800v9.700h13V9.800"/><path d="M10 19.500v-5h4v5"/>'),fsp.firstChild);sec.appendChild(fsp)}
   fc.appendChild(sec);
   if(fp.length){
     var pal=[['#D9F3EB','#1F6F60'],['#FFE3EA','#B23A5C'],['#E4E0FA','#4B3FA8'],['#FFF0D4','#9A6A00']],row=haMk('div','ha-fam');
@@ -4220,10 +4244,10 @@ function renderHomeA(){
   var t0=wk[0].l,opn=t0.filter(function(e){return !(e.acks&&e.acks[dkT])&&!roPast(e)});
   sc.appendChild(haMk('span',null,wkN?(t0.length?'Šiandien liko '+opn.length:wkN+' įvykiai'):'Laisva'));tc.appendChild(sc);
   var evs=haMk('div','ha-evs');
-  if(!wkN)evs.appendChild(haMk('div','ha-sub','Nieko neplanuota šią savaitę.'));
-  wk.forEach(function(w,wi){if(!w.l.length)return;
+    wk.forEach(function(w,wi){
     var lb=wi===0?'Šiandien':wi===1?'Rytoj':w.d.toLocaleDateString('lt-LT',{weekday:'long',day:'numeric',month:'short'});
     evs.appendChild(haMk('div','ha-dh',lb.charAt(0).toUpperCase()+lb.slice(1)));
+    if(!w.l.length){evs.appendChild(haMk('div','ha-free','Laisva diena'));return}
     w.l.forEach(function(e){var late=false;if(wi===0){try{late=missed(e,dkT)}catch(x){}}
       var dn=wi===0&&((e.acks&&e.acks[dkT])||roPast(e));
       var r=haMk('div','ha-ev'+(dn?' done':'')+(late?' late':''));r.appendChild(haMk('time',null,e.time||'Visą d.'));var bar=haMk('i'),pc=null;try{pc=e.child?person(e.child):null}catch(x){}bar.style.background=(pc&&pc.color)||'#5FD4B0';r.appendChild(bar);r.appendChild(haMk('span',null,(e.child?e.child+' · ':'')+e.title));if(late)r.appendChild(haMk('em','late-tag','Pavėlavo'));evs.appendChild(r)})});
@@ -4238,7 +4262,7 @@ function renderHomeA(){
     if(!items.length)b.appendChild(haMk('div','ha-sub',empty));
     items.forEach(function(it){var o=typeof it==='string'?{t:it}:it,r=haMk('div','ha-li');
       if(o.n){var ck=haMk('span','ha-ck');ck.setAttribute('role','checkbox');ck.setAttribute('aria-checked','false');ck.innerHTML='<svg viewBox="0 0 24 24"><path d="m6.500 12.500 4 4 7-8.500"/></svg>';
-        ck.onclick=function(e){e.stopPropagation();if(r.classList.contains('dn'))return;r.classList.add('dn');ck.setAttribute('aria-checked','true');setTimeout(function(){o.n.done=true;o.n.doneAt=Date.now();try{touch(o.n);save()}catch(x){}try{renderHome()}catch(x){}try{renderTodo()}catch(x){}},520)};r.appendChild(ck)}
+        ck.onclick=function(e){e.stopPropagation();if(r.classList.contains('dn'))return;r.classList.add('dn');ck.setAttribute('aria-checked','true');setTimeout(function(){r.style.maxHeight=r.offsetHeight+'px';void r.offsetHeight;r.classList.add('out')},650);setTimeout(function(){o.n.done=true;o.n.doneAt=Date.now();try{touch(o.n);save()}catch(x){}try{renderHome()}catch(x){}try{renderTodo()}catch(x){}},1150)};r.appendChild(ck)}
       else r.appendChild(haMk('i'));
       r.appendChild(haMk('em',null,o.t));b.appendChild(r)});return b}
   try{var tdo=todoList().filter(function(n){return !n.done});g2.appendChild(tl2('Darbų sąrašas',tdo.length?'Liko '+tdo.length:'Viskas',tdo.slice(0,3).map(function(n){return {t:String(n.text).slice(0,60),n:n}}),'Viskas padaryta','todo'))}catch(e){}
