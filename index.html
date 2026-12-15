@@ -402,17 +402,9 @@ html[data-look="a"] #sheet .duep{top:50%;transform:translateY(-50%)}
 .ha-car .ha-cfoot{justify-content:flex-start;margin-top:10px}
 @media (min-width:900px) and (orientation:landscape){html[data-look="a"] #v-home .ha-ring{width:76px;height:76px}html[data-look="a"] #v-home .ha-ring b{font-size:1.2rem}html[data-look="a"] #v-home .ha-cfacts{gap:6px 12px}}
 
-.ha-cf span{display:flex;align-items:center;gap:6px}.ha-cf span .ha-pi{width:14px;height:14px;margin:0;color:var(--ha-g2,#1F8F7A);flex:none}.ha-cf span.warn .ha-pi{color:inherit}
+.ha-cf span{display:flex;align-items:center;gap:6px}.ha-cf span .ha-pi{width:16px;height:16px;margin:0;color:var(--ha-g,#1F8F7A);flex:none}.ha-cf span.warn .ha-pi{color:inherit}
 .ha-ring b{font-weight:800}.ha-cf span{font-weight:700}
 
-@media (max-width:899px){
-html[data-look="a"] #v-home{position:relative;isolation:isolate}
-html[data-look="a"] #v-home::before{content:"";position:absolute;left:-16px;right:-16px;top:0;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(240px 240px at 8% 42%,rgba(47,123,214,.5),transparent 70%),radial-gradient(220px 220px at 96% 58%,rgba(43,185,154,.42),transparent 70%),radial-gradient(200px 200px at 30% 74%,rgba(123,91,224,.38),transparent 70%)}
-html[data-look="a"] #v-home .ha-card.ha-el,html[data-look="a"] #v-home .ha-card.ha-car{background:color-mix(in srgb,var(--card) 38%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
-html[data-look="a"] #v-home .ha-card.ha-el{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ha-b,#9CC0FF) 75%,transparent),0 0 14px color-mix(in srgb,var(--ha-b,#9CC0FF) 38%,transparent),inset 0 0 18px color-mix(in srgb,var(--ha-b,#9CC0FF) 12%,transparent)}
-html[data-look="a"] #v-home .ha-card.ha-car{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ha-g,#7FE3C4) 75%,transparent),0 0 14px color-mix(in srgb,var(--ha-g,#7FE3C4) 38%,transparent),inset 0 0 18px color-mix(in srgb,var(--ha-g,#7FE3C4) 12%,transparent)}
-html[data-look="a"] #v-home .ha-el svg path,html[data-look="a"] #v-home .ha-ring svg circle:nth-child(2){filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ha-b,#9CC0FF) 80%,transparent))}
-}
 
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
@@ -1172,7 +1164,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 228</div>
+    <div id="verset">Versija 230</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4412,7 +4404,7 @@ function renderHomeA(){
         P_LOCK='<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
         P_OPEN='<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-1.500"/>';
     var facts=[];
-    if(car.range)facts.push(['Atstumas',car.range+' km','<circle cx="6" cy="18" r="2.200"/><circle cx="18" cy="6" r="2.200"/><path d="M6 15.800v-3.800a4 4 0 0 1 4-4h5.800"/>']);
+    if(car.range)facts.push(['Atstumas',car.range+' km','<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7H12"/>']);
     if(car.limit)facts.push(['Įkrovimo riba',car.limit+' %','<rect x="2" y="7" width="17" height="10" rx="2.400"/><path d="M22 10.500v3M10.500 9.500l-2 3h3l-2 3"/>']);
     facts.push(['Kabelis',car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas'),car.charging?'<path d="M13 2 4.500 13.500H11L10 22l9-12h-6.500z"/>':car.plugged?P_PLUG:P_PLUG+'<path d="M3 3l18 18"/>']);
     if(tk)facts.push(['Durelės',tk.locked?'Užrakintos':'Neužrakintos',tk.locked?P_LOCK:P_OPEN,tk.locked?'':'warn']);
