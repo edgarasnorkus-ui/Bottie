@@ -1149,7 +1149,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 224</div>
+    <div id="verset">Versija 225</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4009,7 +4009,8 @@ setTimeout(famFetch,1500);setInterval(famFetch,120000);
   function dark(on){try{if(tcm)tcm.content=on?'#02030a':tc0;if(on){bg0=document.documentElement.style.background;document.documentElement.style.background='#02030a'}else document.documentElement.style.background=bg0;
     if(on){var f=fr&&(fr.requestFullscreen||fr.webkitRequestFullscreen);if(f){var r=f.call(fr);if(r&&r.catch)r.catch(function(){})}}
     else{var d=document.fullscreenElement||document.webkitFullscreenElement;if(d){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}}catch(e){}}
-  function stop(){if(fr){fr.remove();fr=null;blk=Date.now()+600}SSO.stop();dark(0);last=Date.now()}
+  var cu=null;
+  function stop(){if(cu){cu.remove();cu=null}if(fr){fr.remove();fr=null;blk=Date.now()+600}SSO.stop();dark(0);last=Date.now()}
   window.addEventListener('message',function(e){
     var m=e.data&&e.data.bottie;if(!m)return;
     if(m==='act')act();else if(m==='ssend')stop();
@@ -4021,8 +4022,12 @@ setTimeout(famFetch,1500);setInterval(famFetch,120000);
   function start(force){
     if(fr||document.hidden||(!force&&!(innerWidth>innerHeight&&innerWidth>=900)))return;
     fr=document.createElement('iframe');fr.src='display.html?ss=now&top=1&t='+Date.now();
-    fr.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:99999;background:#02030a';
-    document.body.appendChild(fr);SSO.start(fr);dark(1)}
+    fr.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:99999;background:#02030a;opacity:0;transition:opacity 1.4s ease';
+    cu=document.createElement('div');cu.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:99998;background:#02030a;opacity:0;transition:opacity .9s ease;pointer-events:none';
+    document.body.appendChild(cu);document.body.appendChild(fr);SSO.start(fr);dark(1);
+    var me=fr,shown=false;function show(){if(shown||fr!==me)return;shown=true;me.style.opacity='1'}
+    me.addEventListener('load',function(){setTimeout(show,150)});setTimeout(show,3500);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){if(cu)cu.style.opacity='1'})})}
   window.bottieSleep=function(){last=Date.now();start(true)};
   setInterval(function(){if(!fr&&Date.now()-last>IDLE)start()},5000);
 })();
