@@ -252,8 +252,8 @@ html[data-look="a"] #v-home .ha-day .ha-evs{flex:1;min-height:0;max-height:none}
 /* v196 */
 .ha-clk{display:flex;flex-direction:column;align-items:flex-end}
 .ha-clk b{font-family:'Outfit Variable','Outfit','Space Grotesk Variable',system-ui,sans-serif;font-size:3rem;font-weight:200;letter-spacing:.02em;line-height:.95;color:var(--ink)}
-.ha-clk b i{display:inline-block;position:relative;top:-.09em;font-style:normal;margin:0 2px;color:var(--ha-g2,#5FD4B0);font-weight:300;animation:hacol 2s ease-in-out infinite}
-@keyframes hacol{0%,30%{opacity:1}52%,78%{opacity:0}100%{opacity:1}}
+.ha-clk b i{display:inline-block;position:relative;top:-.09em;font-style:normal;margin:0 2px;color:var(--ha-g2,#5FD4B0);font-weight:300;animation:hacol 1s ease-in-out infinite}
+@keyframes hacol{0%,35%{opacity:1}50%,85%{opacity:0}100%{opacity:1}}
 .ha-clk b s{text-decoration:none}
 .ha-clk span{margin-top:6px;font-size:.74rem;font-weight:600;letter-spacing:.03em;color:var(--muted);text-transform:none}.ha-clk span u{text-decoration:none;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ha-g2,#5FD4B0);font-size:.68rem}
 .ha-free{font-size:.84rem;color:var(--muted);opacity:.75;padding:4px 0 6px 2px;font-style:italic}
@@ -274,7 +274,7 @@ html[data-look="a"] #v-home .ha-day .ha-ev{padding:7px 0}
 
 /* v197 */
 .ha-li em{display:block;flex:0 1 auto;min-width:0;position:relative;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ha-li em::after{content:'';position:absolute;left:0;top:53%;height:1.2px;width:0;background:currentColor;border-radius:2px;transition:width 1.1s cubic-bezier(.35,0,.25,1) .1s}
+.ha-li em::after{content:'';position:absolute;left:0;top:53%;height:1.2px;width:0;background:currentColor;border-radius:2px;transition:width .8s cubic-bezier(.35,0,.25,1) .05s}
 .ha-li.dn em::after{width:100%}.ha-li.dn em{opacity:.45;text-decoration:none}
 .ha-acts{display:flex;gap:2px;flex:none;margin-left:auto}.ha-ib{all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);opacity:.65;cursor:pointer;transition:background .2s,opacity .2s}
 .ha-ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ha-ib:active{background:rgba(150,170,210,.18);opacity:1}
@@ -1090,7 +1090,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 210</div>
+    <div id="verset">Versija 211</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4340,7 +4340,7 @@ function renderHomeA(){
     if(!items.length)b.appendChild(haMk('div','ha-sub',empty));
     items.forEach(function(it){var o=typeof it==='string'?{t:it}:it,r=haMk('div','ha-li');
       if(o.n){var ck=haMk('span','ha-ck');ck.setAttribute('role','checkbox');ck.setAttribute('aria-checked','false');ck.innerHTML='<svg viewBox="0 0 24 24"><path d="m6.500 12.500 4 4 7-8.500"/></svg>';
-        ck.onclick=function(e){e.stopPropagation();if(r.classList.contains('dn'))return;window.__haAnim=Date.now()+2700;r.classList.add('dn');ck.setAttribute('aria-checked','true');setTimeout(function(){r.style.maxHeight=r.offsetHeight+'px';void r.offsetHeight;r.classList.add('out')},1500);setTimeout(function(){window.__haAnim=0;var cn=notes.filter(function(q){return q.id===o.n.id})[0]||o.n;cn.done=true;cn.doneAt=Date.now();try{touch(cn);save()}catch(x){}try{renderHome()}catch(x){}try{renderTodo()}catch(x){}},2050)};r.appendChild(ck)}
+        ck.onclick=function(e){e.stopPropagation();if(r.classList.contains('dn'))return;window.__haAnim=Date.now()+2000;r.classList.add('dn');ck.setAttribute('aria-checked','true');setTimeout(function(){r.style.maxHeight=r.offsetHeight+'px';void r.offsetHeight;r.classList.add('out')},950);setTimeout(function(){window.__haAnim=0;var cn=notes.filter(function(q){return q.id===o.n.id})[0]||o.n;cn.done=true;cn.doneAt=Date.now();try{touch(cn);save()}catch(x){}try{renderHome()}catch(x){}try{renderTodo()}catch(x){}},1400)};r.appendChild(ck)}
       else r.appendChild(haMk('i'));
       r.appendChild(haMk('em',null,o.t));
       if(o.edit||o.del){var ac=haMk('span','ha-acts');
