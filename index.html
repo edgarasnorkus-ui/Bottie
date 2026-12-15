@@ -391,6 +391,17 @@ html[data-look="a"] #sheet .duew input::-webkit-date-and-time-value{text-align:l
 html[data-look="a"] #sheet .duew input::-webkit-datetime-edit{padding:0;text-align:left}
 html[data-look="a"] #sheet .duep{top:50%;transform:translateY(-50%)}
 
+.ha-car .ha-carrow{display:flex;align-items:center;gap:16px}
+.ha-ring{position:relative;flex:none;width:92px;height:92px;color:var(--muted)}
+.ha-ring svg{width:100%;height:100%;display:block}
+.ha-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.ha-cfacts{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.ha-cf small{display:block;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:2px}
+.ha-cf span{display:block;font-size:.88rem;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ha-cf span.warn{color:var(--ha-w,#B7791F)}
+.ha-car .ha-cfoot{justify-content:flex-start;margin-top:10px}
+@media (min-width:900px) and (orientation:landscape){html[data-look="a"] #v-home .ha-ring{width:76px;height:76px}html[data-look="a"] #v-home .ha-ring b{font-size:1.2rem}html[data-look="a"] #v-home .ha-cfacts{gap:6px 12px}}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1149,7 +1160,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 225</div>
+    <div id="verset">Versija 226</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4378,26 +4389,27 @@ function renderHomeA(){
     var bat=SV('<rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/><rect x="4" y="9" width="'+(13*Math.max(0,Math.min(100,car.soc))/100).toFixed(2)+'" height="6" rx="1" fill="currentColor" stroke="none"/>');
     var bolt='<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5z"/></svg>';
     var dist=SV('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8v-3.8a4 4 0 0 1 4-4h5.8" stroke-dasharray="1.8 2.4"/>');
-    var cr=haMk('div','ha-carrow');var big=haMk('div','ha-carsoc');big.innerHTML=bat+'<span>'+car.soc+' %</span>';
-    big.style.color=car.soc<20&&!car.charging?'#E0584B':car.charging?'var(--ha-g2,#1F8F7A)':'inherit';cr.appendChild(big);
-    var inf=haMk('div','ha-carinf');
-    var l1=haMk('div','ha-cl');var plug=SV('<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>'),unpl=SV('<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/><path d="M3 3l18 18"/>');
-    l1.innerHTML='<span class="ci'+(car.charging?' chg':'')+'" style="'+(car.charging||car.plugged?'':'opacity:.55')+'">'+(car.charging?bolt:car.plugged?plug:unpl)+'</span>'+'<span>'+(car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas'))+'</span>';inf.appendChild(l1);
-    if(car.range){var l2=haMk('div','ha-cl ha-sub');l2.innerHTML='<span class="ci">'+dist+'</span><span>'+car.range+' km</span>';inf.appendChild(l2)}
-    cr.appendChild(inf);cc.appendChild(cr);
-    var cbar=haMk('div','ha-bar');var cbi=haMk('i');cbi.style.width=Math.max(2,Math.min(100,car.soc))+'%';cbar.appendChild(cbi);
-    if(car.limit){var lm=haMk('u');lm.style.left=Math.min(100,car.limit)+'%';cbar.appendChild(lm)}
-    cc.appendChild(cbar);
+    var soc=Math.max(0,Math.min(100,+car.soc)),R=44,C=2*Math.PI*R,rc=soc<15&&!car.charging?'#E0584B':soc<30&&!car.charging?'#E8A93C':'var(--ha-g2,#5FD4B0)';
+    var tick='';if(car.limit){var la=(Math.min(100,+car.limit)/100)*360;tick='<line x1="50" y1="2.500" x2="50" y2="10.500" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" opacity=".55" transform="rotate('+la.toFixed(1)+' 50 50)"/>'}
+    var ring=haMk('div','ha-ring'+(car.charging?' chg':''));
+    ring.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="rgba(150,170,210,.22)" stroke-width="6"/><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="'+rc+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*soc/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/>'+tick+'</svg><b>'+car.soc+'%</b>';
+    ring.setAttribute('role','img');ring.setAttribute('aria-label','Baterija '+car.soc+' procentai');
+    var cr=haMk('div','ha-carrow');cr.appendChild(ring);
+    var tk=(FAMLOCKS||[]).filter(function(l){return /tesla/i.test(l.n||'')})[0];
+    var facts=[];
+    if(car.range)facts.push(['Atsarga',car.range+' km']);
+    if(car.limit)facts.push(['Įkrovimo riba',car.limit+' %']);
+    facts.push(['Kabelis',car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas')]);
+    if(tk)facts.push(['Užraktas',tk.locked?'Užrakinta':'Neužrakinta']);
+    var gr=haMk('div','ha-cfacts');facts.forEach(function(f){var c=haMk('div','ha-cf');c.appendChild(haMk('small',null,f[0]));var v=haMk('span',null,f[1]);if(f[0]==='Užraktas'&&!tk.locked)v.className='warn';c.appendChild(v);gr.appendChild(c)});
+    cr.appendChild(gr);cc.appendChild(cr);
     var foot=haMk('div','ha-cfoot');
-    if(car.limit){var lt=haMk('div','ha-lim');lt.innerHTML='<span>Įkrovimo riba '+car.limit+' %</span>'+(car.charging&&car.eta?'<span>~'+Math.round(car.eta)+' min.</span>':'');foot.appendChild(lt)}
     (function(){var chs=haMk('div','ha-cch');
       function chip(ic,t,cls){var c=haMk('span','ha-cc'+(cls?' '+cls:''));c.appendChild(icoSvg(ic));c.appendChild(document.createTextNode(t));chs.appendChild(c)}
-      var tk=(FAMLOCKS||[]).filter(function(l){return /tesla/i.test(l.n||'')})[0];
-      if(tk)chip(tk.locked?'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>':'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-1.500"/>',tk.locked?'Užrakinta':'Neužrakinta',tk.locked?'':'warn');
       if(car.clim)chip('<path d="M12 3v18M5 7.500l14 9M19 7.500l-14 9"/>','Klimatas įjungtas','');
       if(car.charging&&car.eta)chip('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>','~'+Math.round(car.eta)+' min.','');
       if(chs.childNodes.length)foot.appendChild(chs)})();
-    cc.appendChild(foot);
+    if(foot.childNodes.length)cc.appendChild(foot);
     h.appendChild(cc);
   }
   // savaite
