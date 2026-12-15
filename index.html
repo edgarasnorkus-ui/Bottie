@@ -405,6 +405,15 @@ html[data-look="a"] #sheet .duep{top:50%;transform:translateY(-50%)}
 .ha-cf span{display:flex;align-items:center;gap:6px}.ha-cf span .ha-pi{width:14px;height:14px;margin:0;color:var(--ha-g2,#1F8F7A);flex:none}.ha-cf span.warn .ha-pi{color:inherit}
 .ha-ring b{font-weight:800}.ha-cf span{font-weight:700}
 
+@media (max-width:899px){
+html[data-look="a"] #v-home{position:relative;isolation:isolate}
+html[data-look="a"] #v-home::before{content:"";position:absolute;left:-16px;right:-16px;top:0;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(240px 240px at 8% 42%,rgba(47,123,214,.5),transparent 70%),radial-gradient(220px 220px at 96% 58%,rgba(43,185,154,.42),transparent 70%),radial-gradient(200px 200px at 30% 74%,rgba(123,91,224,.38),transparent 70%)}
+html[data-look="a"] #v-home .ha-card.ha-el,html[data-look="a"] #v-home .ha-card.ha-car{background:color-mix(in srgb,var(--card) 38%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+html[data-look="a"] #v-home .ha-card.ha-el{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ha-b,#9CC0FF) 75%,transparent),0 0 14px color-mix(in srgb,var(--ha-b,#9CC0FF) 38%,transparent),inset 0 0 18px color-mix(in srgb,var(--ha-b,#9CC0FF) 12%,transparent)}
+html[data-look="a"] #v-home .ha-card.ha-car{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ha-g,#7FE3C4) 75%,transparent),0 0 14px color-mix(in srgb,var(--ha-g,#7FE3C4) 38%,transparent),inset 0 0 18px color-mix(in srgb,var(--ha-g,#7FE3C4) 12%,transparent)}
+html[data-look="a"] #v-home .ha-el svg path,html[data-look="a"] #v-home .ha-ring svg circle:nth-child(2){filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ha-b,#9CC0FF) 80%,transparent))}
+}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1163,7 +1172,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 227</div>
+    <div id="verset">Versija 228</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
