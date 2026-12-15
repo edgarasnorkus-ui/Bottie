@@ -370,6 +370,23 @@ html[data-look="a"] #v-home .ha-tl2,html[data-look="a"] #v-home .ha-li{min-width
 html[data-look="a"] #v-home .ha-li em{flex:1 1 0}
 html[data-look="a"] #v-home{max-width:100%;overflow-x:clip}
 
+html[data-look="a"] #sheet{padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;max-width:560px;display:flex;flex-direction:column;gap:10px}
+html[data-look="a"] #sheet .shh{display:flex;align-items:center;justify-content:space-between;margin:0}
+html[data-look="a"] #sheet .shh b{font-size:1.05rem}
+html[data-look="a"] #sheet #close{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:var(--t2,rgba(150,170,210,.14));color:var(--muted);display:inline-flex;align-items:center;justify-content:center;margin:0}
+html[data-look="a"] #sheet #close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+html[data-look="a"] #sheet textarea{min-height:76px;height:76px;resize:none;margin:0;padding:12px 14px;border-radius:16px;font-size:16px}
+html[data-look="a"] #sheet #vstat{min-height:0;margin:0}html[data-look="a"] #sheet #vstat:empty{display:none}
+html[data-look="a"] #sheet .duew{position:relative;display:flex;align-items:center}
+html[data-look="a"] #sheet .duew>svg{position:absolute;left:14px;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;z-index:1}
+html[data-look="a"] #sheet .duew input{padding:0 14px 0 42px;min-height:46px;height:46px;border-radius:16px;font-size:16px;margin:0}
+html[data-look="a"] #sheet .duep{position:absolute;left:42px;right:14px;color:var(--muted);font-weight:600;font-size:16px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-look="a"] #sheet .duew.has .duep{display:none}
+html[data-look="a"] #sheet .duew:not(.has) input{color:transparent}
+html[data-look="a"] #sheet .duew:not(.has) input::-webkit-datetime-edit{color:transparent}
+html[data-look="a"] #sheet .shc{display:flex;align-items:center;gap:10px;margin:2px 0}
+html[data-look="a"] #sheet #add{width:100%;min-height:48px;margin:2px 0 0;padding:12px;font-size:1rem}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1016,16 +1033,12 @@ body.disp main{padding:10px 22px 48px}
   <form id="vbox" hidden autocomplete="off"><input id="vin" type="text" enterkeyhint="send" placeholder="Rašyk arba diktuok (mikrofonas klaviatūroje)…" aria-label="Komanda Bottie"><button type="submit" aria-label="Siųsti">➤</button></form>
 
   <section class="card" id="sheet" aria-label="Naujas užrašas">
-    <textarea id="txt" placeholder="Ką norėtum prisiminti?" aria-label="Naujas užrašas"></textarea>
-    <div class="row"><button class="soft" id="close" type="button" style="margin-left:auto">Uždaryti</button></div>
+    <div class="shh"><b>Priminimas</b><button id="close" type="button" aria-label="Uždaryti"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <textarea id="txt" placeholder="Ką norėtum prisiminti?" aria-label="Naujas užrašas" rows="2"></textarea>
     <div class="meta" id="vstat" aria-live="polite"></div>
-    <div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><label class="meta" for="due" style="margin:0">Priminimo laikas (nebūtina)</label>
-      <input type="datetime-local" id="due" aria-label="Priminti man">
-    </div>
-    <div class="row">
-      <label class="chk"><input type="checkbox" id="need" checked> Reikalauti patvirtinimo</label>
-      <button id="add" style="margin-left:auto">Išsaugoti užrašą</button>
-    </div>
+    <div class="duew"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500"/></svg><input type="datetime-local" id="due" aria-label="Priminti man"><span class="duep">Priminimo laikas (nebūtina)</span></div>
+    <label class="chk shc"><input type="checkbox" id="need" checked> Reikalauti patvirtinimo</label>
+    <button id="add" type="button">Išsaugoti užrašą</button>
   </section>
 
   <div id="fabs"><button class="fab" id="fabAdd" aria-label="Naujas užrašas">+</button></div>
@@ -1132,7 +1145,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 217</div>
+    <div id="verset">Versija 218</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -1215,7 +1228,7 @@ $('add').onclick=function(){
     var n=notes.filter(function(q){return q.id===editing})[0];
     if(n){if(n.due!==due||n.need!==need){n.ack=false;n.last=0}n.text=t;n.due=due;n.need=need;touch(n)}
   }else{var nn={id:nid(),text:t,due:due,need:need,ack:false,last:0};touch(nn);notes.push(nn)}
-  save();$('txt').value='';$('due').value='';$('vstat').textContent='';closeSheet();render();check();
+  save();$('txt').value='';$('due').value='';duSync();$('vstat').textContent='';closeSheet();render();check();
 };
 
 /* Notiser och ljud */
@@ -1283,20 +1296,21 @@ $('snooze').onclick=function(){
 
 /* Mobilvy: panel för ny anteckning */
 var sheet=$('sheet');
-function openSheet(){sheet.classList.add('open');$('fabs').style.display='none'}
+function duSync(){try{var w=$('due').parentNode;w.classList.toggle('has',!!$('due').value)}catch(e){}}
+function openSheet(){sheet.classList.add('open');$('fabs').style.display='none';duSync()}
 var editing=null;
 function closeSheet(){
   sheet.classList.remove('open');$('fabs').style.display='';dispRefresh();
-  if(editing!==null){editing=null;$('txt').value='';$('due').value='';$('need').checked=true;$('add').textContent='Išsaugoti užrašą'}
+  if(editing!==null){editing=null;$('txt').value='';$('due').value='';duSync();$('need').checked=true;$('add').textContent='Išsaugoti užrašą'}
 }
 function editNote(n){
   editing=n.id;openSheet();
-  $('txt').value=n.text;$('due').value=n.due?localInput(n.due):'';$('need').checked=!!n.need;
+  $('txt').value=n.text;$('due').value=n.due?localInput(n.due):'';$('need').checked=!!n.need;duSync();
   $('add').textContent='Išsaugoti pakeitimus';
   setTimeout(function(){$('txt').focus()},260);
 }
 $('fabAdd').onclick=function(){openSheet();setTimeout(function(){$('txt').focus()},260)};
-$('close').onclick=closeSheet;
+$('close').onclick=closeSheet;$('due').addEventListener('input',duSync);$('due').addEventListener('change',duSync);
 
 function localInput(ms){var d=new Date(ms-new Date(ms).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)}
 
