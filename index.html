@@ -1090,7 +1090,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 211</div>
+    <div id="verset">Versija 212</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4231,7 +4231,7 @@ function renderHomeA(){
       try{var pr=famPerson(p.n);if(pr){var ae=avFor(pr,50);if(ae){av.textContent='';av.style.background='none';av.appendChild(ae)}}}catch(e){}
       var home=p.st==='home',et=p.mins!=null&&p.mins!==''?+p.mins:null,km=p.km!=null&&p.km!==''?+p.km:null,near=!home&&((et!=null&&et<=90)||(p.dir==='towards'&&km!=null&&km<=HOMEKM));
       var dot=haMk('i');dot.style.background=home?'#5FD4B0':near?'#FFC83D':'#C3C9D9';av.appendChild(dot);
-      var st=home?'Namie':near?(et!=null?et+' min. iki namų':'artėja'):'Ne namie';
+      var st=home?'Namie':near?(et!=null?et+' min. iki namų':'artėja'+(km!=null?' · '+(Math.round(km*10)/10+' km').replace('.',','):'')):'Ne namie';
       var s2=haMk('div','ha-ps',st);s2.style.color=home?'var(--ha-g2,#1F8F7A)':near?'var(--ha-w,#9A6A00)':'var(--muted)';
       pe.appendChild(av);pe.appendChild(haMk('div','ha-pn',String(p.n||'').split(' ')[0]));pe.appendChild(s2);row.appendChild(pe)});
     fc.appendChild(row)}
