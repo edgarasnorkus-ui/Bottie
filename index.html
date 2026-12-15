@@ -402,6 +402,9 @@ html[data-look="a"] #sheet .duep{top:50%;transform:translateY(-50%)}
 .ha-car .ha-cfoot{justify-content:flex-start;margin-top:10px}
 @media (min-width:900px) and (orientation:landscape){html[data-look="a"] #v-home .ha-ring{width:76px;height:76px}html[data-look="a"] #v-home .ha-ring b{font-size:1.2rem}html[data-look="a"] #v-home .ha-cfacts{gap:6px 12px}}
 
+.ha-cf span{display:flex;align-items:center;gap:6px}.ha-cf span .ha-pi{width:14px;height:14px;margin:0;color:var(--ha-g2,#1F8F7A);flex:none}.ha-cf span.warn .ha-pi{color:inherit}
+.ha-ring b{font-weight:800}.ha-cf span{font-weight:700}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1160,7 +1163,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 226</div>
+    <div id="verset">Versija 227</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4396,12 +4399,15 @@ function renderHomeA(){
     ring.setAttribute('role','img');ring.setAttribute('aria-label','Baterija '+car.soc+' procentai');
     var cr=haMk('div','ha-carrow');cr.appendChild(ring);
     var tk=(FAMLOCKS||[]).filter(function(l){return /tesla/i.test(l.n||'')})[0];
+    var P_PLUG='<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
+        P_LOCK='<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+        P_OPEN='<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-1.500"/>';
     var facts=[];
-    if(car.range)facts.push(['Atsarga',car.range+' km']);
-    if(car.limit)facts.push(['Įkrovimo riba',car.limit+' %']);
-    facts.push(['Kabelis',car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas')]);
-    if(tk)facts.push(['Užraktas',tk.locked?'Užrakinta':'Neužrakinta']);
-    var gr=haMk('div','ha-cfacts');facts.forEach(function(f){var c=haMk('div','ha-cf');c.appendChild(haMk('small',null,f[0]));var v=haMk('span',null,f[1]);if(f[0]==='Užraktas'&&!tk.locked)v.className='warn';c.appendChild(v);gr.appendChild(c)});
+    if(car.range)facts.push(['Atstumas',car.range+' km','<circle cx="6" cy="18" r="2.200"/><circle cx="18" cy="6" r="2.200"/><path d="M6 15.800v-3.800a4 4 0 0 1 4-4h5.800"/>']);
+    if(car.limit)facts.push(['Įkrovimo riba',car.limit+' %','<rect x="2" y="7" width="17" height="10" rx="2.400"/><path d="M22 10.500v3M10.500 9.500l-2 3h3l-2 3"/>']);
+    facts.push(['Kabelis',car.charging?'Kraunasi'+(car.power?' · '+Math.round(car.power)+' kW':''):(car.plugged?'Prijungtas':'Neprijungtas'),car.charging?'<path d="M13 2 4.500 13.500H11L10 22l9-12h-6.500z"/>':car.plugged?P_PLUG:P_PLUG+'<path d="M3 3l18 18"/>']);
+    if(tk)facts.push(['Durelės',tk.locked?'Užrakintos':'Neužrakintos',tk.locked?P_LOCK:P_OPEN,tk.locked?'':'warn']);
+    var gr=haMk('div','ha-cfacts');facts.forEach(function(f){var c=haMk('div','ha-cf');c.appendChild(haMk('small',null,f[0]));var v=haMk('span',f[3]||'');v.appendChild(icoSvg(f[2]));v.appendChild(document.createTextNode(f[1]));c.appendChild(v);gr.appendChild(c)});
     cr.appendChild(gr);cc.appendChild(cr);
     var foot=haMk('div','ha-cfoot');
     (function(){var chs=haMk('div','ha-cch');
