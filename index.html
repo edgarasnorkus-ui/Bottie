@@ -190,7 +190,7 @@ section.view{display:none}section.view.on{display:block}
 /* v191 */
 .ha-stats{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:132px}
 .ha-st{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:.82rem}.ha-st span{color:var(--muted);font-weight:700}.ha-st b{font-weight:800;color:var(--ink)}
-.ha-grid.ha-g2{grid-template-columns:1fr}
+.ha-grid.ha-g2{grid-template-columns:minmax(0,1fr)}
 .ha-tl2{cursor:pointer}.ha-li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:.9rem;font-weight:700;border-top:1px solid color-mix(in srgb,var(--line,#888) 25%,transparent)}.ha-li:first-of-type{border-top:0}
 .ha-li i{width:7px;height:7px;border-radius:50%;background:var(--ha-g,#5FD4B0);flex:none;opacity:.8}.ha-li em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ha-car .ha-carrow{justify-content:space-between}.ha-car .ha-carinf{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:.84rem;font-weight:700;color:var(--muted)}.ha-car .ha-cl{justify-content:flex-end}
@@ -360,6 +360,15 @@ html[data-look="a"] #v-todo .tdt small{display:inline-flex;align-items:center;ga
 html[data-look="a"] #v-todo .tdt small svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html[data-look="a"] #v-todo .tdt em::after{display:none}
 html[data-look="a"] #v-todo .tdr.dn .tdt em{text-decoration:line-through;text-decoration-thickness:1.2px;opacity:.45}
+
+html[data-look="a"] #v-todo .tdadd .inp,html[data-look="a"] #sheet textarea,html[data-look="a"] #sheet input[type=datetime-local]{font-size:16px}
+html[data-look="a"] #sheet input[type=datetime-local]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:50px;-webkit-appearance:none;appearance:none;text-align:left}
+html[data-look="a"] #sheet textarea{box-sizing:border-box;max-width:100%}
+html[data-look="a"] #sheet{overflow-x:hidden;box-sizing:border-box}
+
+html[data-look="a"] #v-home .ha-tl2,html[data-look="a"] #v-home .ha-li{min-width:0;max-width:100%;box-sizing:border-box}
+html[data-look="a"] #v-home .ha-li em{flex:1 1 0}
+html[data-look="a"] #v-home{max-width:100%;overflow-x:clip}
 
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
@@ -1010,7 +1019,7 @@ body.disp main{padding:10px 22px 48px}
     <textarea id="txt" placeholder="Ką norėtum prisiminti?" aria-label="Naujas užrašas"></textarea>
     <div class="row"><button class="soft" id="close" type="button" style="margin-left:auto">Uždaryti</button></div>
     <div class="meta" id="vstat" aria-live="polite"></div>
-    <div class="row">
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><label class="meta" for="due" style="margin:0">Priminimo laikas (nebūtina)</label>
       <input type="datetime-local" id="due" aria-label="Priminti man">
     </div>
     <div class="row">
@@ -1123,7 +1132,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 215</div>
+    <div id="verset">Versija 217</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
