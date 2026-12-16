@@ -450,9 +450,9 @@ html[data-look="a"] #evform #evsave{display:block;width:100%;min-height:48px;mar
 .ha-pt{display:flex;flex-direction:column;align-items:center;gap:0}
 .ha-pnr{display:flex;align-items:center;justify-content:center;gap:5px}
 .ha-pt .ha-ps{margin-top:0;line-height:1.15}
-.ha-tel{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--ha-g,#5FD4B0);background:rgba(95,212,176,.16);transition:transform .15s ease,box-shadow .2s ease}
+.ha-tel{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--muted);background:rgba(150,170,210,.16);transition:transform .15s ease,box-shadow .2s ease}
 .ha-tel svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ha-tel:active{transform:scale(.9);box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 0 10px rgba(95,212,176,.5)}
+.ha-tel:active{transform:scale(.9);color:var(--ha-g,#5FD4B0);box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 0 10px rgba(95,212,176,.5)}
 .ha-pnr{gap:6px}
 html[data-look="a"] #v-home .ha-fm .ha-fam{flex:1;align-items:center}
 html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
@@ -696,7 +696,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .ha-head{padding:6px 4px 16px}
 .ha-date{font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--muted)}
 .ha-hello{font-size:1.65rem;font-weight:800;line-height:1.15;margin-top:4px}
-.ha-card{background:var(--hacard,var(--card));border-radius:30px;padding:20px 22px;box-shadow:var(--ha-sh,0 10px 30px rgba(31,42,68,.08));margin-bottom:14px;text-align:left;width:100%;border:0;color:var(--ink);font:inherit;display:block}
+.ha-card{background:var(--hacard,var(--card));border-radius:30px;padding:20px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),var(--ha-sh,0 10px 30px rgba(31,42,68,.08));margin-bottom:14px;text-align:left;width:100%;border:0;color:var(--ink);font:inherit;display:block}
 .ha-wx{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
 .ha-temp{font-size:3.4rem;font-weight:300;line-height:1;letter-spacing:-.03em}
 .ha-cond{font-size:1rem;font-weight:800;margin-top:8px}
@@ -1217,7 +1217,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 246</div>
+    <div id="verset">Versija 248</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
