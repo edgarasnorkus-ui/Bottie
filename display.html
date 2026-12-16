@@ -189,6 +189,15 @@ main{flex:1;position:relative;margin-top:1.4vh}
 html.emb #prog{display:none}
 html.only header,html.only #dots,html.only #note,html.only #prog{display:none!important}
 html.only body{background:transparent}
+html.only #stage{padding:0}html.only main{margin-top:0}
+html.only #s-car{grid-template-rows:minmax(0,1fr)}
+html.only #s-car .st{display:none!important}
+html.only #s-car .hero{border:0;border-radius:0;box-shadow:none}
+html.only #s-car .hero.hm>.hmap{border-radius:0}
+html.only #s-car .abtn{border:0;background:rgba(150,170,210,.22)}
+html.only #s-car .abtn.on{box-shadow:inset 0 0 0 1.5px var(--ok)}
+html.only #s-car .hero.hm .pos{border:0;background:rgba(150,170,210,.26)}
+html.only #s-car .si button.sib{border:0;background:rgba(150,170,210,.22)}
 html.emb #dots{margin-bottom:1vh}
 #note{position:fixed;right:1.6vw;bottom:1vh;font-size:1.8vh;color:var(--muted);opacity:.8;font-weight:600}
 @media (max-aspect-ratio:1/1){
