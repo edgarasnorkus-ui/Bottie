@@ -1291,7 +1291,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 254</div>
+    <div id="verset">Versija 255</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4616,18 +4616,28 @@ function renderHomeA(){
       var cw=haMk('div','ha-curvew');cw.innerHTML=svg;
       var dot=haMk('i','ha-nowdot');dot.style.left=(np[0]/W*100)+'%';dot.style.top=(np[1]/H*100)+'%';cw.appendChild(dot);
       var sl=haMk('i','ha-scl'),tp=haMk('div','ha-sct');cw.appendChild(sl);cw.appendChild(tp);
-      (function(){var act=false,hideT=0;
-        function show(cx){var r=cw.getBoundingClientRect();if(!r.width)return;var f=Math.max(0,Math.min(1,(cx-r.left)/r.width)),x=f*W,i=0,bd=1e9;
-          for(var k=0;k<pts.length;k++){var dx=Math.abs(pts[k][0]-x);if(dx<bd){bd=dx;i=k}}
-          var p=pts[i],px=p[0]/W*r.width,t=new Date(all[i].startsAt);
-          dot.style.left=(p[0]/W*100)+'%';dot.style.top=(p[1]/H*100)+'%';dot.classList.add('sc');
-          sl.style.left=(p[0]/W*100)+'%';sl.style.opacity=1;
-          tp.innerHTML='<b>'+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'</b><span>'+ore(all[i].total)+' öre/kWh</span>';
-          var tw=tp.offsetWidth||90;tp.style.left=Math.max(tw/2,Math.min(r.width-tw/2,px))+'px';tp.style.opacity=1;tp.style.top=(p[1]/H*r.height)+'px'}
-        function reset(){dot.style.left=(np[0]/W*100)+'%';dot.style.top=(np[1]/H*100)+'%';dot.classList.remove('sc');sl.style.opacity=0;tp.style.opacity=0}
-        cw.addEventListener('pointerdown',function(e){e.stopPropagation();scT=Date.now();act=true;clearTimeout(hideT);try{cw.setPointerCapture(e.pointerId)}catch(x){}show(e.clientX)});
-        cw.addEventListener('pointermove',function(e){if(!act)return;scT=Date.now();show(e.clientX)});
-        function end(){if(!act)return;act=false;scT=Date.now();hideT=setTimeout(reset,2200)}
+      (function(){var act=false,hideT=0,cur=np[0],tgt=np[0],raf=0,txt=-1,back=false;
+        function ptAt(x){var n=pts.length,i=1;if(x<=pts[0][0])return [pts[0][0],pts[0][1]];if(x>=pts[n-1][0])return [pts[n-1][0],pts[n-1][1]];
+          while(i<n-1&&pts[i][0]<x)i++;var a=pts[i-1],b=pts[i],m=(a[0]+b[0])/2,lo=0,hi=1,t=.5,u;
+          for(var k=0;k<16;k++){t=(lo+hi)/2;u=1-t;var xx=a[0]*u*u*u+3*m*u*u*t+3*m*u*t*t+b[0]*t*t*t;if(xx<x)lo=t;else hi=t}
+          u=1-t;return [x,a[1]*u*u*u+3*a[1]*u*u*t+3*b[1]*u*t*t+b[1]*t*t*t]}
+        function nearest(x){var i=0,bd=1e9;for(var k=0;k<pts.length;k++){var dx=Math.abs(pts[k][0]-x);if(dx<bd){bd=dx;i=k}}return i}
+        function paint(){var r=cw.getBoundingClientRect(),p=ptAt(cur);
+          dot.style.left=(p[0]/W*100)+'%';dot.style.top=(p[1]/H*100)+'%';sl.style.left=(p[0]/W*100)+'%';
+          if(!r.width)return;var tw=tp.offsetWidth||90,px=p[0]/W*r.width;
+          tp.style.left=Math.max(tw/2,Math.min(r.width-tw/2,px))+'px';tp.style.top=(p[1]/H*r.height)+'px'}
+        function label(i){if(i===txt)return;txt=i;var t=new Date(all[i].startsAt);
+          tp.innerHTML='<b>'+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'</b><span>'+ore(all[i].total)+' öre/kWh</span>'}
+        function loop(){raf=0;var df=tgt-cur;cur+=Math.abs(df)<.04?df:df*.22;
+          if(!back)label(nearest(cur));paint();
+          if(Math.abs(tgt-cur)>.04){raf=requestAnimationFrame(loop)}
+          else if(back){dot.classList.remove('sc');sl.style.opacity=0;tp.style.opacity=0;back=false;txt=-1}}
+        function go(){if(!raf)raf=requestAnimationFrame(loop)}
+        function aim(cx){var r=cw.getBoundingClientRect();if(!r.width)return;tgt=Math.max(0,Math.min(1,(cx-r.left)/r.width))*W;back=false;
+          dot.classList.add('sc');sl.style.opacity=1;tp.style.opacity=1;label(nearest(tgt));go()}
+        cw.addEventListener('pointerdown',function(e){e.stopPropagation();scT=Date.now();act=true;clearTimeout(hideT);try{cw.setPointerCapture(e.pointerId)}catch(x){}aim(e.clientX)});
+        cw.addEventListener('pointermove',function(e){if(!act)return;scT=Date.now();aim(e.clientX)});
+        function end(){if(!act)return;act=false;scT=Date.now();clearTimeout(hideT);hideT=setTimeout(function(){tgt=np[0];back=true;go()},2200)}
         cw.addEventListener('pointerup',end);cw.addEventListener('pointercancel',end);
         cw.addEventListener('click',function(e){e.stopPropagation()});
       })();
