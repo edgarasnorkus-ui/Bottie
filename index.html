@@ -540,6 +540,33 @@ html[data-look="a"] #evform .evdv.ph{color:var(--muted);font-weight:500}
 html[data-look="a"] #evform .evdt input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;background:transparent;-webkit-appearance:none;appearance:none}
 html[data-look="a"] #evform .row{margin-bottom:10px}
 
+/* v259 Namai: webblasarflikar */
+#v-namai{--nmc:var(--hacard,var(--card))}
+#v-namai .nm-big{padding:0;overflow:hidden;margin:0}
+#v-namai .nm-tabs{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;overflow-y:hidden;padding:10px 14px 0;background:rgba(0,0,0,.28);scrollbar-width:none;-webkit-overflow-scrolling:touch}#v-namai .nm-tabs::-webkit-scrollbar{display:none}
+#v-namai button.nm-tb{all:unset;box-sizing:border-box;position:relative;flex:none;cursor:pointer;border-radius:12px 12px 0 0;padding:10px 15px 9px;font-weight:700;font-size:.85rem;color:var(--muted);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#v-namai button.nm-tb:not(.on):not(:last-child)::after{content:'';position:absolute;right:-1px;top:30%;bottom:30%;width:1px;background:rgba(150,170,210,.25)}
+#v-namai .nm-tb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#v-namai button.nm-tb.on{background:var(--nmc,var(--card));color:var(--ink);padding-top:11px;box-shadow:inset 0 2px 0 var(--ha-g,#5FD4B0)}
+#v-namai button.nm-tb.on svg{color:var(--ha-g,#5FD4B0)}
+#v-namai .nm-tb.on::before,#v-namai .nm-tb.on::after{content:'';position:absolute;bottom:0;width:12px;height:12px;pointer-events:none}
+#v-namai .nm-tb.on::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,var(--nmc,var(--card)) 12px)}
+#v-namai .nm-tb.on::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--nmc,var(--card)) 12px)}
+#v-namai .nm-tb i{font-style:normal;font-size:.68rem;background:rgba(150,170,210,.22);border-radius:999px;padding:1px 6px}
+#v-namai .nm-body{padding:16px 18px 18px}
+#v-namai .nm-flat{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;width:100%;min-height:0;animation:none}
+#v-namai .nm-flat>.ha-sec{justify-content:flex-start;margin-bottom:12px}#v-namai .nm-flat>.ha-sec b{display:none}
+#v-namai .nm-flat.nm-c>.ha-sec:not(:has(span)){display:none}
+#v-namai .nm-agrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px}
+@media (min-width:900px){#v-namai .nm-agrid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}#v-namai .nm-cams{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#v-namai .nm-ag .nm-a:first-child{margin-top:4px}
+
+/* v259b Elbilas = display.html */
+#v-namai .nm-frame{margin:0;padding:0}
+#v-namai .nm-frame iframe{display:block;width:100%;border:0;background:transparent;height:min(76vh,700px)}
+@media (min-width:900px) and (orientation:landscape){#v-namai .nm-frame iframe{height:max(430px,calc(100vh - 330px))}}
+#v-namai .nm-body:has(.nm-frame){padding:0}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -677,7 +704,7 @@ body.disp #dexit{display:flex;position:fixed;bottom:calc(10px + env(safe-area-in
 #v-disp2{display:none}
 body.disp #v-disp2.on{display:block;position:fixed;inset:0;z-index:4;background:var(--bg)}
 #hdframe{width:100%;height:100%;border:0;display:block}
-#dpdots{display:none;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);gap:8px;z-index:6;pointer-events:none}
+#dpdots{display:none!important;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);gap:8px;z-index:6;pointer-events:none}
 body.disp #dpdots{display:flex}
 #dpdots i{width:7px;height:7px;border-radius:99px;background:var(--muted);opacity:.4;transition:all .25s}
 #dpdots i.on{opacity:1;width:20px;background:var(--accent,#5FD4B0)}
@@ -1301,7 +1328,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 258</div>
+    <div id="verset">Versija 260</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -2491,7 +2518,7 @@ function loadBudget(fresh,mon0){
     if(j.error){bErr=j.error==='unauthorized'?'Neteisingas raktas':j.error}
     else{j.at=Date.now();try{localStorage.setItem(BC+mon,JSON.stringify(j))}catch(e){}}
     if($('v-budget').classList.contains('on'))renderBudget();
-    try{if($('v-namai').classList.contains('on'))renderNamai()}catch(e){}
+    try{if($('v-namai').classList.contains('on'))renderNamai(true)}catch(e){}
     dispRefresh();
   };
   var fail=function(m){bLoading=false;bErr=m||'Nepavyko gauti duomenų';if($('v-budget').classList.contains('on'))renderBudget()};
@@ -3986,7 +4013,7 @@ function dispPage(n,quiet){
   v.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||(e.target.closest&&e.target.closest('button,a,input')))return;on=true;sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
   v.addEventListener('pointercancel',function(){on=false},{passive:true});
   v.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;
-    if(DPAGE===0&&dx<-40&&Math.abs(dx)>Math.abs(dy)*1.15&&Date.now()-st<1800)dispPage(1)},{passive:true});
+    },{passive:true});
   window.addEventListener('message',function(e){if(e.data&&e.data.bottie==='back')dispPage(0)});
 })();
 /* Statusrutor över skärmsläckaren: växer fram ur en prick */
@@ -4078,7 +4105,7 @@ function famFetch(){
       if(j.age==null||j.age>1800){FAMDBG='HA duomenys seni ('+Math.round(j.age/60)+' min.)';return}
       try{FAMLOCKS=h.locks||[];localStorage.setItem('bottie-locks',JSON.stringify(FAMLOCKS))}catch(e){}
       try{var hh=h.home;if(typeof hh==='string'){try{hh=JSON.parse(hh)}catch(e){hh=null}}HAHOME=hh&&typeof hh==='object'?Object.assign({at:Date.now()},hh):null;localStorage.setItem('bottie-home',JSON.stringify(HAHOME))}catch(e){}
-      try{if($('v-namai').classList.contains('on'))renderNamai()}catch(e){}
+      try{if($('v-namai').classList.contains('on'))renderNamai(true)}catch(e){}
       try{var k=h.car;if(k&&k.soc!=null)SSO.setCar({soc:Math.floor((k.usable!=null&&k.usable!==''&&+k.usable>0?+k.usable:k.soc)+1e-6),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,plugged:!!k.plugged,power:k.power!=null?+k.power:0,limit:k.limit!=null?Math.round(k.limit):null,place:(k.place==='Hemma'?'Namie':(k.place||'')),name:k.name||'',eta:k.eta!=null?+k.eta:null,clim:(k.climate===true||k.climate==='on'||k.climate==='heat_cool'||k.climate==='heat'||k.climate==='cool'||k.climate==='auto')})}catch(e){}
       if(!h.people||!h.people.length){FAMDBG='HA nesiunčia žmonių (people)';return}
       FAMDBG='';FAMAGE=j.age;
@@ -4324,11 +4351,12 @@ function nmBudget(){
     h.appendChild(haMk('span',null,sc.n));h.appendChild(haMk('span','nm-bl',(left<0?'Viršyta ':'Liko ')+K(Math.abs(left))));r.appendChild(h);
     var bar=haMk('div','nm-bb'),i=haMk('i');i.style.width=Math.min(100,sc.p>0?sc.a/sc.p*100:(sc.a>0?100:0))+'%';bar.appendChild(i);r.appendChild(bar);c.appendChild(r)});
   return c}
-function renderNamai(){
-  var v=$('v-namai');if(!v)return;v.innerHTML='';
+function renderNamai(auto){
+  var v=$('v-namai');if(!v)return;
+  if(auto){try{if(localStorage.getItem('bottie-nmtab')==='car'&&v.querySelector('iframe'))return}catch(e){}}
+  v.innerHTML='';
   var hm=HAHOME&&Date.now()-(HAHOME.at||0)<3*36e5?HAHOME:null;
   var dl=(FAMLOCKS||[]).filter(function(l){return !/tesla/i.test(l.n||'')});
-  if(!hm&&!dl.length){var e=haMk('div','ha-card nm-e');e.appendChild(haMk('div','nm-et','Namų duomenų dar nėra'));e.appendChild(haMk('div','nm-es','Home Assistant automatizacija „Bottie status“ turi siųsti „home“. Kai tik ji paleista, čia atsiras šviesos, durys, kameros ir garsas.'));v.appendChild(e);var bc0=nmBudget();if(bc0){var g0=haMk('div','nm-grid');g0.appendChild(bc0);v.appendChild(g0);try{haTitleIcons(v)}catch(x){}}return}
   hm=hm||{};
   var P={bulb:'<path d="M3 12h1m8-9v1m8 8h1M9 16a5 5 0 1 1 6 0a3.500 3.500 0 0 0-1 3a2 2 0 0 1-4 0a3.500 3.500 0 0 0-1-3M9.700 17h4.600"/>',
     lk:'<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM8 11V7a4 4 0 1 1 8 0v4"/>',
@@ -4347,34 +4375,48 @@ function renderNamai(){
   if(dl.length)cr.appendChild(chip(du.length?du.length+' atrakinta':(dl.length===1?'Užrakinta':'Visos užrakintos'),du.length>0));
   if(cBad)cr.appendChild(chip(cBad+(cBad===1?' kamera neveikia':' kameros neveikia'),true));
   if(cr.children.length)v.appendChild(cr);
-  var g=haMk('div','nm-grid');
+  var PN={};function cur0(){var c=null;try{c=localStorage.getItem('bottie-nmtab')}catch(x){}return c}
   function card(title,pill,warn){var c=haMk('div','ha-card nm-c'),s=haMk('div','ha-sec');s.appendChild(haMk('b',null,title));if(pill)s.appendChild(haMk('span',warn?'warn':null,pill));c.appendChild(s);return c}
   function row(ic,dim,name,sub,right,rw){var r=haMk('div','nm-r');var i=haMk('span','nm-i'+(dim?' dim':''));i.appendChild(icoSvg(ic));r.appendChild(i);var t=haMk('div','nm-t');t.appendChild(haMk('div','nm-n',name));if(sub)t.appendChild(haMk('div','nm-s',sub));r.appendChild(t);if(right){var x=haMk('span','nm-x'+(rw?' w':''),right);r.appendChild(x)}return r}
   // šviesos
   if(hm.lights||lt){var c1=card('Apšvietimas',lOn?'Dega '+lOn:'Išjungta');
-    if(lt){var ar={};lt.forEach(function(x){var a=x.a||'Kita';(ar[a]=ar[a]||[]).push(x)});
+    if(lt){var ar={},agr=haMk('div','nm-agrid');lt.forEach(function(x){var a=x.a||'Kita';(ar[a]=ar[a]||[]).push(x)});
       Object.keys(ar).sort(function(a,b){return a==='Kita'?1:b==='Kita'?-1:a.localeCompare(b,'lt')}).forEach(function(a){
-        c1.appendChild(haMk('div','nm-a',a));ar[a].sort(function(p,q){return (q.s?1:0)-(p.s?1:0)}).forEach(function(x){
-          c1.appendChild(row(P.bulb,!x.s,x.n,x.s?'Dega'+(x.b?' · '+x.b+' %':''):'Išjungta',x.s?'●':'',false))})})}
+        var ag=haMk('div','nm-ag');ag.appendChild(haMk('div','nm-a',a));ar[a].sort(function(p,q){return (q.s?1:0)-(p.s?1:0)}).forEach(function(x){
+          ag.appendChild(row(P.bulb,!x.s,x.n,x.s?'Dega'+(x.b?' · '+x.b+' %':''):'Išjungta',x.s?'●':'',false))});agr.appendChild(ag)});c1.appendChild(agr)}
     else c1.appendChild(row(P.bulb,!lOn,'Šviesos',lOn?lOn+' iš '+lAll+' dega':'Viskas išjungta','',false));
-    g.appendChild(c1)}
+    PN.lights=c1}
   // durys + larm
   if(al||dl.length){var c2=card('Durys ir signalizacija',al?asT:'',as==='triggered');
     dl.forEach(function(l){c2.appendChild(row(l.locked?P.lk:P.lko,false,l.n||'Durys',l.locked?'Užrakinta':'Atrakinta',l.locked?'':'!',!l.locked))});
     if(al)c2.appendChild(row(P.sh,false,'Signalizacija',asT,'',false));
-    g.appendChild(c2)}
+    PN.doors=c2}
   // kameros
   if(cams.length){var c3=card('Kameros',(cams.length-cBad)+' iš '+cams.length+' veikia',cBad>0);var tg=haMk('div','nm-cams');
     cams.forEach(function(c){var bad=c.st==='unavailable'||c.st==='unknown',t=haMk('div','nm-cam'+(bad?' off':''));t.appendChild(icoSvg(P.cam));t.appendChild(haMk('em',null,bad?'Neveikia':'Veikia'));t.appendChild(haMk('b',null,c.n||'Kamera'));tg.appendChild(t)});
-    c3.appendChild(tg);g.appendChild(c3)}
+    c3.appendChild(tg);PN.cams=c3}
   // garsas
   if(media.length){var c4=card('Garsas',mPl?'Groja '+mPl:'');
     media.forEach(function(m){var pl=m.st==='playing',sub=pl?((m.artist?m.artist+' – ':'')+(m.title||'Groja')):m.st==='paused'?'Pristabdyta':'Tyla';
       var r=row(P.mu,!pl,m.n||'Grotuvas',sub,'',false);
       if(m.vol!=null&&!isNaN(+m.vol)){var vb=haMk('span','nm-vol'),vi=haMk('i');vi.style.width=Math.round(Math.max(0,Math.min(1,+m.vol))*100)+'%';vb.appendChild(vi);r.appendChild(vb)}
-      c4.appendChild(r)});g.appendChild(c4)}
-  var bc=nmBudget();if(bc)g.appendChild(bc);
-  v.appendChild(g);try{haTitleIcons(v)}catch(e){}
+      c4.appendChild(r)});PN.media=c4}
+  var bc=nmBudget();if(bc)PN.budget=bc;
+  if(hxCar()){var cw=haMk('div','nm-frame');
+    if(cur0()==='car'){var fr=document.createElement('iframe');fr.title='Elektromobilis';fr.setAttribute('allow','autoplay');fr.src='display.html?embed=1&only=car&t='+Date.now()+'#s=1';cw.appendChild(fr)}
+    PN.car=cw}
+  var TB=[['lights','Šviesos',P.bulb,lOn||0],['doors','Durys',P.lk,du.length||0],['cams','Kameros',P.cam,0],['media','Garsas',P.mu,0],['budget','Biudžetas','<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.500h2"/>',0],['car','Elbilas','<path d="M5 17h14l-1.500-6H6.500zM7 17v2M17 17v2M7 11l1.500-4h7L17 11"/>',0]].filter(function(t){return PN[t[0]]});
+  if(!TB.length){var e=haMk('div','ha-card nm-e');e.appendChild(haMk('div','nm-et','Namų duomenų dar nėra'));e.appendChild(haMk('div','nm-es','Home Assistant automatizacija „Bottie status“ turi siųsti „home“. Kai tik ji paleista, čia atsiras šviesos, durys, kameros ir garsas.'));v.appendChild(e);return}
+  var cur=cur0();
+  if(!TB.some(function(t){return t[0]===cur}))cur=TB[0][0];
+  var big=haMk('div','ha-card nm-big'),tabs=haMk('div','nm-tabs'),body=haMk('div','nm-body');tabs.setAttribute('role','tablist');
+  TB.forEach(function(t){var b=haMk('button','nm-tb'+(t[0]===cur?' on':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',t[0]===cur?'true':'false');
+    b.appendChild(icoSvg(t[2]));b.appendChild(document.createTextNode(t[1]));if(t[3]){b.appendChild(haMk('i',null,String(t[3])))}
+    b.onclick=function(){try{localStorage.setItem('bottie-nmtab',t[0])}catch(x){}renderNamai()};tabs.appendChild(b)});
+  var pane=PN[cur];pane.classList.add('nm-flat');body.appendChild(pane);
+  big.appendChild(tabs);big.appendChild(body);v.appendChild(big);
+  try{var on=tabs.querySelector('.on');tabs.scrollLeft=Math.max(0,on.offsetLeft-24)}catch(x){}
+  try{haTitleIcons(v)}catch(e){}
 }
 function renderTodo(){
   var v=$('v-todo');if(!v)return;
