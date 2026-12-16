@@ -520,6 +520,15 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 .ha-curvew .ha-sct b{display:block;font-size:.72rem;font-weight:800;color:var(--muted);line-height:1.2}
 .ha-curvew .ha-sct span{display:block;font-size:.9rem;font-weight:800;color:var(--ink);line-height:1.25}
 
+/* v254 biudzetas i Namai */
+#v-namai .nm-bud{cursor:pointer}
+#v-namai .nm-bbig{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 2px}#v-namai .nm-bbig b{font-size:2rem;font-weight:800;line-height:1.1}#v-namai .nm-bbig.over b{color:var(--ha-bad,#FF6B6B)}#v-namai .nm-bbig span{color:var(--muted);font-weight:700;font-size:.82rem}
+#v-namai .nm-bsub{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+#v-namai .nm-bc{padding:9px 0;border-top:1px solid rgba(150,170,210,.18)}
+#v-namai .nm-bh{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem}#v-namai .nm-bc .nm-bh>span:first-child{color:var(--ink)}#v-namai .nm-bl{font-size:.82rem;color:var(--muted);white-space:nowrap}
+#v-namai .nm-bb{height:6px;border-radius:6px;background:rgba(150,170,210,.25);margin-top:6px;overflow:hidden}#v-namai .nm-bb i{display:block;height:100%;border-radius:6px;background:#5FD4B0}
+#v-namai .nm-bc.bwarn .nm-bb i{background:#FFB84D}#v-namai .nm-bc.bover .nm-bb i{background:#FF6B6B}#v-namai .nm-bc.bover .nm-bl{color:#FF6B6B}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1281,7 +1290,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 253</div>
+    <div id="verset">Versija 254</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -2471,6 +2480,7 @@ function loadBudget(fresh,mon0){
     if(j.error){bErr=j.error==='unauthorized'?'Neteisingas raktas':j.error}
     else{j.at=Date.now();try{localStorage.setItem(BC+mon,JSON.stringify(j))}catch(e){}}
     if($('v-budget').classList.contains('on'))renderBudget();
+    try{if($('v-namai').classList.contains('on'))renderNamai()}catch(e){}
     dispRefresh();
   };
   var fail=function(m){bLoading=false;bErr=m||'Nepavyko gauti duomenų';if($('v-budget').classList.contains('on'))renderBudget()};
@@ -4282,11 +4292,26 @@ function galSettings(v){
 /* ===== Darbų sąrašas (to-do) ===== */
 function todoList(){return notes.filter(function(n){return n.kind==='todo'&&!n.deleted})}
 
+function nmBudget(){
+  if(!bReady()||bget(BD)==='__off')return null;
+  var m=bCurMon(),bd=bDataM(m),MN=['Sausis','Vasaris','Kovas','Balandis','Gegužė','Birželis','Liepa','Rugpjūtis','Rugsėjis','Spalis','Lapkritis','Gruodis'];
+  if((!bd||bd.error||!bd.at||Date.now()-bd.at>6e5)&&!bLoading)loadBudget(false,m);
+  function K(n){var r=Math.round(n);return (r<0?'−':'')+Math.abs(r).toLocaleString('lt-LT').replace(/\u00a0/g,' ')+' kr'}
+  var c=haMk('div','ha-card nm-c nm-bud'),s=haMk('div','ha-sec');s.appendChild(haMk('b',null,'Biudžetas'));s.appendChild(haMk('span',null,MN[m]));c.appendChild(s);
+  c.setAttribute('role','button');c.tabIndex=0;c.style.cursor='pointer';c.onclick=function(){bMon=m;setView('budget')};
+  if(!bd||bd.error||!bd.sections){c.appendChild(haMk('div','nm-s',bd&&bd.error?bd.error:'Kraunama…'));return c}
+  var big=haMk('div','nm-bbig'+(bd.left<0?' over':''));big.appendChild(haMk('b',null,K(bd.left)));big.appendChild(haMk('span',null,'liko iki mėn. pabaigos'));c.appendChild(big);
+  c.appendChild(haMk('div','nm-bsub','Išleista '+K(bd.actual)+' iš '+K(bd.income-bd.savings)));
+  bd.sections.forEach(function(sc){
+    var left=sc.p-sc.a,cl=bcls(sc.p,sc.a),r=haMk('div','nm-bc '+cl),h=haMk('div','nm-bh');
+    h.appendChild(haMk('span',null,sc.n));h.appendChild(haMk('span','nm-bl',(left<0?'Viršyta ':'Liko ')+K(Math.abs(left))));r.appendChild(h);
+    var bar=haMk('div','nm-bb'),i=haMk('i');i.style.width=Math.min(100,sc.p>0?sc.a/sc.p*100:(sc.a>0?100:0))+'%';bar.appendChild(i);r.appendChild(bar);c.appendChild(r)});
+  return c}
 function renderNamai(){
   var v=$('v-namai');if(!v)return;v.innerHTML='';
   var hm=HAHOME&&Date.now()-(HAHOME.at||0)<3*36e5?HAHOME:null;
   var dl=(FAMLOCKS||[]).filter(function(l){return !/tesla/i.test(l.n||'')});
-  if(!hm&&!dl.length){var e=haMk('div','ha-card nm-e');e.appendChild(haMk('div','nm-et','Namų duomenų dar nėra'));e.appendChild(haMk('div','nm-es','Home Assistant automatizacija „Bottie status“ turi siųsti „home“. Kai tik ji paleista, čia atsiras šviesos, durys, kameros ir garsas.'));v.appendChild(e);return}
+  if(!hm&&!dl.length){var e=haMk('div','ha-card nm-e');e.appendChild(haMk('div','nm-et','Namų duomenų dar nėra'));e.appendChild(haMk('div','nm-es','Home Assistant automatizacija „Bottie status“ turi siųsti „home“. Kai tik ji paleista, čia atsiras šviesos, durys, kameros ir garsas.'));v.appendChild(e);var bc0=nmBudget();if(bc0){var g0=haMk('div','nm-grid');g0.appendChild(bc0);v.appendChild(g0);try{haTitleIcons(v)}catch(x){}}return}
   hm=hm||{};
   var P={bulb:'<path d="M3 12h1m8-9v1m8 8h1M9 16a5 5 0 1 1 6 0a3.500 3.500 0 0 0-1 3a2 2 0 0 1-4 0a3.500 3.500 0 0 0-1-3M9.700 17h4.600"/>',
     lk:'<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM8 11V7a4 4 0 1 1 8 0v4"/>',
@@ -4331,6 +4356,7 @@ function renderNamai(){
       var r=row(P.mu,!pl,m.n||'Grotuvas',sub,'',false);
       if(m.vol!=null&&!isNaN(+m.vol)){var vb=haMk('span','nm-vol'),vi=haMk('i');vi.style.width=Math.round(Math.max(0,Math.min(1,+m.vol))*100)+'%';vb.appendChild(vi);r.appendChild(vb)}
       c4.appendChild(r)});g.appendChild(c4)}
+  var bc=nmBudget();if(bc)g.appendChild(bc);
   v.appendChild(g);try{haTitleIcons(v)}catch(e){}
 }
 function renderTodo(){
@@ -4498,6 +4524,7 @@ var HA_TI={'Orai':['<path d="M7.5 18.5h9a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 6.6 9.6
 'Šeima':['<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3.2 2.7-5 5.5-5s5.100 1.800 5.500 5"/><circle cx="17" cy="9.500" r="2.300"/><path d="M16 14.100c2.600-.3 4.600 1.200 5 4.400"/>','var(--t2)'],
 'Elektra':[HX_I.bolt,'var(--t1)'],'Elektromobilis':['<path d="M5 16.500V13l1.800-4.500A2 2 0 0 1 8.700 7.200h6.600a2 2 0 0 1 1.900 1.300L19 13v3.500"/><path d="M3.500 13h17M5 16.500h3M16 16.500h3"/><circle cx="7.500" cy="13" r=".6"/><circle cx="16.500" cy="13" r=".6"/>','var(--t1)'],
 'Užduotys':[HX_I.star,'var(--t4)'],'Savaitė':['<rect x="4" y="5.500" width="16" height="14" rx="3"/><path d="M8 3.500v4M16 3.500v4M4 10h16"/>','var(--t3)'],
+'Biudžetas':['<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.500h2"/>','var(--t3)'],
 'Apšvietimas':['<path d="M3 12h1m8-9v1m8 8h1M9 16a5 5 0 1 1 6 0a3.500 3.500 0 0 0-1 3a2 2 0 0 1-4 0a3.500 3.500 0 0 0-1-3M9.700 17h4.600"/>','var(--t4)'],
 'Durys ir signalizacija':['<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM8 11V7a4 4 0 1 1 8 0v4"/>','var(--t1)'],
 'Kameros':['<path d="M5 7h1a2 2 0 0 0 2-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M9 13a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/>','var(--t3)'],
