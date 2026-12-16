@@ -452,7 +452,7 @@ html[data-look="a"] #evform #evsave{display:block;width:100%;min-height:48px;mar
 .ha-pt .ha-ps{margin-top:0;line-height:1.15}
 .ha-tel{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--muted);background:rgba(150,170,210,.16);transition:transform .15s ease,box-shadow .2s ease}
 .ha-tel svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ha-tel:active{transform:scale(.9);color:var(--ha-g,#5FD4B0);box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 0 10px rgba(95,212,176,.5)}
+.ha-tel.pr,.ha-tel:active{transform:scale(.86);color:var(--ha-g,#5FD4B0);background:rgba(95,212,176,.22);box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 0 12px rgba(95,212,176,.6)}
 .ha-pnr{gap:6px}
 html[data-look="a"] #v-home .ha-fm .ha-fam{flex:1;align-items:center}
 html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
@@ -529,6 +529,16 @@ html .ha-li .ha-lt>em{flex:0 0 auto!important;height:auto!important;min-height:1
 #v-namai .nm-bh{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem}#v-namai .nm-bc .nm-bh>span:first-child{color:var(--ink)}#v-namai .nm-bl{font-size:.82rem;color:var(--muted);white-space:nowrap}
 #v-namai .nm-bb{height:6px;border-radius:6px;background:rgba(150,170,210,.25);margin-top:6px;overflow:hidden}#v-namai .nm-bb i{display:block;height:100%;border-radius:6px;background:#5FD4B0}
 #v-namai .nm-bc.bwarn .nm-bb i{background:#FFB84D}#v-namai .nm-bc.bover .nm-bb i{background:#FF6B6B}#v-namai .nm-bc.bover .nm-bl{color:#FF6B6B}
+
+/* v256 veiklos forma: etiketes + data/laikas */
+html[data-look="a"] #evform .evf{display:block;min-width:0;margin:0 0 10px}
+html[data-look="a"] #evform .row .evf{flex:1;margin:0}
+html[data-look="a"] #evform .evl{display:block;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 4px 5px}
+html[data-look="a"] #evform .evdt{position:relative;display:flex;align-items:center;height:46px;padding:0 14px;border-radius:16px;background:var(--t2,rgba(150,170,210,.14));color:var(--ink);font-size:16px;font-weight:600;overflow:hidden}
+html[data-look="a"] #evform .evdt:focus-within{outline:2px solid color-mix(in srgb,var(--ha-g2,#5FD4B0) 70%,transparent)}
+html[data-look="a"] #evform .evdv.ph{color:var(--muted);font-weight:500}
+html[data-look="a"] #evform .evdt input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;background:transparent;-webkit-appearance:none;appearance:none}
+html[data-look="a"] #evform .row{margin-bottom:10px}
 
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
@@ -1204,11 +1214,11 @@ body.disp main{padding:10px 22px 48px}
   <div id="dpdots"><i class="on"></i><i></i></div>
   <div class="card" id="evform" style="display:none" aria-label="Veikla">
       <div class="shh"><b id="evB">Nauja veikla</b><button id="evclose" type="button" aria-label="Uždaryti"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <input type="text" class="inp" id="evt" placeholder="Veikla, pvz., futbolas" aria-label="Veikla">
-      <div class="row"><select id="evc" class="inp" aria-label="Vaikas"></select></div>
+      <label class="evf"><span class="evl">Pavadinimas</span><input type="text" class="inp" id="evt" placeholder="pvz., futbolas" aria-label="Veikla"></label>
+      <div class="evf"><span class="evl">Kam</span><select id="evc" class="inp" aria-label="Vaikas"></select></div>
       <div class="row" id="evpet" style="display:none;flex-wrap:wrap;gap:6px"></div>
-      <div class="row"><input type="date" class="inp" id="evd" aria-label="Data"><input type="time" class="inp" id="evtm" aria-label="Laikas"></div>
-      <input type="text" class="inp" id="evp" placeholder="Vieta (neprivaloma)">
+      <div class="row"><div class="evf"><span class="evl">Data</span><div class="evdt"><span class="evdv" id="evdv"></span><input type="date" id="evd" aria-label="Data"></div></div><div class="evf"><span class="evl">Laikas</span><div class="evdt"><span class="evdv" id="evtv"></span><input type="time" id="evtm" aria-label="Laikas"></div></div></div>
+      <label class="evf"><span class="evl">Vieta</span><input type="text" class="inp" id="evp" placeholder="neprivaloma"></label>
       <div class="row evfoot"><label class="chk"><input type="checkbox" id="evw"> Kas savaitę</label><button class="soft" id="evdel" type="button" style="display:none">Ištrinti</button></div>
       <button id="evsave" type="button">Išsaugoti</button>
     </div>
@@ -1291,7 +1301,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 255</div>
+    <div id="verset">Versija 256</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3637,16 +3647,22 @@ function renderCal(){
 var editingEv=null;
 function closeEv(){
   $('evform').style.display='none';
-  ['evt','evtm','evp'].forEach(function(i){$(i).value=''});$('evw').checked=false;$('evd').value='';
+  ['evt','evtm','evp'].forEach(function(i){$(i).value=''});$('evw').checked=false;$('evd').value='';evSync();
   editingEv=null;$('evsave').textContent='Išsaugoti';$('evdel').style.display='none';
 }
+function evSync(){
+  var dv=$('evd').value,tv=$('evtm').value,a=$('evdv'),b=$('evtv');if(!a||!b)return;
+  var t=null;if(dv){var p=dv.split('-');t=new Date(+p[0],+p[1]-1,+p[2])}
+  a.textContent=t?t.getDate()+' '+['saus.','vas.','kov.','bal.','geg.','birž.','liep.','rugp.','rugs.','spal.','lapkr.','gruod.'][t.getMonth()]+' '+t.getFullYear():'Pasirink datą';a.classList.toggle('ph',!t);
+  b.textContent=tv||'Nenurodyta';b.classList.toggle('ph',!tv)}
+['input','change'].forEach(function(n){['evd','evtm'].forEach(function(i){var e=$(i);if(e)e.addEventListener(n,evSync)})});
 function openNewEvent(){
   closeEv();fillKids();popHead($('evB'),'ev','Nauja veikla');
-  $('evd').value=(calMode==='month'&&selDay&&$('v-cal').classList.contains('on'))?selDay:dkey(new Date());$('evform').style.display='block';$('evt').focus();
+  $('evd').value=(calMode==='month'&&selDay&&$('v-cal').classList.contains('on'))?selDay:dkey(new Date());$('evform').style.display='block';evSync();
 }
 function editEvent(e){
   closeEv();fillKids();editingEv=e.id;popHead($('evB'),'ev','Redaguoti veiklą');
-  $('evt').value=e.title;$('evc').value=e.child||'';$('evd').value=e.date;$('evtm').value=e.time||'';
+  $('evt').value=e.title;$('evc').value=e.child||'';$('evd').value=e.date;$('evtm').value=e.time||'';evSync();
   $('evp').value=e.place||'';$('evw').checked=!!e.weekly;
   $('evsave').textContent='Išsaugoti pakeitimus';$('evdel').style.display='inline-block';$('evform').style.display='block';
 }
@@ -4580,7 +4596,10 @@ function renderHomeA(){
         var tk='bottie-tel-'+fn.toLowerCase(),lp=0,did=false;
         function askTel(){var cur='';try{cur=localStorage.getItem(tk)||''}catch(e){}var v=prompt('FaceTime numeris arba el. paštas: '+fn+' (paliktas tik šiame įrenginyje)',cur);if(v===null)return null;v=v.trim();try{if(v)localStorage.setItem(tk,v);else localStorage.removeItem(tk)}catch(e){}return v}
         function call(){var v='';try{v=localStorage.getItem(tk)||''}catch(e){}if(!v){v=askTel();if(!v)return}location.href='facetime:'+v.replace(/\s+/g,'')}
-        tb.onclick=function(e){e.stopPropagation();if(did){did=false;return}call()};
+        var prT=0;function prOn(){clearTimeout(prT);tb.classList.add('pr');prT=setTimeout(function(){tb.classList.remove('pr')},1200)}
+        function prOff(){clearTimeout(prT);prT=setTimeout(function(){tb.classList.remove('pr')},260)}
+        tb.addEventListener('pointerdown',prOn);['pointerup','pointercancel','pointerleave'].forEach(function(ev){tb.addEventListener(ev,prOff)});
+        tb.onclick=function(e){e.stopPropagation();if(did){did=false;return}prOn();prOff();setTimeout(call,220)};
         tb.addEventListener('touchstart',function(){did=false;lp=setTimeout(function(){did=true;askTel()},700)},{passive:true});
         ['touchend','touchmove','touchcancel'].forEach(function(ev){tb.addEventListener(ev,function(){clearTimeout(lp)},{passive:true})});
         tb.addEventListener('contextmenu',function(e){e.preventDefault()});
