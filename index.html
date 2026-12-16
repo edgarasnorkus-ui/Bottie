@@ -498,7 +498,8 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 
 /* v252 */
 .ha-li .ha-lt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ha-li .ha-lt em{display:block}
+.ha-li .ha-lt em{display:block;flex:none;height:auto;line-height:1.3}.ha-li .ha-lt small{flex:none}
+html .ha-li .ha-lt>em{flex:0 0 auto!important;height:auto!important;min-height:1.3em}
 .ha-li .ha-dt2{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.2}
 .ha-li .ha-dt2 svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ha-li:has(.ha-lt){max-height:80px}
