@@ -450,8 +450,10 @@ html[data-look="a"] #evform #evsave{display:block;width:100%;min-height:48px;mar
 .ha-pt{display:flex;flex-direction:column;align-items:center;gap:0}
 .ha-pnr{display:flex;align-items:center;justify-content:center;gap:5px}
 .ha-pt .ha-ps{margin-top:0;line-height:1.15}
-.ha-tel{all:unset;box-sizing:border-box;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ha-g,#5FD4B0);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ha-tel svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ha-tel:active{background:rgba(95,212,176,.2)}
+.ha-tel{all:unset;box-sizing:border-box;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--ha-g,#5FD4B0);background:var(--t2,rgba(150,170,210,.16));box-shadow:0 3px 9px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09);transition:transform .15s ease,box-shadow .2s ease,color .2s ease}
+.ha-tel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ha-tel:active{transform:scale(.93);box-shadow:inset 0 3px 7px rgba(0,0,0,.4),inset 0 1px 2px rgba(0,0,0,.3),0 0 12px rgba(95,212,176,.45)}
+.ha-pnr{gap:7px}
 html[data-look="a"] #v-home .ha-fm .ha-fam{flex:1;align-items:center}
 html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 
@@ -1215,7 +1217,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 244</div>
+    <div id="verset">Versija 245</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
