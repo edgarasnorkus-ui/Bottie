@@ -457,6 +457,24 @@ html[data-look="a"] #evform #evsave{display:block;width:100%;min-height:48px;mar
 html[data-look="a"] #v-home .ha-fm .ha-fam{flex:1;align-items:center}
 html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 
+/* v249 väderbild */
+.ha-tmr{display:flex;align-items:center;gap:2px}
+@media (max-width:899px){.ha-tmr.ha-long .ha-temp{font-size:2.8rem}.ha-tmr.ha-long .ha-wi{width:3.6rem;height:2.9rem}}
+.ha-wi{width:4.2rem;height:3.4rem;flex:none;margin-left:-2px;pointer-events:none}
+@media (min-width:900px){html[data-look="a"] #v-home .ha-wi{width:3.9rem;height:3.1rem}}
+.wi-cl{animation:wifl 6s ease-in-out infinite}@keyframes wifl{50%{transform:translate(1.5px,-2px)}}
+.wi-rd{animation:wirn 1s linear infinite;opacity:0}.wi-rd:nth-child(2){animation-delay:.33s}.wi-rd:nth-child(3){animation-delay:.66s}.wi-rd:nth-child(4){animation-delay:.15s}
+@keyframes wirn{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+.wi-dz{animation:wirn 1.8s linear infinite;opacity:0}.wi-dz:nth-child(2){animation-delay:.6s}.wi-dz:nth-child(3){animation-delay:1.2s}
+.wi-sf{animation:wisn 3.2s linear infinite;opacity:0}.wi-sf:nth-child(2){animation-delay:.9s}.wi-sf:nth-child(3){animation-delay:1.8s}.wi-sf:nth-child(4){animation-delay:.4s}.wi-sf:nth-child(5){animation-delay:2.3s}
+@keyframes wisn{0%{transform:translate(0,-4px);opacity:0}15%{opacity:1}50%{transform:translate(3px,5px)}100%{transform:translate(-2px,13px);opacity:0}}
+.wi-ray{transform-origin:40px 32px;animation:wisp 22s linear infinite}@keyframes wisp{to{transform:rotate(360deg)}}
+.wi-sun{animation:wipu 4s ease-in-out infinite;transform-origin:40px 32px}@keyframes wipu{50%{transform:scale(1.05)}}
+.wi-bolt{animation:wifs 3.4s infinite;opacity:0}@keyframes wifs{0%,60%,100%{opacity:0}62%{opacity:1}65%{opacity:.2}68%{opacity:1}74%{opacity:0}}
+.wi-fg{animation:widr 7s ease-in-out infinite}.wi-fg:nth-child(2){animation-delay:-2.5s}.wi-fg:nth-child(3){animation-delay:-5s}@keyframes widr{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.wi-tw{animation:witw 2.6s ease-in-out infinite}.wi-tw:nth-child(2){animation-delay:.8s}.wi-tw:nth-child(3){animation-delay:1.6s}@keyframes witw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ha-wi *{animation:none!important}.wi-rd,.wi-dz,.wi-sf{opacity:1}.wi-bolt{opacity:.9}}
+
 /* Väderflik */
 #v-weather .wxh,#v-weather .wxt,#v-weather .wxf,#v-weather .wxs,#v-weather .wxr{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:var(--sh)}
 .wxh{padding:18px 18px 4px;margin-bottom:12px;overflow:hidden}
@@ -1217,7 +1235,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 248</div>
+    <div id="verset">Versija 249</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4270,6 +4288,27 @@ function renderTodo(){
 function lookA(){return document.documentElement.getAttribute('data-look')==='a'}
 var HL_P={rem:'<circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500M5 4.500 3 6.500M19 4.500l2 2"/>',todo:'<path d="M9 11l3 3l8-8"/><path d="M20 12v6a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h9"/>'};
 function haLead(k){var s=document.createElement('span');s.className='ha-lead';s.innerHTML='<svg viewBox="0 0 24 24">'+HL_P[k]+'</svg>';return s}
+
+var WI_CL='<path class="wi-cl" d="M22 46a11 11 0 0 1 1.500-21.900A15 15 0 0 1 51.500 21 12 12 0 0 1 56 46z" fill="rgba(170,195,240,.22)" stroke="rgba(200,218,252,.78)" stroke-width="1.8" stroke-linejoin="round"/>',
+ WI_CD='<path class="wi-cl" d="M22 46a11 11 0 0 1 1.500-21.900A15 15 0 0 1 51.500 21 12 12 0 0 1 56 46z" fill="rgba(120,140,185,.3)" stroke="rgba(170,188,225,.7)" stroke-width="1.8" stroke-linejoin="round"/>',
+ WI_SUN='<g class="wi-sun"><circle cx="40" cy="32" r="11" fill="#FFD27A" fill-opacity=".92"/></g><g class="wi-ray" stroke="#FFD27A" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"><path d="M40 11v5M40 48v5M19 32h5M56 32h5M25 17l3.500 3.500M51.500 43.500 55 47M55 17l-3.500 3.500M28.500 43.500 25 47"/></g>';
+var WI={
+ rain:'<g stroke="#8DB6FF" stroke-width="2.4" stroke-linecap="round"><path class="wi-rd" d="M28 50l-2 6"/><path class="wi-rd" d="M40 51l-2 6"/><path class="wi-rd" d="M52 50l-2 6"/><path class="wi-rd" d="M34 52l-1.500 5"/></g>',
+ snow:'<g fill="#EAF2FF"><circle class="wi-sf" cx="27" cy="51" r="2.2"/><circle class="wi-sf" cx="36" cy="52" r="1.8"/><circle class="wi-sf" cx="45" cy="51" r="2.2"/><circle class="wi-sf" cx="53" cy="52" r="1.8"/><circle class="wi-sf" cx="40" cy="52" r="1.6"/></g>',
+ drizzle:'<g stroke="#A9C8FF" stroke-width="1.8" stroke-linecap="round"><path class="wi-dz" d="M30 51l-1 3"/><path class="wi-dz" d="M42 52l-1 3"/><path class="wi-dz" d="M52 51l-1 3"/></g>'};
+function wiKind(c,day){c=String(c||'');
+  if(/Perkūn/.test(c))return 'thunder';if(/Snieg/.test(c))return 'snow';if(/Liet|Liūt/.test(c))return 'rain';if(/Dulks/.test(c))return 'drizzle';
+  if(/Rūk/.test(c))return 'fog';if(/Apsiniauk|debesuota/i.test(c))return 'cloud';
+  if(/Daugiausia giedra/.test(c))return day?'partly':'moon';if(/Giedra/.test(c))return day?'sun':'moon';return ''}
+function wiSvg(k){var b='';
+  if(k==='rain')b=WI_CL+WI.rain;else if(k==='snow')b=WI_CL+WI.snow;else if(k==='drizzle')b=WI_CL+WI.drizzle;
+  else if(k==='thunder')b=WI_CD+'<path class="wi-bolt" d="M42 38l-7 11h6l-3 10 10-14h-6l3-7z" fill="#FFD27A"/><g stroke="#8DB6FF" stroke-width="2.2" stroke-linecap="round"><path class="wi-rd" d="M27 50l-2 5"/><path class="wi-rd" d="M54 50l-2 5"/></g>';
+  else if(k==='fog')b='<g stroke="rgba(200,218,252,.7)" stroke-width="3" stroke-linecap="round"><path class="wi-fg" d="M16 24h42"/><path class="wi-fg" d="M22 33h46"/><path class="wi-fg" d="M14 42h40"/></g>';
+  else if(k==='cloud')b=WI_CL;
+  else if(k==='partly')b='<g transform="translate(-6 -8) scale(.9)">'+WI_SUN+'</g><g transform="translate(8 4) scale(.82)">'+WI_CL+'</g>';
+  else if(k==='sun')b=WI_SUN;
+  else if(k==='moon')b='<path d="M50 40a16 16 0 1 1-16-24 12.500 12.500 0 0 0 16 24z" fill="#DDE7FF" fill-opacity=".9"/><g fill="#EAF2FF"><circle class="wi-tw" cx="58" cy="16" r="1.5"/><circle class="wi-tw" cx="66" cy="28" r="1.2"/><circle class="wi-tw" cx="24" cy="14" r="1.2"/></g>';
+  if(!b)return null;var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 80 64');s.setAttribute('class','ha-wi');s.setAttribute('aria-hidden','true');s.innerHTML=b;return s}
 function haMk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
 var HAHOME=null;try{HAHOME=JSON.parse(localStorage.getItem('bottie-home')||'null')}catch(e){}
@@ -4380,7 +4419,7 @@ function renderHomeA(){
   h.appendChild(hd);
   // oras
   var wc=haMk('button','ha-card ha-wx');wc.type='button';wc.onclick=function(){setView('weather')};var wsec=haMk('div','ha-sec');wsec.appendChild(haMk('b',null,'Orai'));wc.appendChild(wsec);var wb=haMk('div','ha-wxb');wc.appendChild(wb);
-  var l=haMk('div');l.appendChild(haMk('div','ha-temp',deg(WX.now.t)));l.appendChild(haMk('div','ha-cond',WX.now.c));
+  var l=haMk('div');var tmr=haMk('div','ha-tmr');var tdg=deg(WX.now.t);if(String(tdg).length>=4)tmr.classList.add('ha-long');tmr.appendChild(haMk('div','ha-temp',tdg));var wsv=null;try{wsv=wiSvg(wiKind(WX.now.c,!(WX.cur&&WX.cur.day===false)))}catch(e){}if(wsv)tmr.appendChild(wsv);l.appendChild(tmr);l.appendChild(haMk('div','ha-cond',WX.now.c));
   var cu=WX.cur||null;
   l.appendChild(haMk('div','ha-sub',wxPlace()));
   wb.appendChild(l);
