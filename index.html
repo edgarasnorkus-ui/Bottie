@@ -1301,7 +1301,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 257</div>
+    <div id="verset">Versija 258</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4498,7 +4498,7 @@ function renderHomeB(){
   var cu=WX.cur||null,hh=cu&&cu.hr&&cu.hr[0];
   row(wxMini(hh?hh[2]:3,hh?hh[3]!==0:true),wxPlace()+' · '+deg(WX.now.t),WX.now.c+(cu&&cu.fl!=null?' · jaučiasi kaip '+deg(Math.round(cu.fl)):''),null,'weather','var(--t2)');
   var cs=currentSlot();if(cs)row(hxSvg(HX_I.bolt),'Elektra dabar',cheapSlotTxt()?'Pigiausia šiandien '+cheapSlotTxt():(LV[cs.level]||''),ore(cs.total)+' öre','price','var(--t4)');
-  var car=hxCar();if(car){var old=Date.now()-(car.at||0)>6*36e5;row(batSvg(car.soc),car.name||'Automobilis',old?'seni duomenys':(car.charging?'Kraunasi':(car.plugged?'Prijungtas':'Neprijungtas'))+(car.range?' · '+car.range+' km atsargos':''),car.soc+' %','disp','var(--t1)')}
+  var car=hxCar();if(car){var old=Date.now()-(car.at||0)>6*36e5;row(batSvg(car.soc),car.name||'Automobilis',old?'seni duomenys':(car.charging?'Kraunasi':(car.plugged?'Prijungtas':'Atjungtas'))+(car.range?' · '+car.range+' km atsargos':''),car.soc+' %','disp','var(--t1)')}
   (FAMLOCKS||[]).forEach(function(k){row(hxSvg(HX_I.lock),k.n,k.locked?'Užrakinta':'Neužrakinta',null,'disp','var(--t3)')});
   try{var kk=kidsList();if(kk.length)row(hxSvg(HX_I.star),'Užduotys',hxKidsPts()+' šią savaitę',null,'tasks','var(--t4)')}catch(e){}
   W.appendChild(L);
@@ -4706,7 +4706,7 @@ function renderHomeA(){
     var facts=[];
     if(car.range)facts.push(['Atstumas',car.range+' km','<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7H12"/>']);
     if(car.limit)facts.push(['Įkrovimo riba',car.limit+' %',P_BAT]);
-    facts.push(['Kabelis',car.charging?(car.power?Math.round(car.power)+' kW':'Kraunasi'):(car.plugged?'Prijungtas':'Neprijungtas'),(car.charging||car.plugged)?P_PLUG:P_PLUGX]);
+    facts.push(['Kabelis',car.charging?(car.power?Math.round(car.power)+' kW':'Kraunasi'):(car.plugged?'Prijungtas':'Atjungtas'),(car.charging||car.plugged)?P_PLUG:P_PLUGX]);
     if(tk)facts.push(['Durelės',tk.locked?'Užrakintos':'Neužrakintos',tk.locked?P_LOCK:P_OPEN,tk.locked?'':'warn']);
     var gr=haMk('div','ha-cfacts');facts.forEach(function(f){var c=haMk('div','ha-cf');c.appendChild(haMk('small',null,f[0]));var v=haMk('span',f[3]||'');v.appendChild(icoSvg(f[2]));v.appendChild(document.createTextNode(f[1]));c.appendChild(v);gr.appendChild(c)});
     cr.appendChild(gr);cc.appendChild(cr);
