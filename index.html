@@ -1506,7 +1506,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 270</div>
+    <div id="verset">Versija 271</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5166,9 +5166,9 @@ function renderHomeA(){
     var lvc={VERY_CHEAP:'#2FBF8F',CHEAP:'#5FD4B0',NORMAL:'#8FA3C8',EXPENSIVE:'#FFB84D',VERY_EXPENSIVE:'#FF6B6B'};
     var pill=haMk('span',null,cs?(LV[cs.level]||''):'');if(cs&&pill.textContent){var dd=haMk('i');dd.style.background=lvc[cs.level]||'#8FA3C8';pill.insertBefore(dd,pill.firstChild)}ec.appendChild(es);
     var row=haMk('div','ha-elrow');row.appendChild(haMk('div','ha-elbig',cs?String(ore(cs.total)):'–'));row.appendChild(haMk('div','ha-elu',cs?'öre/kWh':'Pridėk Tibber raktą'));
-    var today=(PRICE&&PRICE.today)||[],tmr=(PRICE&&PRICE.tomorrow)||[],can2=today.length>3&&tmr.length>3,m2=false;try{m2=can2&&localStorage.getItem('bottie-dprange')==='2'}catch(e){}
+    var today=(PRICE&&PRICE.today)||[],tmr=(PRICE&&PRICE.tomorrow)||[],can2=today.length>3,has2=tmr.length>3,m2=false;try{m2=has2&&localStorage.getItem('bottie-dprange')==='2'}catch(e){}
     if(can2){var rs=document.createElement('select');rs.className='calf ha-elsel';rs.setAttribute('aria-label','Laikotarpis');
-      [['1','1 para'],['2','2 paros']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];rs.appendChild(op)});rs.value=m2?'2':'1';
+      [['1','1 para'],['2','2 paros']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];rs.appendChild(op)});try{rs.value=localStorage.getItem('bottie-dprange')==='2'?'2':'1'}catch(e){}
       ['click','pointerdown','touchstart'].forEach(function(t){rs.addEventListener(t,function(e){e.stopPropagation();scT=Date.now()})});
       rs.onchange=function(){try{localStorage.setItem('bottie-dprange',rs.value)}catch(x){}renderHomeA()};row.appendChild(rs)}
     es.appendChild(pill);ec.appendChild(row);
