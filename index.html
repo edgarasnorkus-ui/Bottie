@@ -1516,7 +1516,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 284</div>
+    <div id="verset">Versija 285</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4856,13 +4856,13 @@ function seed(){
   try{var sc=JSON.parse(localStorage.getItem('bottie-sscar')||'null');if(sc&&sc.soc!=null&&Date.now()-(sc.at||0)<6*36e5)D.car={soc:sc.soc,range:sc.range||0,charging:!!sc.charging,limit:sc.limit!=null?sc.limit:null,plugged:!!sc.plugged,lat:null,lon:null,place:sc.place||'',name:sc.name||'',power:sc.power!=null?+sc.power:null,eta:sc.eta!=null?+sc.eta:null,odo:null,posAge:0}}catch(e){}
 }
 var rz=0;
-function fit(){if(!ROOT||!ROOT.isConnected)return;try{if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches){ROOT.style.height='';var t=ROOT.getBoundingClientRect().top+(window.pageYOffset||0);ROOT.style.height=Math.max(420,Math.round(window.innerHeight-t-98))+'px'}else ROOT.style.height=''}catch(e){}}
+function fit(){if(!ROOT||!ROOT.isConnected)return;try{if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches){var nv=document.getElementById('bnav');var nt=nv?nv.getBoundingClientRect().top:window.innerHeight-70;ROOT.style.height='430px';var t=ROOT.getBoundingClientRect().top;ROOT.style.height=Math.max(380,Math.round(nt-t-14))+'px'}else ROOT.style.height=''}catch(e){}}
 function onResize(){clearTimeout(rz);rz=setTimeout(function(){if(ROOT&&ROOT.isConnected){fit();centerPop();placeDot()}},120)}
 document.addEventListener('click',function(e){if(D.cpop&&!(e.target.closest&&e.target.closest('.cp,.abtn[data-a=cc]'))){D.cpop=false;var pc=document.getElementById('cpop');if(pc)pc.classList.remove('open')}});
 return {
   mount:function(parent){
     if(!ROOT){ROOT=document.createElement('div');ROOT.className='cv';window.addEventListener('resize',onResize)}
-    seed();parent.appendChild(ROOT);fit();buildCar();
+    seed();parent.appendChild(ROOT);fit();buildCar();[60,300,900,2000].forEach(function(ms){setTimeout(function(){fit();placeDot()},ms)});
   },
   set:function(h){applyHome(h,0);if(liveNow())buildCar()},
   preload:function(){try{new Image().src='car.png';new Image().src='car-top.png'}catch(e){}},
