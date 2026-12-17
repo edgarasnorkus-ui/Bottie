@@ -745,11 +745,11 @@ html[data-theme=dark] .cv .hmap .tiles img{filter:brightness(1.3) contrast(1.15)
 
 /* v274 car portrait */
 @media (max-width:899px),(orientation:portrait){.cv{height:clamp(400px,calc((100vw - 32px)*1.27),calc(100svh - 235px))}}
-@container cv (max-aspect-ratio:1/1){.cv .hero .nm{font-size:4.5cqh}.cv .hero .odo{font-size:2.2cqh}.cv .si svg{width:4.4cqh;height:4.4cqh}.cv .si .k{font-size:2cqh}.cv .si .v{font-size:3cqh}.cv .abtn{font-size:2.6cqh}.cv .abtn svg{width:3.4cqh;height:3.4cqh}.cv .brow .p,.cv .brow .r{font-size:3.2cqh}.cv .brow .p svg,.cv .brow .r svg{width:3.2cqh;height:3.2cqh}.cv .hero.hm .pos{font-size:2.5cqh;bottom:11.5cqh}.cv .hero.hm .pos svg{width:3cqh;height:3cqh}.cv .carwrap{padding-bottom:2cqh}}
+@container cv (max-aspect-ratio:1/1){.cv .hero .nm{font-size:4.5cqh}.cv .hero .odo{font-size:2.2cqh}.cv .si svg{width:3.4cqh;height:3.4cqh}.cv .si button.sib{padding:1.2cqh}.cv .si>svg{margin:0 1.2cqh}.cv .si .k{font-size:2cqh}.cv .si .v{font-size:3cqh}.cv .abtn{font-size:2.6cqh}.cv .abtn svg{width:3.4cqh;height:3.4cqh}.cv .brow .p,.cv .brow .r{font-size:3.2cqh}.cv .brow .p svg,.cv .brow .r svg{width:3.2cqh;height:3.2cqh}.cv .hero.hm .pos{font-size:2.5cqh;bottom:11.5cqh}.cv .hero.hm .pos svg{width:3cqh;height:3cqh}.cv .carwrap{padding-bottom:2cqh}}
 @container cv (max-aspect-ratio:1/1){.cv .hero.hm>.hmap{height:66%;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%)}.cv .hero{padding-top:3.4cqh}.cv .srow{margin-top:2.2cqh}}
 .cv{grid-template-rows:minmax(0,1fr)!important;gap:0!important}
 .cv .hmap .tiles,.cv .map .tiles{gap:0!important;padding:0!important;margin:0!important}
-@container cv (max-aspect-ratio:1/1){.cv .srow{margin-top:4.4cqh;row-gap:2.4cqh}.cv .hero{padding-top:4.4cqh}.cv .carimg{width:90%;max-width:90%}.cv .hero.hm>.hmap{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}}
+@container cv (max-aspect-ratio:1/1){.cv .hero.hm>.hmap{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 14%,rgba(0,0,0,.35) 30%,#000 50%);mask-image:linear-gradient(to bottom,transparent 0,transparent 14%,rgba(0,0,0,.35) 30%,#000 50%)}.cv .srow{margin-top:4.4cqh;row-gap:2.4cqh}.cv .hero{padding-top:4.4cqh}.cv .carimg{width:80%;max-width:80%}}
 #v-namai .nm-frame{margin:0;padding:0}
 #v-namai .nm-frame iframe{display:block;width:100%;border:0;background:transparent;height:min(76vh,700px)}
 @media (min-width:900px) and (orientation:landscape){#v-namai .nm-frame iframe{height:max(430px,calc(100vh - 215px))}}
@@ -1516,7 +1516,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 279</div>
+    <div id="verset">Versija 281</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4828,7 +4828,7 @@ function placeDot(){
   PD.sw=ir.width;
   var top=ir.bottom,ac=ROOT.querySelector('.acts'),pc=ROOT.querySelector('.hero.hm .pos'),bot=b.top;if(pc&&PORT()){var pr=pc.getBoundingClientRect();if(pr.height&&pr.top>top)bot=Math.min(bot,pr.top)}
   if(ac){var ar=ac.getBoundingClientRect();if(ar.top>=ir.bottom-2)top=Math.max(top,ar.bottom)}
-  var hero=h.parentNode,hh=hero.getBoundingClientRect(),mt=PORT()?Math.max(0,Math.round(ir.bottom-hh.top-4)):null;
+  var hero=h.parentNode,hh=hero.getBoundingClientRect(),mt=PORT()?Math.max(0,Math.round(ir.bottom-ir.height*.3-hh.top)):null;
   var hTop=mt!=null?hh.top+mt:hr.top,hHt=mt!=null?hh.height-mt:hr.height;
   var y=(top+bot)/2-hTop;
   PD.mt=mt;PD.my=Math.max(8,Math.min(hHt-8,y));
