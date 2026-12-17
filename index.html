@@ -749,6 +749,7 @@ html[data-theme=dark] .cv .hmap .tiles img{filter:brightness(1.3) contrast(1.15)
 @container cv (max-aspect-ratio:1/1){.cv .hero.hm>.hmap{height:66%;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%)}.cv .hero{padding-top:3.4cqh}.cv .srow{margin-top:2.2cqh}}
 .cv{grid-template-rows:minmax(0,1fr)!important;gap:0!important}
 .cv .hmap .tiles,.cv .map .tiles{gap:0!important;padding:0!important;margin:0!important}
+@container cv (max-aspect-ratio:1/1){.cv .srow{margin-top:4.4cqh;row-gap:2.4cqh}.cv .hero{padding-top:4.4cqh}.cv .carimg{width:90%;max-width:90%}.cv .hero.hm>.hmap{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}}
 #v-namai .nm-frame{margin:0;padding:0}
 #v-namai .nm-frame iframe{display:block;width:100%;border:0;background:transparent;height:min(76vh,700px)}
 @media (min-width:900px) and (orientation:landscape){#v-namai .nm-frame iframe{height:max(430px,calc(100vh - 215px))}}
@@ -1515,7 +1516,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 278</div>
+    <div id="verset">Versija 279</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4699,18 +4700,20 @@ function buildCar(){
   var tl=(D.locks||[]).filter(function(l){return /tesla/i.test(l.n)})[0];
   if(!c){ROOT.innerHTML='';return}
   var I={
-    plug:'<svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/></svg>',
+    plug:'<svg viewBox="0 0 24 24"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.810 5.810 0 1 1 -8.215 -8.215l2.054 -2.054z"/><path d="M4 20l3.500 -3.500"/><path d="M15 4l-3.500 3.500"/><path d="M20 9l-3.500 3.500"/></svg>',
+    plugx:'<svg viewBox="0 0 24 24"><path d="M13.550 17.733a5.806 5.806 0 0 1 -7.356 -4.052a5.810 5.810 0 0 1 1.537 -5.627l2.054 -2.054l7.165 7.165"/><path d="M4 20l3.500 -3.500"/><path d="M15 4l-3.500 3.500"/><path d="M20 9l-3.500 3.500"/><path d="M16 16l4 4"/><path d="M20 16l-4 4"/></svg>',
+    open:'<svg viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-5a4 4 0 0 1 8 0"/></svg>',
     bolt:'<svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>',
-    lim:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
+    lim:'<svg viewBox="0 0 24 24"><path d="M8 7h-2a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h1"/><path d="M16 7h1a2 2 0 0 1 2 2v.5a.5.5 0 0 0 .5.5a.5.5 0 0 1 .5.5v3a.5.5 0 0 1 -.5.5a.5.5 0 0 0 -.5.5v.5a2 2 0 0 1 -2 2h-2"/><path d="M12 8l-2 4h3l-2 4"/></svg>',
     bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/></svg>',
-    lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    lock:'<svg viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>',
     fan:'<svg viewBox="0 0 24 24"><path d="M12 3v60M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
     seat:'<svg viewBox="0 0 24 24"><path d="M7.5 3.5h3.2a1.6 1.6 0 0 1 1.6 1.5l.7 7.5H18a2 2 0 0 1 2 2V18H9a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M9 21h10"/></svg>',
     air:'<svg viewBox="0 0 24 24"><path d="M3 9h9a2.5 2.5 0 1 0-2.5-2.5M3 13h14a2.5 2.5 0 1 1-2.5 2.5M3 17h6"/></svg>',
     car:'<svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
     defr:'<svg viewBox="0 0 24 24"><path d="M3.5 19L6 7.5A2 2 0 0 1 8 6h8a2 2 0 0 1 2 1.5l2.5 11.5z"/><path d="M9 15c-1-1 1-2 0-3s1-2 0-3M12 15c-1-1 1-2 0-3s1-2 0-3M15 15c-1-1 1-2 0-3s1-2 0-3"/></svg>',
     back:'<svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg>',
-    dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8v-3.8a4 4 0 0 1 4-4h5.8" stroke-dasharray="1.8 2.4"/></svg>',
+    dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7H12"/></svg>',
     gauge:'<svg viewBox="0 0 24 24"><path d="M3.5 18a9.5 9.5 0 1 1 17 0M12 14l4-5"/></svg>'
   };
   var hasPos=c.lat!=null&&c.lon!=null&&isFinite(c.lat)&&isFinite(c.lon);
@@ -4721,7 +4724,7 @@ function buildCar(){
   var si=function(ic,k,v,on,act,dis){var txt='<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';return '<div class="si'+(on?' on':'')+'">'+(act?'<button class="sib'+(dis?' dis':'')+'" data-a="'+act+'">'+I[ic]+'</button>':I[ic])+txt+'</div>'};
   ROOT.innerHTML=
    '<div class="cvc hero'+(hasPos?' hm':'')+'">'+(hasPos?M.band+M.chip:'')+'<div class="nm">'+esc(c.name||'Pūkė')+'</div>'+(c.odo!=null?'<div class="odo">'+Math.round(c.odo).toLocaleString('sv-SE')+' km</div>':'')+
-   '<div class="srow" style="grid-template-columns:repeat('+(tl?4:3)+',1fr)">'+si('plug','Kabelis',c.plugged?'Prijungtas':'Neprijungtas',c.plugged,'port')+si('bolt','Įkrovimas',c.charging?'Kraunasi'+(c.power?' · '+(Math.round(c.power*10)/10).toString().replace('.',',')+' kW':''):'Nekraunama',c.charging,'chg',!c.plugged)+si('lim','Įkrovimo riba',c.limit!=null?'<span id="limv">'+c.limit+'</span> %':'–',false)+(tl?si('lock','Spyna',tl.ok?'Užrakinta':'Atrakinta',tl.ok,'lck'):'')+'</div>'+
+   '<div class="srow" style="grid-template-columns:repeat('+(tl?4:3)+',1fr)">'+si(c.plugged?'plug':'plugx','Kabelis',c.plugged?'Prijungtas':'Neprijungtas',c.plugged,'port')+si('bolt','Įkrovimas',c.charging?'Kraunasi'+(c.power?' · '+(Math.round(c.power*10)/10).toString().replace('.',',')+' kW':''):'Nekraunama',c.charging,'chg',!c.plugged)+si('lim','Įkrovimo riba',c.limit!=null?'<span id="limv">'+c.limit+'</span> %':'–',false)+(tl?si(tl.ok?'lock':'open','Spyna',tl.ok?'Užrakinta':'Atrakinta',tl.ok,'lck'):'')+'</div>'+
    (D.view==='seats'?seatsHtml():'<div class="carwrap"><div class="acts'+(D.animIn?' in':'')+'">'+abtn('air','Klimato kontrolė','cc',!!D.heat)+cpop+'</div><div class="carimg'+(D.heat?' heat':'')+(D.animIn?' in':'')+'"><div class="gnd'+(c.charging?' chg':'')+'"></div><img src="car.png" alt="" onerror="CARV.fb(this)"><div class="wsg h"></div><div class="wsg"></div>'+((c.plugged||c.charging)?'<i class="port'+(c.charging?' chg':'')+'"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5z"/></svg></i>':'')+'</div></div>')+
    '<div class="brow"><div class="p" style="color:'+(c.soc<20&&!c.charging?'var(--bad)':c.charging?'var(--ok)':'var(--ink)')+'">'+batIc(c.soc)+c.soc+' %'+(c.kwh?'<small class="kwh">'+(Math.round(c.kwh*10)/10).toString().replace('.',',')+' kWh</small>':'')+((c.charging&&c.eta>0)?'<small class="kwh eta">· '+fmtEta(c.eta)+'</small>':'')+'</div>'+
    '<div class="track" id="trk"><div class="f'+(c.charging?' chg':'')+'" style="width:'+Math.max(2,c.soc)+'%;background-size:'+(10000/Math.max(2,c.soc))+'% 100%"></div>'+(c.limit!=null?'<div class="lim" style="left:calc('+c.limit+'% - .25cqh)"></div>':'')+'</div>'+
@@ -4813,6 +4816,7 @@ function placeDot(){
   var ci=im.parentNode;
   function apply(){
     if(PD.my!=null)h.style.setProperty('--my',PD.my+'px');
+    if(PD.mt!=null&&PORT()){h.style.top=PD.mt+'px';h.style.height='auto'}else{h.style.top='';h.style.height=''}
     if(PD.g&&D.view!=='seats'){ci.style.setProperty('--gx',PD.g[0]+'px');ci.style.setProperty('--gy',PD.g[1]+'px');ci.style.setProperty('--gw',PD.g[2]+'px');ci.style.setProperty('--gh',PD.g[3]+'px')}
   }
   // mäts bara i huvudvyn och när ingen animation pågår (transform förvränger mätningen)
@@ -4824,8 +4828,10 @@ function placeDot(){
   PD.sw=ir.width;
   var top=ir.bottom,ac=ROOT.querySelector('.acts'),pc=ROOT.querySelector('.hero.hm .pos'),bot=b.top;if(pc&&PORT()){var pr=pc.getBoundingClientRect();if(pr.height&&pr.top>top)bot=Math.min(bot,pr.top)}
   if(ac){var ar=ac.getBoundingClientRect();if(ar.top>=ir.bottom-2)top=Math.max(top,ar.bottom)}
-  var y=(top+bot)/2-hr.top;
-  PD.my=Math.max(8,Math.min(hr.height-8,y));
+  var hero=h.parentNode,hh=hero.getBoundingClientRect(),mt=PORT()?Math.max(0,Math.round(ir.bottom-hh.top-4)):null;
+  var hTop=mt!=null?hh.top+mt:hr.top,hHt=mt!=null?hh.height-mt:hr.height;
+  var y=(top+bot)/2-hTop;
+  PD.mt=mt;PD.my=Math.max(8,Math.min(hHt-8,y));
   apply()}catch(e){}
 }
 
