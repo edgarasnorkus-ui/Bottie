@@ -574,7 +574,7 @@ html .ha-el .ha-sec .ha-elsel{margin-left:auto;margin-right:8px;flex:none;width:
 /* v273 */
 html .ha-li .ha-lt>em,html .ha-li .tdt>em{align-self:flex-start!important;max-width:100%}
 .cv{--card:var(--nmc);--ink:#1F2A44;--muted:#4F5C7D;--line:#8DB4C2;--shc:0 2px 8px rgba(31,42,68,.12),0 1px 2px rgba(31,42,68,.08);--mint:#5FD4B0;--sun:#FFC83D;--pink:#FF6B8B;--accent:#1F8F7A;--onaccent:#fff;--ok:#1F8F7A;--warn:#C98A00;--bad:#E0486C;container:cv/size;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2cqh;position:relative;width:100%;height:min(76vh,700px);color:var(--ink);-webkit-user-select:none;user-select:none;font-family:inherit}
-@media (min-width:900px) and (orientation:landscape){.cv{height:max(430px,calc(100vh - 330px))}}
+@media (min-width:900px) and (orientation:landscape){.cv{height:max(430px,calc(100vh - 215px))}}
 html[data-theme=dark] .cv{--card:var(--nmc);--ink:#F2F6FF;--muted:#B4C1DE;--line:#4A62A3;--shc:0 2px 8px rgba(0,0,0,.28);--accent:#5FD4B0;--onaccent:#14213A;--ok:#5FD4B0;--warn:#FFC83D;--bad:#FF6B8B}
 .cv button{font-family:inherit;min-height:0;font-weight:inherit;color:inherit}
 .cv .cvc{border:0}
@@ -742,9 +742,13 @@ html[data-theme=dark] .cv .hmap .tiles img{filter:brightness(1.3) contrast(1.15)
 .cv .hero.hm .pos small{flex:none;white-space:nowrap}
 }
 
+
+/* v274 car portrait */
+@media (max-width:899px),(orientation:portrait){.cv{height:clamp(400px,calc((100vw - 32px)*1.27),calc(100svh - 235px))}}
+@container cv (max-aspect-ratio:1/1){.cv .hero .nm{font-size:4.5cqh}.cv .hero .odo{font-size:2.2cqh}.cv .si svg{width:4.4cqh;height:4.4cqh}.cv .si .k{font-size:2cqh}.cv .si .v{font-size:3cqh}.cv .abtn{font-size:2.6cqh}.cv .abtn svg{width:3.4cqh;height:3.4cqh}.cv .brow .p,.cv .brow .r{font-size:3.2cqh}.cv .brow .p svg,.cv .brow .r svg{width:3.2cqh;height:3.2cqh}.cv .hero.hm .pos{font-size:2.5cqh;bottom:11.5cqh}.cv .hero.hm .pos svg{width:3cqh;height:3cqh}.cv .carwrap{padding-bottom:2cqh}}
 #v-namai .nm-frame{margin:0;padding:0}
 #v-namai .nm-frame iframe{display:block;width:100%;border:0;background:transparent;height:min(76vh,700px)}
-@media (min-width:900px) and (orientation:landscape){#v-namai .nm-frame iframe{height:max(430px,calc(100vh - 330px))}}
+@media (min-width:900px) and (orientation:landscape){#v-namai .nm-frame iframe{height:max(430px,calc(100vh - 215px))}}
 #v-namai .nm-body:has(.nm-frame){padding:0}
 
 /* Väderflik */
@@ -1508,7 +1512,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 273</div>
+    <div id="verset">Versija 276</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
