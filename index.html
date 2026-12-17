@@ -1086,6 +1086,16 @@ html[data-look="a"] .chip.on{background:var(--accent);color:var(--onaccent)}
 html[data-look="a"] .seg button{border:0}
 html[data-look="a"] .mcell{background:var(--card);border:0;border-radius:16px;box-shadow:var(--ha-sh2,0 3px 10px rgba(31,42,68,.06))}
 html[data-look="a"] .dayrow.past{opacity:.6}
+html[data-look="a"] #cal .dayrow{background:var(--hacard,var(--card))}
+html[data-look="a"] #cal .dayrow.empty{background:transparent}
+html[data-look="a"] #v-cal .cnav,html[data-look="a"] #v-cal .seg{background:var(--hacard,var(--card))}
+html[data-look="a"] #v-cal .seg button.on,html[data-look="a"] #v-cal .seg button.sel{background:color-mix(in srgb,var(--accent) 24%,transparent);color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
+#v-cal{padding-bottom:120px}
+@media (min-width:700px){
+html[data-look="a"] #cal .dayrow:not(.empty){grid-template-columns:128px 1fr;padding:11px 16px;margin-bottom:10px;align-items:center}
+html[data-look="a"] #cal .dayrow:not(.empty) .dhead{flex-direction:column;align-items:flex-start;gap:5px}
+html[data-look="a"] #cal .dayrow.empty{grid-template-columns:230px 1fr;padding:8px 16px;margin-bottom:8px}
+}
 @media (max-width:699px){html[data-look="a"] #cal .dayrow{grid-template-columns:1fr}html[data-look="a"] #cal .dayrow.empty{grid-template-columns:172px 1fr}}
 
 /* Hemsida B/C */
@@ -1527,7 +1537,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 292</div>
+    <div id="verset">Versija 294</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5125,7 +5135,7 @@ function haTitleIcons(root){
     var i=haMk('span','ha-ti');i.style.background=m[1];i.innerHTML=hxSvg(m[0]);b.insertBefore(i,b.firstChild)})
 }
 function icoSvg(p){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ha-pi');s.innerHTML=p;return s}
-function haFitEl(){try{var a=document.querySelectorAll('.ha-el');for(var i=0;i<a.length;i++){var c=a[i],b=c.querySelector('.ha-elbest');if(!b)continue;b.style.display='';if(c.scrollHeight>c.clientHeight+1)b.style.display='none'}}catch(e){}}
+function haFitEl(){try{var a=document.querySelectorAll('.ha-el');for(var i=0;i<a.length;i++){var c=a[i],b=c.querySelector('.ha-elbest'),w=c.querySelector('.ha-curvew');if(!b)continue;b.style.display='';if(w)w.style.minHeight='';var clipped=function(){return b.getBoundingClientRect().bottom>c.getBoundingClientRect().bottom-3};if(clipped()&&w){w.style.minHeight='24px';}if(clipped())b.style.display='none'}}catch(e){}}
 window.addEventListener('resize',function(){setTimeout(haFitEl,150)});
 function renderHomeA(){
   var sk=document.documentElement.getAttribute('data-skin');if(sk==='b')return renderHomeB();if(sk==='c')return renderHomeC();
