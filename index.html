@@ -1189,6 +1189,19 @@ html[data-skin="c"] .ha-elbig,html[data-skin="c"] .ha-carsoc,html[data-skin="c"]
 #v-cal #evnew{grid-column:4;grid-row:1;margin:0;min-height:40px;padding:6px 18px}
 #v-cal #kidchips{grid-column:1/-1;grid-row:2;margin:10px -2px 0}
 #v-cal #cal,#v-cal #mcal,#v-cal #mday{grid-column:1/-1}
+html[data-look="a"] #cal .dayrow:not(.empty){padding:6px 14px;margin-bottom:7px;grid-template-columns:104px 1fr}
+html[data-look="a"] #cal .dayrow:not(.empty) .dhead{gap:2px}
+html[data-look="a"] #cal .dayrow:not(.empty) .dnum{min-width:34px;height:34px;font-size:1.1rem;border-radius:12px}
+html[data-look="a"] #cal .dayrow:not(.empty) .dname{font-size:.78rem}
+html[data-look="a"] #cal .dayrow.empty{padding:5px 14px;margin-bottom:6px}
+html[data-look="a"] #cal .dayrow.empty .dnum{width:30px;min-width:30px;height:30px;font-size:.95rem;border-radius:11px}
+#cal .evs{gap:6px}
+#cal .ev{padding:4px 10px 4px 8px;gap:8px}
+html[data-look="a"] #cal .ev{border-radius:14px}
+#cal .evt{font-size:.92rem;line-height:1.18}
+#cal .ev .meta{font-size:.72rem;line-height:1.2;margin-top:1px}
+#cal .ev .av{width:28px!important;height:28px!important;flex:none}
+#cal .ev .pen{min-height:30px;min-width:30px;font-size:.9rem}
 }
 #v-cal #kidchips .chip .av{width:26px;height:26px;margin-right:6px}
 
@@ -1549,7 +1562,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 295</div>
+    <div id="verset">Versija 296</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
