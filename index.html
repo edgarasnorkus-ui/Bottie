@@ -571,6 +571,8 @@ html .ha-el .ha-sec .ha-elsel{margin-left:auto;margin-right:8px;flex:none;width:
 .ha-elseg{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border-radius:99px;background:rgba(150,170,210,.18)}
 .ha-elseg span{padding:3px 11px;border-radius:99px;font-size:.74rem;font-weight:800;color:var(--muted);cursor:pointer;-webkit-user-select:none;user-select:none}
 .ha-elseg span.on{background:rgba(150,170,210,.34);color:var(--ink)}
+/* v273 */
+html .ha-li .ha-lt>em,html .ha-li .tdt>em{align-self:flex-start!important;max-width:100%}
 .cv{--card:var(--nmc);--ink:#1F2A44;--muted:#4F5C7D;--line:#8DB4C2;--shc:0 2px 8px rgba(31,42,68,.12),0 1px 2px rgba(31,42,68,.08);--mint:#5FD4B0;--sun:#FFC83D;--pink:#FF6B8B;--accent:#1F8F7A;--onaccent:#fff;--ok:#1F8F7A;--warn:#C98A00;--bad:#E0486C;container:cv/size;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2cqh;position:relative;width:100%;height:min(76vh,700px);color:var(--ink);-webkit-user-select:none;user-select:none;font-family:inherit}
 @media (min-width:900px) and (orientation:landscape){.cv{height:max(430px,calc(100vh - 330px))}}
 html[data-theme=dark] .cv{--card:var(--nmc);--ink:#F2F6FF;--muted:#B4C1DE;--line:#4A62A3;--shc:0 2px 8px rgba(0,0,0,.28);--accent:#5FD4B0;--onaccent:#14213A;--ok:#5FD4B0;--warn:#FFC83D;--bad:#FF6B8B}
@@ -1506,7 +1508,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 272</div>
+    <div id="verset">Versija 273</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -1547,7 +1549,7 @@ var notes=[];
 try{notes=JSON.parse(localStorage.getItem('bottie-notes')||'[]')||[]}catch(e){notes=[]}
 function persist(){try{localStorage.setItem('bottie-notes',JSON.stringify(notes))}catch(e){}}
 function save(){persist();if(DIRTY)syncSoon();try{pushSoon(false)}catch(e){}}
-function live(){return notes.filter(function(n){return !n.deleted&&!n.kind})}
+function live(){return notes.filter(function(n){return !n.deleted&&!n.kind&&!n.done})}
 
 var DFULL={pr:'Pirmadienis',an:'Antradienis',tr:'Trečiadienis',kt:'Ketvirtadienis',pn:'Penktadienis',št:'Šeštadienis',sk:'Sekmadienis'};
 function dayFull(x){var k=String(x||'').toLowerCase().replace(/\.$/,'');return DFULL[k]||x}
@@ -4940,7 +4942,7 @@ function renderTodo(){
   var rems=live().map(function(n){return {rem:1,n:n,due:n.due||0,c:n.id||0}}),
       all=todoList(),openT=all.filter(function(n){return !n.done}).map(function(n){return {n:n,c:n.created||0}}),
       open=rems.concat(openT).sort(function(a,b){var ad=a.rem&&a.due?a.due:1e15,bd=b.rem&&b.due?b.due:1e15;return ad-bd||a.c-b.c}),
-      dn=all.filter(function(n){return n.done}).sort(function(a,b){return (b.doneAt||0)-(a.doneAt||0)});
+      dn=all.filter(function(n){return n.done}).concat(notes.filter(function(n){return !n.kind&&!n.deleted&&n.done})).sort(function(a,b){return (b.doneAt||0)-(a.doneAt||0)});
   function cur(n){return notes.filter(function(q){return q.id===n.id})[0]||n}
   var SVG_CK='<svg viewBox="0 0 24 24"><path d="m6.500 12.500 4 4 7-8.500"/></svg>',
       SVG_ED='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.100 2.100 0 0 0-3-3L5 17z"/><path d="m14.500 7.500 3 3"/></svg>',
@@ -4949,10 +4951,10 @@ function renderTodo(){
   function row(o,isDone){
     var n=o.n,r=haMk('div','ha-li tdr'+(isDone?' dn':'')),ck=haMk('button','ha-ib ha-ckb');ck.type='button';ck.setAttribute('aria-label',isDone?'Atšaukti':'Atlikta');ck.innerHTML=SVG_CK;
     ck.onclick=function(){if(r.classList.contains('busy'))return;r.classList.add('busy');
-      if(isDone){r.classList.remove('dn');ck.setAttribute('aria-checked','false');setTimeout(function(){var c=cur(n);c.done=false;c.doneAt=0;touch(c);save();renderTodo()},250);return}
+      if(isDone){r.classList.remove('dn');ck.setAttribute('aria-checked','false');setTimeout(function(){var c=cur(n);c.done=false;c.doneAt=0;touch(c);save();renderTodo();try{renderHome()}catch(e){}},250);return}
       r.classList.add('dn');ck.setAttribute('aria-checked','true');
       setTimeout(function(){r.style.maxHeight=r.offsetHeight+'px';void r.offsetHeight;r.classList.add('out')},650);
-      setTimeout(function(){var c=cur(n);if(o.rem){c.deleted=true;c.ack=true;touch(c);save();try{check()}catch(e){}}else{c.done=true;c.doneAt=Date.now();touch(c);save()}renderTodo();try{renderHome()}catch(e){}},1100)};
+      setTimeout(function(){var c=cur(n);if(o.rem){c.done=true;c.doneAt=Date.now();c.ack=true;touch(c);save();try{check()}catch(e){}}else{c.done=true;c.doneAt=Date.now();touch(c);save()}renderTodo();try{renderHome()}catch(e){}},1100)};
     r.appendChild(haLead(o.rem?'rem':'todo'));
     var tx=haMk('div','tdt');tx.appendChild(haMk('em',null,n.text));
     if(o.rem&&n.due){var sm=haMk('small');sm.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500"/></svg>';sm.appendChild(document.createTextNode(fmt(n.due)));tx.appendChild(sm)}
@@ -4969,7 +4971,7 @@ function renderTodo(){
   if(dn.length){var cl=haMk('button','tdclr','Išvalyti');cl.type='button';
     cl.onclick=function(){dn.forEach(function(n){var c=cur(n);c.deleted=true;touch(c)});save();renderTodo()};
     var c2=haMk('div','ha-card tdc tddn');c2.appendChild(sec('Atlikta',dn.length,cl));
-    dn.slice(0,30).forEach(function(n){c2.appendChild(row({n:n},true))});v.appendChild(c2)}
+    dn.slice(0,30).forEach(function(n){c2.appendChild(row({n:n,rem:!n.kind},true))});v.appendChild(c2)}
   try{haTitleIcons(v)}catch(e){}
   if(hadF){var i3=v.querySelector('.tdadd .inp');if(i3){i3.focus();try{i3.setSelectionRange(99999,99999)}catch(e){}}}
 }
@@ -5324,7 +5326,7 @@ function renderHomeA(){
     if(!items.length)b.appendChild(haMk('div','ha-sub',empty));
     items.forEach(function(it){var o=typeof it==='string'?{t:it}:it,r=haMk('div','ha-li');
       var ck=null;if(o.n||o.nt){r.appendChild(haLead(o.nt?'rem':'todo'));ck=haMk('button','ha-ib ha-ckb');ck.type='button';ck.setAttribute('aria-label','Atlikta');ck.innerHTML='<svg viewBox="0 0 24 24"><path d="m6.500 12.500 4 4 7-8.500"/></svg>';
-        ck.onclick=function(e){e.stopPropagation();if(r.classList.contains('dn'))return;window.__haAnim=Date.now()+2000;r.classList.add('dn');ck.setAttribute('aria-checked','true');setTimeout(function(){r.style.maxHeight=r.offsetHeight+'px';void r.offsetHeight;r.classList.add('out')},950);setTimeout(function(){window.__haAnim=0;var src=o.n||o.nt,cn=notes.filter(function(q){return q.id===src.id})[0]||src;if(o.nt){cn.deleted=true;cn.ack=true}else{cn.done=true;cn.doneAt=Date.now()}try{touch(cn);save();if(o.nt)check()}catch(x){}try{renderHome()}catch(x){}try{renderTodo()}catch(x){}},1400)}}
+        ck.onclick=function(e){e.stopPropagation();if(r.classList.contains('dn'))return;window.__haAnim=Date.now()+2000;r.classList.add('dn');ck.setAttribute('aria-checked','true');setTimeout(function(){r.style.maxHeight=r.offsetHeight+'px';void r.offsetHeight;r.classList.add('out')},950);setTimeout(function(){window.__haAnim=0;var src=o.n||o.nt,cn=notes.filter(function(q){return q.id===src.id})[0]||src;if(o.nt){cn.done=true;cn.doneAt=Date.now();cn.ack=true}else{cn.done=true;cn.doneAt=Date.now()}try{touch(cn);save();if(o.nt)check()}catch(x){}try{renderHome()}catch(x){}try{renderTodo()}catch(x){}},1400)}}
       else r.appendChild(haMk('i'));
       var em=haMk('em');em.appendChild(document.createTextNode(o.t));
       if(o.d){var lw=haMk('div','ha-lt');lw.appendChild(em);var sm=haMk('small','ha-dt2');sm.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500"/></svg>';sm.appendChild(document.createTextNode(o.d));lw.appendChild(sm);r.appendChild(lw)}else r.appendChild(em);
@@ -6568,7 +6570,7 @@ function pushDiag(){
 function pushWanted(){
   var out=[],now=Date.now(),lim=now+28*864e5;
   notes.forEach(function(n){
-    if(n.deleted||n.kind)return;
+    if(n.deleted||n.kind||n.done)return;
     if(n.due&&n.need&&!n.ack&&n.due>now+30000&&n.due<lim){
       [0,10,30].forEach(function(m){out.push({k:'n:'+n.id+':'+n.due+':'+m,at:n.due+m*60000,t:'Bottie primena',b:(m?'⏰ ':'')+String(n.text||'').slice(0,120)})});
     }
