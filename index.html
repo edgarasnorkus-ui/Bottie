@@ -567,7 +567,7 @@ html .ha-el .ha-elbig{font-size:1.5rem}html .ha-el .ha-elu{font-size:.8rem}
 html .ha-el .ha-curvew{min-height:112px}
 @media (min-width:900px){html .ha-el .ha-curvew{min-height:170px}html .ha-el .ha-elbig{font-size:1.6rem}}
 .ha-elrow{align-items:center}
-html .ha-el .ha-elrow .ha-elsel{margin-left:auto;margin-right:0;flex:none}.ha-elpill{align-self:flex-start;margin:2px 0 4px;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(95,212,176,.18);color:var(--ink);display:inline-flex;align-items:center;gap:6px}.ha-elpill i{width:8px;height:8px;border-radius:50%;display:inline-block}
+html .ha-el .ha-sec .ha-elsel{margin-left:auto;margin-right:8px;flex:none;width:auto;min-height:0;padding-top:4px;padding-bottom:4px;font-size:.82rem}.ha-elpill{align-self:flex-start;margin:2px 0 4px;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(95,212,176,.18);color:var(--ink);display:inline-flex;align-items:center;gap:6px}.ha-elpill i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .ha-elseg{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border-radius:99px;background:rgba(150,170,210,.18)}
 .ha-elseg span{padding:3px 11px;border-radius:99px;font-size:.74rem;font-weight:800;color:var(--muted);cursor:pointer;-webkit-user-select:none;user-select:none}
 .ha-elseg span.on{background:rgba(150,170,210,.34);color:var(--ink)}
@@ -1506,7 +1506,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 271</div>
+    <div id="verset">Versija 272</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5170,7 +5170,7 @@ function renderHomeA(){
     if(can2){var rs=document.createElement('select');rs.className='calf ha-elsel';rs.setAttribute('aria-label','Laikotarpis');
       [['1','1 para'],['2','2 paros']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];rs.appendChild(op)});try{rs.value=localStorage.getItem('bottie-dprange')==='2'?'2':'1'}catch(e){}
       ['click','pointerdown','touchstart'].forEach(function(t){rs.addEventListener(t,function(e){e.stopPropagation();scT=Date.now()})});
-      rs.onchange=function(){try{localStorage.setItem('bottie-dprange',rs.value)}catch(x){}renderHomeA()};row.appendChild(rs)}
+      rs.onchange=function(){try{localStorage.setItem('bottie-dprange',rs.value)}catch(x){}renderHomeA()};es.appendChild(rs)}
     es.appendChild(pill);ec.appendChild(row);
     var all=m2?today.concat(tmr):today;
     if(all.length>3){
