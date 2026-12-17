@@ -566,7 +566,7 @@ html[data-look="a"] #evform .row{margin-bottom:10px}
 html .ha-el .ha-elbig{font-size:1.5rem}html .ha-el .ha-elu{font-size:.8rem}
 html .ha-el .ha-curvew{min-height:112px}
 @media (min-width:900px){html .ha-el .ha-curvew{min-height:170px}html .ha-el .ha-elbig{font-size:1.6rem}}
-@media (min-width:900px){html[data-look="a"] #v-home .ha-el .ha-elbig{font-size:1.5rem}}
+@media (min-width:900px){html[data-look="a"] #v-home .ha-el .ha-elbig{font-size:1.15rem}html[data-look="a"] #v-home .ha-el .ha-elbest{margin-top:0;padding-top:1px}html[data-look="a"] #v-home .ha-el .ha-elax{margin-top:2px}}
 .ha-elrow{align-items:center}
 html .ha-el .ha-sec .ha-elsel{margin-left:auto;margin-right:8px;flex:none;width:auto;min-height:0;padding-top:4px;padding-bottom:4px;font-size:.82rem}.ha-elpill{align-self:flex-start;margin:2px 0 4px;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(95,212,176,.18);color:var(--ink);display:inline-flex;align-items:center;gap:6px}.ha-elpill i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .ha-elseg{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border-radius:99px;background:rgba(150,170,210,.18)}
@@ -1527,7 +1527,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 289</div>
+    <div id="verset">Versija 292</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5125,6 +5125,8 @@ function haTitleIcons(root){
     var i=haMk('span','ha-ti');i.style.background=m[1];i.innerHTML=hxSvg(m[0]);b.insertBefore(i,b.firstChild)})
 }
 function icoSvg(p){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ha-pi');s.innerHTML=p;return s}
+function haFitEl(){try{var a=document.querySelectorAll('.ha-el');for(var i=0;i<a.length;i++){var c=a[i],b=c.querySelector('.ha-elbest');if(!b)continue;b.style.display='';if(c.scrollHeight>c.clientHeight+1)b.style.display='none'}}catch(e){}}
+window.addEventListener('resize',function(){setTimeout(haFitEl,150)});
 function renderHomeA(){
   var sk=document.documentElement.getAttribute('data-skin');if(sk==='b')return renderHomeB();if(sk==='c')return renderHomeC();
   var H=$('v-home'),oev=H.querySelector('.ha-evs'),keepTop=oev?oev.scrollTop:(window.__evTop||0),h=document.createElement('div');
@@ -5248,7 +5250,7 @@ function renderHomeA(){
         if(best!=null){var t0=new Date(fut[bi].startsAt),t1=new Date(t0.getTime()+3*36e5),hh=function(t){return String(t.getHours()).padStart(2,'0')};
           ec.appendChild(haMk('div','ha-elbest','Pigiausias 3 val. langas '+hh(t0)+'–'+hh(t1)+' · vid. '+ore(best/n)+' öre'))}}catch(e){}
     }
-    h.appendChild(ec);
+    h.appendChild(ec);setTimeout(haFitEl,0);setTimeout(haFitEl,600);
   })();
   try{var kk0=kidsList();if(kk0.length){
     var tc2=haMk('button','ha-card ha-tk');tc2.type='button';tc2.onclick=function(){setView('tasks')};
