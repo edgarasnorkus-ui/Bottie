@@ -695,7 +695,7 @@ html[data-theme=dark] .cv .hmap .tiles img{filter:brightness(1.3) contrast(1.15)
 .cv .brow .r{font-size:3cqh;font-weight:800;min-width:9.5cqw;text-align:right;display:flex;align-items:center;gap:.6cqw;justify-content:flex-end;white-space:nowrap}
 .cv .brow .r svg{width:2.9cqh;height:2.9cqh;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cv .track{flex:1;position:relative;height:1.5cqh;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:visible}
-.cv .track .f{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--bad),var(--warn) 45%,var(--ok))}
+.cv .track .f{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#4FB4F2,#8FD8FF)}
 .cv .track .f.chg{animation:cv_cglow 2.4s ease-in-out infinite}
 .cv .track{touch-action:none;cursor:ew-resize}
 .cv .track::after{content:'';position:absolute;left:-1cqw;right:-1cqw;top:-2.4cqh;bottom:-2.4cqh}
@@ -1516,7 +1516,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 285</div>
+    <div id="verset">Versija 287</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4785,8 +4785,8 @@ function wireCar(c,tl){
     if(a==='lck'&&tl){var un=!!tl.ok;
       if(un&&!confirm('Atrakinti automobilį?'))return;
       sendCmd(un?'unlock':'lock',null,un?'Automobilis atrakintas':'Automobilis užrakintas').then(function(ok){if(ok){tl.ok=!un;buildCar()}})}});
-  var t=document.getElementById('trk');if(!t||c.limit==null)return;
-  var lim=t.querySelector('.lim'),lv=document.getElementById('limv'),drag=false,val=c.limit,off=0,raf=0,pos=c.limit,rc=null;
+  var t=ROOT.querySelector('#trk');if(!t||c.limit==null)return;
+  var lim=t.querySelector('.lim'),lv=ROOT.querySelector('#limv'),drag=false,val=c.limit,off=0,raf=0,pos=c.limit,rc=null;
   ['touchstart','touchmove','touchend'].forEach(function(n){t.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
   function paint(){raf=0;lim.style.left='calc('+pos+'% - .2cqh)';if(lv)lv.textContent=val}
   function move(e){var p=(e.clientX-off-rc.left)/rc.width*100;pos=Math.max(50,Math.min(100,p));val=Math.round(pos);if(!raf)raf=requestAnimationFrame(paint)}
