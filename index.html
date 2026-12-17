@@ -1178,6 +1178,18 @@ html[data-skin="c"] .ha-elbig,html[data-skin="c"] .ha-carsoc,html[data-skin="c"]
 #v-cal #kidchips::-webkit-scrollbar{display:none}
 #v-cal #kidchips .chip{flex:0 0 auto;min-height:36px;padding:3px 12px 3px 4px;font-size:.92rem;white-space:nowrap;display:inline-flex;align-items:center}
 #v-cal #kidchips .chip:first-child{padding-left:14px}
+@media (min-width:700px){
+#v-cal.on{display:grid;grid-template-columns:auto auto 1fr auto;column-gap:12px;align-items:center;align-content:start}
+#v-cal .cbar{display:contents}
+#v-cal .cnav{grid-column:1;grid-row:1;margin:0}
+#v-cal .cnav button{min-height:38px}
+#v-cal #calmode{grid-column:2;grid-row:1;width:250px;margin:0}
+#v-cal #calmode button{min-height:36px;padding:4px 10px}
+#v-cal #wtitle{grid-column:3;grid-row:1;margin:0 0 0 6px;font-size:.95rem;font-weight:800;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#v-cal #evnew{grid-column:4;grid-row:1;margin:0;min-height:40px;padding:6px 18px}
+#v-cal #kidchips{grid-column:1/-1;grid-row:2;margin:10px -2px 0}
+#v-cal #cal,#v-cal #mcal,#v-cal #mday{grid-column:1/-1}
+}
 #v-cal #kidchips .chip .av{width:26px;height:26px;margin-right:6px}
 
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -1537,7 +1549,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 294</div>
+    <div id="verset">Versija 295</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
