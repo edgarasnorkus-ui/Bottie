@@ -1225,12 +1225,19 @@ html[data-look="a"] #cal .ev{border-radius:14px}
 .dayrow.empty{padding:6px 10px;align-items:center;justify-items:start}
 .dayrow.empty .dnum{font-size:1.2rem}
 @media (max-width:699px){.dayrow{grid-template-columns:1fr;gap:6px}.dhead{display:flex;align-items:baseline;gap:10px}.dayrow.empty{grid-template-columns:150px 1fr;gap:8px}}
-.pxc{padding:16px 16px 14px}
+.pxc{padding:16px 16px 26px}
+.pxsw{position:relative;display:inline-flex;margin-top:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:99px;padding:3px}
+.pxsw i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:color-mix(in srgb,var(--accent) 24%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent);border-radius:99px;transition:transform .22s cubic-bezier(.3,.7,.2,1)}
+.pxsw.r i{transform:translateX(100%)}
+.pxsw button{position:relative;z-index:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;padding:5px 14px;min-height:0;min-width:74px;border-radius:99px;box-shadow:none;transition:color .2s}
+.pxsw button.on{color:var(--ink)}
+@keyframes pxgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pxan .pxbar{transform-box:fill-box;transform-origin:50% 100%;animation:pxgrow .55s cubic-bezier(.2,.8,.2,1) both}
+
 @media (min-width:700px){.pxc{max-width:540px}}
 .pxh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pxl{font-size:.9rem;color:var(--muted)}
 .pxp{font-size:.8rem;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:2px 11px;white-space:nowrap}
-.pxc .seg{margin-top:10px}
 .pxg{max-width:360px;margin:4px auto 0}
 .pxg svg,.pxb svg{display:block;width:100%;height:auto}
 .pxa{margin:8px 0 12px}
@@ -1577,7 +1584,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 297</div>
+    <div id="verset">Versija 298</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3201,7 +3208,7 @@ function setView(v){
   document.body.classList.toggle('disp',v==='disp');wake(v==='disp');
   if(v!=='notes')closeSheet();
   if(v==='home')renderHome();
-  if(v==='price'){renderPrice();if(getTok())loadPrice()}
+  if(v==='price'){PXANIM=1;renderPrice();if(getTok())loadPrice()}
   if(v==='cal'){renderCal();loadSchool(false)}
   if(v==='budget'){renderBudget();loadBudget(false)}
   if(v==='tasks')renderChores();
@@ -3428,7 +3435,9 @@ function priceChart(list,curStart,wide){
   show(ci>=0?ci:arr.indexOf(mn));
   return wrap;
 }
+var PXANIM=0;
 function renderPrice(){
+  var anim=PXANIM&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);PXANIM=0;
   var b=$('pbody');b.innerHTML='';
   $('ptok').placeholder=getTok()?'Raktas išsaugotas. Įklijuok naują, kad pakeistum.':'Įklijuok savo raktą';
   var c=document.createElement('div');c.className='card pxc';b.appendChild(c);
@@ -3442,10 +3451,11 @@ function renderPrice(){
   if(isT&&LV[cs.level]){var pl=document.createElement('span');pl.className='pxp';pl.textContent=LV[cs.level];head.appendChild(pl)}
   c.appendChild(head);
   if(tm.length){
-    var seg=document.createElement('div');seg.className='seg';
+    var seg=document.createElement('div');seg.className='pxsw'+(isT?'':' r');
+    var th=document.createElement('i');seg.appendChild(th);
     [['today','Šiandien'],['tomorrow','Rytoj']].forEach(function(p){
       var bt=document.createElement('button');bt.type='button';bt.textContent=p[1];if(PDAY===p[0])bt.className='on';
-      bt.onclick=function(){PDAY=p[0];renderPrice()};seg.appendChild(bt);
+      bt.onclick=function(){if(PDAY===p[0])return;PDAY=p[0];seg.classList.toggle('r',p[0]==='tomorrow');PXANIM=1;setTimeout(renderPrice,230)};seg.appendChild(bt);
     });
     c.appendChild(seg);
   }
@@ -3465,8 +3475,8 @@ function renderPrice(){
   var p0=pt(0,R),p1=pt(1,R),fq=Math.max(0,Math.min(1,(cur-mn)/rng)),q2=pt(fq,R);
   g+='<path d="M'+p0[0]+' '+p0[1]+' A'+R+' '+R+' 0 0 1 '+p1[0]+' '+p1[1]+'" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/>';
   for(var t=0;t<=20;t++){var f=t/20,o=pt(f,R+7),n2=pt(f,R+(t%5==0?15:11));g+='<line x1="'+o[0].toFixed(1)+'" y1="'+o[1].toFixed(1)+'" x2="'+n2[0].toFixed(1)+'" y2="'+n2[1].toFixed(1)+'" stroke="var(--ink)" stroke-opacity="'+(t%5==0?.5:.28)+'" stroke-width="'+(t%5==0?1:.6)+'"/>'}
-  g+='<circle cx="'+q2[0].toFixed(1)+'" cy="'+q2[1].toFixed(1)+'" r="7" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>';
-  g+='<text x="'+cx+'" y="'+(cy-22)+'" text-anchor="middle" style="font-size:44px;font-weight:700;fill:var(--ink)">'+cur+'</text>';
+  g+='<circle id="pxdot" cx="'+q2[0].toFixed(1)+'" cy="'+q2[1].toFixed(1)+'" r="7" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>';
+  g+='<text x="'+cx+'" y="'+(cy-22)+'" text-anchor="middle" id="pxnum" style="font-size:44px;font-weight:700;fill:var(--ink)">'+cur+'</text>';
   g+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" style="font-size:12px;fill:var(--muted)">öre/kWh'+(isT?'':' · vidurkis')+'</text>';
   g+='<text x="'+p0[0]+'" y="'+(cy+20)+'" text-anchor="middle" style="font-size:11px;fill:var(--muted)">'+mn+'</text><text x="'+p1[0]+'" y="'+(cy+20)+'" text-anchor="middle" style="font-size:11px;fill:var(--muted)">'+mx+'</text>';
   var gw=document.createElement('div');gw.className='pxg';gw.innerHTML='<svg viewBox="0 0 348 140" role="img" aria-label="Kaina tarp paros mažiausios ir didžiausios">'+g+'</svg>';c.appendChild(gw);
@@ -3476,7 +3486,7 @@ function renderPrice(){
   ad.appendChild(at);ad.appendChild(as);c.appendChild(ad);
   var nc=Math.max(1,Math.round(per*4)),thr=vals.slice().sort(function(x,y){return x-y})[nc-1],bw=348/N,gp=N>30?.5:2,h='';
   for(var j=0;j<N;j++){var ch=vals[j]<=thr,bh=10+34*(vals[j]-mn)/rng;
-    h+='<rect x="'+(j*bw).toFixed(2)+'" y="'+(46-bh).toFixed(1)+'" width="'+Math.max(1,bw-gp).toFixed(2)+'" height="'+bh.toFixed(1)+'" rx="1.5" fill="'+(ch?'var(--accent)':'var(--ink)')+'" opacity="'+(ch?1:(j<ci?.22:.4))+'"/>'}
+    h+='<rect class="pxbar" style="animation-delay:'+(j*18)+'ms" x="'+(j*bw).toFixed(2)+'" y="'+(46-bh).toFixed(1)+'" width="'+Math.max(1,bw-gp).toFixed(2)+'" height="'+bh.toFixed(1)+'" rx="1.5" fill="'+(ch?'var(--accent)':'var(--ink)')+'" opacity="'+(ch?1:(j<ci?.22:.4))+'"/>'}
   if(ci>=0){var mx2=ci*bw+bw/2;h+='<line x1="'+mx2.toFixed(1)+'" x2="'+mx2.toFixed(1)+'" y1="49" y2="55" stroke="var(--ink)" stroke-width="1.6"/>'}
   [0,6,12,18].forEach(function(hh){h+='<text x="'+(hh*per*bw+(hh?bw*per/2*0:0)).toFixed(1)+'" y="68" text-anchor="'+(hh?'middle':'start')+'" style="font-size:11px;fill:var(--muted)">'+(hh<10?'0'+hh:hh)+'</text>'});
   var bd=document.createElement('div');bd.className='pxb';bd.innerHTML='<svg viewBox="0 0 348 72" width="100%" role="img" aria-label="Paros kainos pagal valandą">'+h+'</svg>';c.appendChild(bd);
@@ -3484,9 +3494,12 @@ function renderPrice(){
   [['Pigiausia',mn+' öre · '+t2(list[imn].startsAt)],['Vidurkis',Math.round(avg)+' öre'],['Brangiausia',mx+' öre · '+t2(list[imx].startsAt)]].forEach(function(r){
     var d=document.createElement('div');var a1=document.createElement('span');a1.textContent=r[0];var a2=document.createElement('span');a2.textContent=r[1];d.appendChild(a1);d.appendChild(a2);st.appendChild(d)});
   c.appendChild(st);
-  var nt=document.createElement('div');nt.className='meta';nt.style.marginTop='12px';
+  var nt=document.createElement('div');nt.className='meta';nt.style.marginTop='16px';
   nt.textContent='Atnaujinta '+new Date(PRICE.at).toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'})+'. Su mokesčiais ir PVM pagal Tibber'+(EX()?' + '+Math.round(EX()*100)+' öre papildomo mokesčio.':'. Tinklo mokestis paprastai neįtrauktas.');
   c.appendChild(nt);
+  if(anim){c.classList.add('pxan');var dot=$('pxdot'),num=$('pxnum'),t0=null,D=800;
+    function stp(ts){if(!dot||!dot.isConnected)return;if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-p,3),ff=fq*e,pp=pt(ff,R);dot.setAttribute('cx',pp[0].toFixed(1));dot.setAttribute('cy',pp[1].toFixed(1));num.textContent=Math.round(mn+(cur-mn)*e);if(p<1)requestAnimationFrame(stp);else num.textContent=cur}
+    dot.setAttribute('cx',p0[0]);dot.setAttribute('cy',p0[1]);num.textContent=mn;requestAnimationFrame(stp)}
 }
 $('psave').onclick=function(){
   var v=$('ptok').value.trim();
