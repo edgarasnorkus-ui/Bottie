@@ -1591,7 +1591,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 299</div>
+    <div id="verset">Versija 300</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3443,32 +3443,35 @@ function priceChart(list,curStart,wide){
   return wrap;
 }
 var PXANIM=0,PXBUSY=0,PXT=null,PMON=null,MNL=['sausis','vasaris','kovas','balandis','gegužė','birželis','liepa','rugpjūtis','rugsėjis','spalis','lapkritis','gruodis'];
-try{PMON=JSON.parse(localStorage.getItem('bottie-pmon')||'null')}catch(e){}
+try{PMON=JSON.parse(localStorage.getItem('bottie-pmon2')||'null')}catch(e){}
 function loadMonth(){
   var tok=getTok();if(!tok||tok.indexOf('https://')===0)return;
   if(PMON&&Date.now()-PMON.at<3600000)return;
   fetch('https://api.tibber.com/v1-beta/gql',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
-    body:JSON.stringify({query:'{viewer{homes{consumption(resolution:MONTHLY,last:2){nodes{from to consumption cost currency}}}}}'})})
+    body:JSON.stringify({query:'{viewer{homes{consumption(resolution:DAILY,last:70){nodes{from to consumption cost currency}}}}}'})})
   .then(function(r){return r.json()}).then(function(j){
     var hs=(j&&j.data&&j.data.viewer&&j.data.viewer.homes)||[],nd=null;
     for(var i=0;i<hs.length;i++){var n=hs[i].consumption&&hs[i].consumption.nodes;if(n&&n.length){nd=n;break}}
     if(!nd)return;PMON={at:Date.now(),nodes:nd};
-    try{localStorage.setItem('bottie-pmon',JSON.stringify(PMON))}catch(e){}
+    try{localStorage.setItem('bottie-pmon2',JSON.stringify(PMON))}catch(e){}
     if($('v-price').classList.contains('on'))renderPrice();
   }).catch(function(){});
 }
 function pxMonth(){
   if(!PMON||!PMON.nodes||!PMON.nodes.length)return null;
-  var nd=PMON.nodes.slice().sort(function(a,b){return new Date(a.from)-new Date(b.from)}),cu=nd[nd.length-1],pv=nd.length>1?nd[nd.length-2]:null;
-  function cc(n){return Math.round((n.cost||0)+(n.consumption||0)*EX())}
+  var nw=new Date(),cm=nw.getFullYear()*12+nw.getMonth(),agg={},cur0='kr',last=null;
+  PMON.nodes.forEach(function(n){var d=new Date(n.from),k=d.getFullYear()*12+d.getMonth();
+    var o=agg[k]||(agg[k]={kwh:0,cost:0,mo:d.getMonth(),last:0});o.kwh+=(n.consumption||0);o.cost+=(n.cost||0);if(d>o.last)o.last=d;
+    if(n.currency&&n.currency!=='SEK')cur0=n.currency});
+  function cc(o){return Math.round(o.cost+o.kwh*EX())}
   function fm(x){return Math.round(x).toLocaleString('lt-LT')}
-  var cur=(cu.currency==='SEK'||!cu.currency)?'kr':cu.currency;
+  var cu=agg[cm],pv=agg[cm-1];
   var d=document.createElement('div');d.className='pxm';
-  var h=document.createElement('h4');h.textContent='Šis mėnuo · '+MNL[new Date(cu.from).getMonth()];d.appendChild(h);
+  var h=document.createElement('h4');h.textContent='Šis mėnuo · '+MNL[nw.getMonth()]+(cu?' · iki '+cu.last.getDate()+' d.':'');d.appendChild(h);
   var g=document.createElement('div');g.className='pxmg';
-  [[fm(cu.consumption||0)+' kWh','Suvartota'],[fm(cc(cu))+' '+cur,'Kaina']].forEach(function(r){var x=document.createElement('div');var b=document.createElement('b');b.textContent=r[0];var sp=document.createElement('span');sp.textContent=r[1];x.appendChild(b);x.appendChild(sp);g.appendChild(x)});
+  [[cu?fm(cu.kwh)+' kWh':'–','Suvartota'],[cu?fm(cc(cu))+' '+cur0:'–','Kaina']].forEach(function(r){var x=document.createElement('div');var b=document.createElement('b');b.textContent=r[0];var sp=document.createElement('span');sp.textContent=r[1];x.appendChild(b);x.appendChild(sp);g.appendChild(x)});
   d.appendChild(g);
-  if(pv){var p=document.createElement('div');p.className='pxmp';p.textContent='Praėjęs mėnuo ('+MNL[new Date(pv.from).getMonth()]+'): '+fm(pv.consumption||0)+' kWh · '+fm(cc(pv))+' '+cur;d.appendChild(p)}
+  if(pv){var p=document.createElement('div');p.className='pxmp';p.textContent='Praėjęs mėnuo ('+MNL[pv.mo]+'): '+fm(pv.kwh)+' kWh · '+fm(cc(pv))+' '+cur0;d.appendChild(p)}
   return d;
 }
 function renderPrice(){
