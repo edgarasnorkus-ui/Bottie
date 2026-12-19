@@ -1595,7 +1595,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 304</div>
+    <div id="verset">Versija 305</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3447,17 +3447,17 @@ function priceChart(list,curStart,wide){
   return wrap;
 }
 var PXANIM=0,PXBUSY=0,PXT=null,PMON=null,MNL=['sausis','vasaris','kovas','balandis','gegužė','birželis','liepa','rugpjūtis','rugsėjis','spalis','lapkritis','gruodis'];
-try{PMON=JSON.parse(localStorage.getItem('bottie-pmon3')||'null')}catch(e){}
+try{PMON=JSON.parse(localStorage.getItem('bottie-pmon4')||'null')}catch(e){}
 function loadMonth(){
   var tok=getTok();if(!tok||tok.indexOf('https://')===0)return;
   if(PMON&&Date.now()-PMON.at<3600000)return;
   fetch('https://api.tibber.com/v1-beta/gql',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
-    body:JSON.stringify({query:'{viewer{homes{consumption(resolution:DAILY,last:400){nodes{from to consumption cost currency}}}}}'})})
+    body:JSON.stringify({query:'{viewer{homes{consumption(resolution:DAILY,last:400){nodes{from to consumption cost currency}} m:consumption(resolution:MONTHLY,last:36){nodes{from to consumption cost currency}}}}}'})})
   .then(function(r){return r.json()}).then(function(j){
-    var hs=(j&&j.data&&j.data.viewer&&j.data.viewer.homes)||[],nd=null;
-    for(var i=0;i<hs.length;i++){var n=hs[i].consumption&&hs[i].consumption.nodes;if(n&&n.length){nd=n;break}}
-    if(!nd)return;PMON={at:Date.now(),nodes:nd};
-    try{localStorage.setItem('bottie-pmon3',JSON.stringify(PMON))}catch(e){}
+    var hs=(j&&j.data&&j.data.viewer&&j.data.viewer.homes)||[],nd=null,mn=[];
+    for(var i=0;i<hs.length;i++){var n=hs[i].consumption&&hs[i].consumption.nodes;if(n&&n.length){nd=n;mn=(hs[i].m&&hs[i].m.nodes)||[];break}}
+    if(!nd)return;PMON={at:Date.now(),nodes:nd,mnodes:mn};
+    try{localStorage.setItem('bottie-pmon4',JSON.stringify(PMON))}catch(e){}
     if($('v-price').classList.contains('on'))renderPrice();
   }).catch(function(){});
 }
@@ -3466,8 +3466,9 @@ function pxMonth(){
   if(!PMON||!PMON.nodes||!PMON.nodes.length)return null;
   var nw=new Date(),cm=nw.getFullYear()*12+nw.getMonth(),agg={},cur0='kr',oldest=cm;
   PMON.nodes.forEach(function(n){var d=new Date(n.from),k=d.getFullYear()*12+d.getMonth();
-    var o=agg[k]||(agg[k]={kwh:0,cost:0,last:0});o.kwh+=(n.consumption||0);o.cost+=(n.cost||0);if(d>o.last)o.last=d;
+    var o=agg[k]||(agg[k]={kwh:0,cost:0,last:0,days:0});o.kwh+=(n.consumption||0);o.cost+=(n.cost||0);if(n.consumption!=null)o.days++;if(d>o.last)o.last=d;
     if(k<oldest)oldest=k;if(n.currency&&n.currency!=='SEK')cur0=n.currency});
+  (PMON.mnodes||[]).forEach(function(n){if(n.consumption==null)return;var d=new Date(n.from),k=d.getFullYear()*12+d.getMonth();if(k>=cm)return;var o=agg[k];if(o){if(n.consumption>o.kwh){o.kwh=n.consumption;o.cost=n.cost||o.cost}}else{agg[k]={kwh:n.consumption,cost:n.cost||0,last:d,days:0};if(k<oldest)oldest=k}});
   function fm(x){return Math.round(x).toLocaleString('lt-LT')}
   if(PXMO>0)PXMO=0;if(cm+PXMO<oldest)PXMO=oldest-cm;
   var d=document.createElement('div');d.className='pxm';
@@ -3479,7 +3480,7 @@ function pxMonth(){
   var g=document.createElement('div');g.className='pxmg';d.appendChild(g);
   function fill(){
     var k=cm+PXMO,o=agg[k],dt=new Date(Math.floor(k/12),k%12,1);
-    lb.textContent=MNL[dt.getMonth()]+' '+dt.getFullYear()+(PXMO===0&&o?' · iki '+o.last.getDate()+' d.':'');
+    lb.textContent=MNL[dt.getMonth()]+' '+dt.getFullYear()+(PXMO===0&&o?' · iki '+o.last.getDate()+' d.':'')+(PXMO<0&&o&&o.days&&o.days<new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()?' · '+o.days+'/'+new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()+' d.':'');
     g.innerHTML='';
     [[o?fm(o.kwh)+' kWh':'–','Suvartota'],[o?fm(o.cost)+' '+cur0:'–','Kaina']].forEach(function(r){var x=document.createElement('div');var b=document.createElement('b');b.textContent=r[0];var sp=document.createElement('span');sp.textContent=r[1];x.appendChild(b);x.appendChild(sp);g.appendChild(x)});
     bl.disabled=k<=oldest;br.disabled=PXMO>=0;
