@@ -1595,7 +1595,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 305</div>
+    <div id="verset">Versija 306</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3480,7 +3480,7 @@ function pxMonth(){
   var g=document.createElement('div');g.className='pxmg';d.appendChild(g);
   function fill(){
     var k=cm+PXMO,o=agg[k],dt=new Date(Math.floor(k/12),k%12,1);
-    lb.textContent=MNL[dt.getMonth()]+' '+dt.getFullYear()+(PXMO===0&&o?' · iki '+o.last.getDate()+' d.':'')+(PXMO<0&&o&&o.days&&o.days<new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()?' · '+o.days+'/'+new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()+' d.':'');
+    lb.textContent=MNL[dt.getMonth()]+' '+dt.getFullYear()+(PXMO===0&&o?' · iki '+o.last.getDate()+' d.':'');
     g.innerHTML='';
     [[o?fm(o.kwh)+' kWh':'–','Suvartota'],[o?fm(o.cost)+' '+cur0:'–','Kaina']].forEach(function(r){var x=document.createElement('div');var b=document.createElement('b');b.textContent=r[0];var sp=document.createElement('span');sp.textContent=r[1];x.appendChild(b);x.appendChild(sp);g.appendChild(x)});
     bl.disabled=k<=oldest;br.disabled=PXMO>=0;
