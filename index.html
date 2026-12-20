@@ -499,6 +499,7 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 #v-namai .nm-vr input::-webkit-slider-thumb,#nmfull .nm-vr input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--card);border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.2)}
 #v-namai .nm-vr input::-moz-range-thumb,#nmfull .nm-vr input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
 #v-namai .nm-mh{margin-top:12px}
+#v-namai .mp-rooms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#v-namai .mp-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:7px;vertical-align:middle}
 #v-namai .mp-c+.mp-c{margin-top:18px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 #v-namai .mp-h{display:flex;gap:14px;align-items:center}
 #v-namai .nm-cv,#nmfull .nf-cv{flex:none;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--accent)}
@@ -1665,7 +1666,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 310</div>
+    <div id="verset">Versija 311</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5151,14 +5152,15 @@ function renderNamai(auto){
   // grotuvas
   if(media.length){var c4=card('Grotuvas',mPl?'Groja '+mPl:'');
     NMTICKS=[];
-    media.forEach(function(m){c4.appendChild(nmCardB(m,NMTICKS))});
+    var tg0=nmTarget(media)||media[0],rms=media.filter(function(x){return x.e});
+    if(rms.length>1){var rc=haMk('div','mp-rooms');rms.forEach(function(x){var b=haMk('button','nm-fc'+(x.e===tg0.e?' on':''));b.type='button';b.appendChild(document.createTextNode(x.n||x.e));if(x.st==='playing')b.appendChild(haMk('i','mp-dot'));
+      b.onclick=function(){try{localStorage.setItem('bottie-mtarget',x.e)}catch(e){}renderNamai()};rc.appendChild(b)});c4.appendChild(rc)}
+    c4.appendChild(nmCardB(tg0,NMTICKS));
     if(media.some(function(m){return !m.e}))c4.appendChild(haMk('div','nm-s nm-mh','Valdymui atnaujink Home Assistant automatizaciją (ha-namai.yaml).'));
     var tg=nmTarget(media);
     if(tg){var fv=haMk('div','nm-fv'),fh=haMk('div','nm-fh');fh.appendChild(haMk('b',null,'Mėgstamiausi'));
       var ed=haMk('button','nm-fe');ed.type='button';ed.textContent=NMED?'Baigti':'Keisti';ed.onclick=function(){NMED=!NMED;renderNamai()};
       fv.appendChild(fh);
-      if(media.filter(function(x){return x.e}).length>1){var tr=haMk('div','nm-ft');tr.appendChild(haMk('span',null,'Kur groti:'));
-        media.filter(function(x){return x.e}).forEach(function(x){var b=haMk('button','nm-fc'+(x.e===tg.e?' on':''),x.n||x.e);b.type='button';b.onclick=function(){try{localStorage.setItem('bottie-mtarget',x.e)}catch(e){}renderNamai()};tr.appendChild(b)});fv.appendChild(tr)}
       var ch=haMk('div','nm-fl'),any=false;
       function play(label,cmd,extra){mediaSend(tg.e,cmd,extra).then(function(ok){if(ok){toast('Paleista: '+label);nmAfter()}})}
       (tg.sl||[]).forEach(function(n){any=true;var b=haMk('button','nm-fc src',n);b.type='button';b.onclick=function(){play(n,'source',{src:n})};ch.appendChild(b)});
@@ -5335,7 +5337,7 @@ function nmFullRender(){var o=document.getElementById('nmfull');if(!o||!NMFULL)r
   var sh=o.querySelector('.nf-sh');sh.innerHTML='';NMFTICKS=[];var pl=m.st==='playing',act=pl||m.st==='paused';
   if(m.img){var bg=document.createElement('img');bg.className='nf-bg';bg.alt='';bg.referrerPolicy='no-referrer';bg.src=m.img;bg.onerror=function(){bg.remove()};sh.appendChild(bg)}
   var tp=haMk('div','nf-top'),cl=haMk('button','nf-x');cl.type='button';cl.setAttribute('aria-label','Uždaryti');cl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';cl.onclick=nmFullClose;tp.appendChild(cl);tp.appendChild(haMk('span',null,'Grotuvas'));sh.appendChild(tp);
-  if(all.length>1){var ch=haMk('div','nf-ch');all.forEach(function(x){var b=haMk('button','nf-c'+(x.e===NMFULL?' on':''),x.n||x.e);b.type='button';b.onclick=function(){NMFULL=x.e;try{localStorage.setItem('bottie-mtarget',x.e)}catch(e){}nmFullRender()};ch.appendChild(b)});sh.appendChild(ch)}
+  if(all.length>1){var ch=haMk('div','nf-ch');all.forEach(function(x){var b=haMk('button','nf-c'+(x.e===NMFULL?' on':''),x.n||x.e);b.type='button';b.onclick=function(){NMFULL=x.e;try{localStorage.setItem('bottie-mtarget',x.e)}catch(e){}nmFullRender();try{if($('v-namai').classList.contains('on'))renderNamai()}catch(e){}};ch.appendChild(b)});sh.appendChild(ch)}
   sh.appendChild(nmCover(m,'nf-cv'));
   sh.appendChild(haMk('div','nf-t',act?(m.title||'Groja'):'Nieko negroja'));sh.appendChild(haMk('div','nf-a',act?(m.artist||m.n||''):(m.n||'')));
   if(act){var pg=nmProg(m,NMFTICKS);if(pg){pg.classList.add('nf-pg');sh.appendChild(pg)}}
