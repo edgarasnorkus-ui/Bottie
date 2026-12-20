@@ -561,14 +561,14 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 #v-namai .nm-pb::before,#nmfull .nm-pb::before{content:'';position:absolute;left:0;right:0;top:11px;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
 #v-namai .nm-pb i,#nmfull .nm-pb i{position:absolute;left:0;top:11px;height:5px;border-radius:5px;background:var(--accent);width:0}
 #v-namai .mp-c{position:relative;overflow:hidden;border-radius:22px 4px 22px 4px;padding:18px 18px 16px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-#v-namai .mp-c{min-height:232px}#v-namai .mp-c .mp-i{padding-right:94px;min-height:72px}
+#v-namai .mp-c .mp-i{padding-right:94px;min-height:72px}
 #v-namai .mp-disc,#nmfull .nf-disc{display:block;overflow:hidden;background:color-mix(in srgb,var(--accent) 72%,var(--card));border-radius:50%;flex:none}
 #v-namai .mp-disc{position:absolute;right:-62px;top:20px;width:156px;height:156px;cursor:pointer}
 #v-namai .mp-c.idle .mp-disc{opacity:.45}
 #v-namai .mp-disc img,#nmfull .nf-disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #v-namai .mp-disc::before,#nmfull .nf-disc::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle closest-side,transparent 0 38%,rgba(255,255,255,.42) 38% 39%,transparent 39% 66%,rgba(255,255,255,.34) 66% 67%,transparent 67% 99%,rgba(0,0,0,.18) 99%)}
 #v-namai .mp-disc::after,#nmfull .nf-disc::after{content:'';position:absolute;left:41%;top:41%;width:18%;height:18%;border-radius:50%;background:var(--card);z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-#v-namai .mp-disc svg,#nmfull .nf-disc svg{position:absolute;left:12%;top:50%;width:14%;height:14%;margin-top:-7%;color:var(--onaccent)}
+#v-namai .mp-disc svg,#nmfull .nf-disc svg{display:none}
 @media (prefers-reduced-motion:no-preference){@keyframes mpsp{to{transform:rotate(360deg)}}#v-namai .mp-disc.spin,#nmfull .nf-disc.spin{animation:mpsp 18s linear infinite}}
 #v-namai .mp-dots,#nmfull .mp-dots{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
 #v-namai .mp-c .mp-dots{margin-top:6px;padding-right:94px}
@@ -576,7 +576,7 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 #v-namai .mp-dd i,#nmfull .mp-dd i{width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .3s}
 #v-namai .mp-dd i.on,#nmfull .mp-dd i.on{background:var(--accent)}
 #v-namai .mp-k,#nmfull .nf-r{display:inline-flex;gap:0;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:14px 3px 14px 3px;overflow:hidden}
-#v-namai .mp-k{margin-top:8px}
+#v-namai .mp-k{margin-top:8px}#v-namai .mp-c .mp-v{margin-top:40px}#v-namai .mp-c.idle .mp-i{min-height:96px}
 #v-namai .mp-k .nm-mb,#nmfull .nf-r .nm-mb{width:52px;height:48px;border-radius:0;background:transparent;box-shadow:none;color:var(--ink)}
 #v-namai .mp-k .nm-mb.main,#nmfull .nf-r .nm-mb.main{width:70px;height:48px;background:var(--accent);color:var(--onaccent);box-shadow:none}
 #nmfull .nf-r .nm-mb{width:64px;height:56px}#nmfull .nf-r .nm-mb.main{width:92px;height:56px}
@@ -593,6 +593,15 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 #nmfull .mp-dots.big .mp-dd{height:34px}#nmfull .mp-dots.big{flex-direction:column;align-items:stretch;gap:0}#nmfull .mp-dots.big .mp-dt{margin-top:4px;text-align:right;font-family:var(--font-mono,ui-monospace,monospace)}
 #nmfull .nf-r{margin-top:18px;align-self:center}
 #nmfull .nf-c{border-radius:12px 3px 12px 3px}
+#v-namai .nm-fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto;justify-content:stretch;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:8px;padding-bottom:0}
+#v-namai .nm-tl{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;width:100%;min-height:58px;padding:10px 12px;text-align:left;font:inherit;font-size:.95rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 26%,transparent);border-radius:14px 3px 14px 3px;box-shadow:none}
+#v-namai .nm-tl small{font-size:.7rem;font-weight:400;color:var(--muted)}
+#v-namai .nm-tl span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-namai .nm-tl.own small{color:var(--accent)}
+#v-namai .nm-tl.add{border-style:dashed;color:var(--muted);font-weight:500}
+#v-namai .nm-tl:active{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}#v-namai .nm-tl:active small{color:var(--onaccent)}
+#v-namai .nm-tw{position:relative;min-width:0}#v-namai .nm-tw .nm-fx{position:absolute;right:6px;top:6px;border-radius:6px}
+#v-namai .nm-fa summary{display:none}#v-namai .nm-fa{margin-top:10px}
 @media (min-width:700px){#v-namai .mp-c{max-width:560px}}
 #v-namai .nm-cams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #v-namai .nm-cam{border-radius:18px;background:var(--t2,rgba(150,170,210,.14));aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}
@@ -658,6 +667,14 @@ html[data-look="a"] #evform .row{margin-bottom:10px}
 #v-namai .nm-tb.on::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,var(--nmc,var(--card)) 12px)}
 #v-namai .nm-tb.on::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--nmc,var(--card)) 12px)}
 #v-namai .nm-tb i{font-style:normal;font-size:.68rem;background:rgba(150,170,210,.22);border-radius:999px;padding:1px 6px}
+#v-namai .nm-tabs{background:none;gap:22px;padding:8px 18px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+#v-namai .nm-tabs.fd{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+#v-namai button.nm-tb{border-radius:0;padding:10px 0 9px;font-weight:600;font-size:.9rem;gap:0;border-bottom:3px solid transparent;margin-bottom:-1px}
+#v-namai button.nm-tb svg{display:none}
+#v-namai button.nm-tb.on{background:none;box-shadow:none;color:var(--ink);font-weight:700;padding-top:10px;border-bottom-color:var(--ha-g,#5FD4B0)}
+#v-namai .nm-tb.on::before,#v-namai .nm-tb.on::after,#v-namai button.nm-tb:not(.on):not(:last-child)::after{content:none}
+#v-namai .nm-tb i{background:none;padding:0;margin:-7px 0 0 3px;font-size:.66rem;font-weight:600;color:var(--muted);align-self:flex-start}
+#v-namai .nm-tb i.nm-pd{width:6px;height:6px;margin:0 0 0 6px;border-radius:50%;background:var(--ha-g,#5FD4B0);align-self:center}
 #v-namai .nm-body{padding:16px 18px 18px}
 #v-namai .nm-flat{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;width:100%;min-height:0;animation:none}
 #v-namai .nm-flat>.ha-sec{justify-content:flex-start;margin-bottom:12px}#v-namai .nm-flat>.ha-sec b{display:none}
@@ -1700,7 +1717,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 313</div>
+    <div id="verset">Versija 316</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5141,7 +5158,8 @@ return {
 setTimeout(function(){try{CARV.preload()}catch(e){}},2500);
 function renderNamai(auto){
   var v=$('v-namai');if(!v)return;
-  if(auto){try{if(localStorage.getItem('bottie-nmtab')==='car'&&v.querySelector('.cv'))return}catch(e){}}
+  if(auto){try{if(localStorage.getItem('bottie-nmtab')==='car'&&v.querySelector('.cv'))return}catch(e){}
+    try{var ae=document.activeElement;if(v.querySelector('.nm-fa[open]')||(ae&&v.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=='range'))return}catch(e){}}
   v.innerHTML='';
   var hm=HAHOME&&Date.now()-(HAHOME.at||0)<3*36e5?HAHOME:null;
   var dl=(FAMLOCKS||[]).filter(function(l){return !/tesla/i.test(l.n||'')});
@@ -5197,12 +5215,14 @@ function renderNamai(auto){
       fv.appendChild(fh);
       var ch=haMk('div','nm-fl'),any=false;
       function play(label,cmd,extra){mediaSend(tg.e,cmd,extra).then(function(ok){if(ok){toast('Paleista: '+label);nmAfter()}})}
-      (tg.sl||[]).forEach(function(n){any=true;var b=haMk('button','nm-fc src',n);b.type='button';b.onclick=function(){play(n,'source',{src:n})};ch.appendChild(b)});
+      var ix=0;function tile(lab,name,cls){var b=haMk('button','nm-tl'+(cls?' '+cls:''));b.type='button';b.appendChild(haMk('small',null,lab));b.appendChild(haMk('span',null,name));return b}
+      (tg.sl||[]).forEach(function(n){any=true;ix++;var b=tile(ix+' · Sonos',n);b.onclick=function(){play(n,'source',{src:n})};ch.appendChild(b)});
       var fa=nmFavs();
-      fa.forEach(function(f,i){any=true;var w=haMk('span','nm-fw'),b=haMk('button','nm-fc own',f.n);b.type='button';b.onclick=function(){if(NMED)return;play(f.n,'play',{url:f.u,type:f.t||'music'})};w.appendChild(b);
+      fa.forEach(function(f,i){any=true;ix++;var w=haMk('div','nm-tw'),b=tile(ix+' · Egna',f.n,'own');b.onclick=function(){if(NMED)return;play(f.n,'play',{url:f.u,type:f.t||'music'})};w.appendChild(b);
         if(NMED){var x=haMk('button','nm-fx','×');x.type='button';x.setAttribute('aria-label','Pašalinti');x.onclick=function(){fa.splice(i,1);nmFavSave(fa);renderNamai()};w.appendChild(x)}ch.appendChild(w)});
+      var at=tile(String(ix+1),'+ Pridėti','add');at.onclick=function(){ad.open=!ad.open;if(ad.open)setTimeout(function(){f1.focus()},0)};ch.appendChild(at);
       if(any||NMED)fh.appendChild(ed);
-      if(!any&&!NMED)ch.appendChild(haMk('div','nm-s','Dar nėra mėgstamiausių. Sonos mėgstamiausi atsiranda čia patys, o radijo adresą gali pridėti žemiau.'));
+      if(!any&&!NMED)fv.appendChild(haMk('div','nm-s','Dar nėra mėgstamiausių. Sonos mėgstamiausi atsiranda čia patys, o radijo adresą gali pridėti paspaudus „Pridėti“.'));
       fv.appendChild(ch);
       var ad=haMk('details','nm-fa'),sm=haMk('summary',null,'+ Pridėti radiją ar nuorodą');ad.appendChild(sm);
       var f1=document.createElement('input');f1.placeholder='Pavadinimas (pvz. P3)';f1.maxLength=24;
@@ -5221,11 +5241,13 @@ function renderNamai(auto){
   var big=haMk('div','ha-card nm-big'),tabs=haMk('div','nm-tabs'),body=haMk('div','nm-body');tabs.setAttribute('role','tablist');
   TB.forEach(function(t){var b=haMk('button','nm-tb'+(t[0]===cur?' on':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',t[0]===cur?'true':'false');
     b.appendChild(icoSvg(t[2]));b.appendChild(document.createTextNode(t[1]));if(t[3]){b.appendChild(haMk('i',null,String(t[3])))}
+    if(t[0]==='media'&&media.some(function(x){return x.st==='playing'})){b.appendChild(haMk('i','nm-pd'))}
     b.onclick=function(){try{localStorage.setItem('bottie-nmtab',t[0])}catch(x){}renderNamai()};tabs.appendChild(b)});
   if(cur==='media'&&!NMPT)NMPT=setInterval(function(){if(!$('v-namai').classList.contains('on')||cur0()!=='media'){clearInterval(NMPT);NMPT=null;return}famFetch()},8000);
   var pane=PN[cur];pane.classList.add('nm-flat');body.appendChild(pane);
   big.appendChild(tabs);big.appendChild(body);v.appendChild(big);
   try{var on=tabs.querySelector('.on');tabs.scrollLeft=Math.max(0,on.offsetLeft-24)}catch(x){}
+  try{var fd=function(){tabs.classList.toggle('fd',tabs.scrollWidth-tabs.clientWidth-tabs.scrollLeft>4)};tabs.onscroll=fd;fd()}catch(x){}
   try{haTitleIcons(v)}catch(e){}
 }
 function renderTodo(){
