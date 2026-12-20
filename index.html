@@ -563,6 +563,10 @@ html[data-look="a"] #v-home .ha-fm .ha-p{gap:4px;justify-content:center}
 #v-home .ha-mini.hd.row .mn-c .mn-b:not(.main){display:none}
 .ha-av .av{width:100%!important;height:100%!important}
 .ha-fm .ha-p{padding-bottom:4px}
+#v-home .ha-mini:not(.hd):not(.in) .mn-c{gap:0;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:14px 3px 14px 3px;overflow:hidden}
+#v-home .ha-mini:not(.hd):not(.in) .mn-b{width:38px;height:40px;border-radius:0;background:transparent;box-shadow:none;color:var(--ink)}
+#v-home .ha-mini:not(.hd):not(.in) .mn-b.main{width:50px;height:40px;background:var(--accent);color:var(--onaccent)}
+#v-home .ha-mini:not(.hd):not(.in) .mn-cv{border-radius:12px 3px 12px 3px}
 #v-home .ha-mini.in{padding:12px 0 0;margin-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 #v-namai .nm-i.cov{width:50px;height:50px;border-radius:12px;overflow:hidden;opacity:1}#v-namai .nm-i.cov img{width:100%;height:100%;object-fit:cover;display:block}
 #v-namai .nm-mp .nm-r:has(.cov){gap:12px}
@@ -1757,7 +1761,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 327</div>
+    <div id="verset">Versija 328</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5754,7 +5758,7 @@ function renderHomeA(){
       if(hm.media&&hm.media.length){var mp=hm.media.filter(function(m){return m.st==='playing'})[0]||hm.media.filter(function(m){return m.st==='paused'})[0]||hm.media[0];
         hf.push(['Garsas'+(mp.n&&mp.st!=='idle'?' · '+mp.n:''),mp.st==='playing'?((mp.artist?mp.artist+' – ':'')+(mp.title||mp.n)):mp.st==='paused'?'Pristabdyta':'Tyla',Q.music,''])}
       var hg=haMk('div','ha-cfacts');hf.forEach(function(f){var c=haMk('div','ha-cf');c.appendChild(haMk('small',null,f[0]));var v=haMk('span',f[3]||'');v.appendChild(icoSvg(f[2]));v.appendChild(document.createTextNode(f[1]));c.appendChild(v);hg.appendChild(c)});
-      hc.appendChild(hg);try{var wd=window.innerWidth>=900,mn=nmMini(hm.media,wd?'hd':'row');if(mn){if(wd)hd.insertBefore(mn,ck);else h.insertBefore(mn,hd.nextSibling)}}catch(e){}h.appendChild(hc)}}catch(e){}
+      hc.appendChild(hg);try{var wd=window.innerWidth>=900,mn=nmMini(hm.media,wd?'hd':false);if(mn){if(wd)hd.insertBefore(mn,ck);else h.insertBefore(mn,hd.nextSibling)}}catch(e){}h.appendChild(hc)}}catch(e){}
   // savaite
   var dkT=dkey(new Date()),wk=[],wkN=0;
   for(var wi=0;wi<7;wi++){var wd=new Date(new Date().setHours(0,0,0,0));wd.setDate(wd.getDate()+wi);var wl=[];try{wl=dayList(wd)}catch(x){}wk.push({d:wd,l:wl,k:dkey(wd)});wkN+=wl.length}
