@@ -857,7 +857,7 @@ function ssStart(){
   size();window.addEventListener('resize',size);
 
   var rnd=function(a,b){return a+Math.random()*(b-a)};
-  var stars=[];
+  var stars=[],WOFF=(Date.now()/1000)%1e6;
   // Realistisk natthimmel: många svaga stjärnor, få starka, färgtemperatur, Vintergatan med mörka stoftband (förrenderad)
   function buildSky(){
     var CW=Math.round(W*dpr),CH=Math.round(H*dpr),c=document.createElement('canvas');c.width=CW;c.height=CH;var g=c.getContext('2d'),sc=CW/W;
@@ -868,9 +868,9 @@ function ssStart(){
           band=Math.exp(-Math.pow(ac/.17,2)),core=Math.exp(-Math.pow(ac/.06,2)),
           n=fb3(al*4.5+3,ac*5,1.7,5),lane=Math.max(0,fb3(al*8+11,ac*13,4.1,4)-.5)*3,
           d=band*(.35+1.1*n)+core*.5*n-lane*Math.exp(-Math.pow(ac/.09,2))*1.1;
-      d*=.75+.25*Math.sin(al*3.1+1);d=Math.max(0,Math.min(1,d));dens[y*MW+x]=d;
+      d*=.75+.25*Math.sin(al*3.1+1);var cxn=(x/MW-.5)/.3,cyn=(y/MH-.5)/.26;d*=1-.78*Math.exp(-(cxn*cxn+cyn*cyn));d=Math.max(0,Math.min(1,d));dens[y*MW+x]=d;
       var wm=Math.max(0,Math.min(1,core*1.4+.2)),k=(y*MW+x)*4;
-      dd[k]=255*(.62+.38*wm);dd[k+1]=255*(.72+.16*wm);dd[k+2]=255*(1-.2*wm);dd[k+3]=255*d*.34}
+      dd[k]=255*(.62+.38*wm);dd[k+1]=255*(.72+.16*wm);dd[k+2]=255*(1-.2*wm);dd[k+3]=255*d*.3}
     mg.putImageData(im,0,0);
     g.save();g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(mc,0,0,CW,CH);g.restore();
     var pal=[[170,200,255],[200,220,255],[255,255,255],[255,244,224],[255,226,180],[255,200,150]],pw=[.14,.2,.26,.2,.12,.08];
@@ -1036,7 +1036,7 @@ function ssStart(){
               dn=Math.max(0,Math.min(1,(n-.42)*2.6)),dn=dn*dn*(3-2*dn)*em,cm=Math.max(0,Math.min(1,fb3(nx*.9+9,ny*.9,sd,3)*1.7)),
               k=(y*NW+x)*4;dd[k]=255*(pa[0][0]*(1-cm)+pa[1][0]*cm);dd[k+1]=255*(pa[0][1]*(1-cm)+pa[1][1]*cm);dd[k+2]=255*(pa[0][2]*(1-cm)+pa[1][2]*cm);dd[k+3]=255*dn}
           g.putImageData(im,0,0);SS.neb.push(c)}}
-      var P2=6.2832/260,a0=.5+.5*Math.cos(t*P2),nw=Math.max(W,H*1.7)*1.25,nh=nw*.61;
+      var P2=6.2832/260,a0=.5+.5*Math.cos((t+WOFF)*P2),nw=Math.max(W,H*1.7)*1.25,nh=nw*.61;
       ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
       for(var q=0;q<2;q++){var al=(q?1-a0:a0)*.2;if(al<.01)continue;ctx.globalAlpha=al;
         ctx.drawImage(SS.neb[q],W/2-nw/2+Math.sin(t*.011+q*2)*nw*.05,H/2-nh/2+Math.cos(t*.008+q)*nh*.05,nw,nh)}
@@ -1094,10 +1094,10 @@ function ssStart(){
     P.forEach(function(p){ctx.beginPath();for(var k=0;k<=96;k++){var q=pos(p[1],k/96*6.2832,cx,cy,maxR);k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}ctx.stroke()});
     // asteroidbälte (bakre)
     ctx.fillStyle='rgba(200,190,170,.55)';
-    belt.forEach(function(b){var q=pos(b.r,b.a+t*.05*b.s,cx,cy,maxR);if(q.d<0)rock(b,q,.6,t)});ceres(false);
+    belt.forEach(function(b){var q=pos(b.r,b.a+(t+WOFF)*.05*b.s,cx,cy,maxR);if(q.d<0)rock(b,q,.6,t)});ceres(false);
     ctx.globalAlpha=1;
     SS.phit=[];
-    var items=P.map(function(p){var q=pos(p[1],p.a0+t/p[3]*6.2832,cx,cy,maxR);q.p=p;return q});
+    var items=P.map(function(p){var q=pos(p[1],p.a0+(t+WOFF)/p[3]*6.2832,cx,cy,maxR);q.p=p;return q});
     function iss(q,r,front){
       var a=t/15*6.2832+1.3,rx=r*1.85,ry=r*.62,rot=.5,cr=Math.cos(rot),sr2=Math.sin(rot),ca=Math.cos(a),sa=Math.sin(a),ex=rx*ca,ey=ry*sa,x=q.x+ex*cr-ey*sr2,y=q.y+ex*sr2+ey*cr;
       if(!front){ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(q.x,q.y,rx,ry,rot,0,6.2832);ctx.stroke()}
@@ -1184,7 +1184,7 @@ function ssStart(){
     function svgIco(inner){SS.icc=SS.icc||{};var im=SS.icc[inner];if(!im){im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>');SS.icc[inner]=im}return im}
     function mtrail(fn,span,col,w,keep){var N=18,pv=fn(0),i,k,cu;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.strokeStyle=col;
       for(i=1;i<=N;i++){k=i/N;cu=fn(span*k);if(keep(cu)){ctx.globalAlpha=.17*Math.pow(1-k,1.7);ctx.lineWidth=Math.max(.6,w*(1-k*.75));ctx.beginPath();ctx.moveTo(pv[0],pv[1]);ctx.lineTo(cu[0],cu[1]);ctx.stroke()}pv=cu}ctx.restore()}
-    function moonA(lx,ly,tt){return Math.atan2(ly/1.1,lx/2.6)+MEL+tt/26*6.2832}
+    function moonA(lx,ly,tt){return Math.atan2(ly/1.1,lx/2.6)+MEL+(tt+WOFF)/26*6.2832}
     function moonDraw(x,y,r,lx,ly){
       if(!SS.msp){var S=128,c=document.createElement('canvas');c.width=c.height=S;var m=c.getContext('2d'),sd=11;function rd(){sd=(sd*16807)%2147483647;return sd/2147483647}
         var g=m.createRadialGradient(S*.45,S*.42,S*.05,S/2,S/2,S*.52);g.addColorStop(0,'#f0ede6');g.addColorStop(1,'#a7a49d');m.fillStyle=g;m.beginPath();m.arc(S/2,S/2,S/2,0,6.2832);m.fill();m.save();m.beginPath();m.arc(S/2,S/2,S/2,0,6.2832);m.clip();
@@ -1222,7 +1222,7 @@ function ssStart(){
         if(Math.sin(ma)>=0){mtrail(function(da){var aa=ma-da;return [q.x+Math.cos(aa)*r*2.6,q.y+Math.sin(aa)*r*1.1,Math.sin(aa)]},.5,'#dfe6ff',r*.2,function(c){return c[2]>=0});transit(q,r,mx,my,r*.32,lx,ly);moonDraw(mx,my,r*.32,lx,ly);moonLbl(mx,my,r*.32,.75)}kidMoons(q,r,lx,ly,true);iss(q,r,true)}
       if(p[0]==='Uranus'){ctx.save();ctx.translate(q.x,q.y);ctx.strokeStyle='rgba(190,235,240,.5)';ctx.lineWidth=Math.max(1,r*.07);ctx.beginPath();ctx.ellipse(0,0,r*.28,r*1.75,0,-1.5708,1.5708);ctx.stroke();ctx.restore()}
       var MN={Jupiter:[[1.75,.14,2.1,.12,'#e8d9b0','#8a7a50','io'],[2.1,.14,3.6,.1,'#d8cfc4','#7a7368','eur'],[2.6,.15,6.2,.16,'#cfc7b9','#6f685b','gan'],[3.1,.15,11,.14,'#9a8f84','#4a443d','cal']],Saturnus:[[2.55,.3,9,.11,'#f0d6a0','#a08040','tit']],Mars:[[1.7,.2,2.4,.07,'#bbb','#666','pho'],[2.05,.2,3.9,.06,'#aaa','#555','pho']],Neptunus:[[2.0,.3,7,.1,'#e8ecf5','#8a90a8','tri']]}[p[0]];
-      if(MN)MN.forEach(function(m,mi){var ma2=t/(m[2]*3.5)*6.2832+mi*1.9,rot2=p[0]==='Saturnus'?-.35:0,ex=Math.cos(ma2)*r*m[0],ey=Math.sin(ma2)*r*m[0]*m[1],c2=Math.cos(rot2),s2=Math.sin(rot2),mx2=q.x+ex*c2-ey*s2,my2=q.y+ex*s2+ey*c2,front=Math.sin(ma2)>=0;if(front&&Math.hypot(mx2-q.x,my2-q.y)<r)transit(q,r,mx2,my2,Math.max(1.6,r*m[3]*1.25),lx,ly);if(front||Math.hypot(mx2-q.x,my2-q.y)>r*1.03){var rr2=Math.max(1.6,r*m[3]*1.25);mtrail(function(da){var aa=ma2-da,e1=Math.cos(aa)*r*m[0],e2=Math.sin(aa)*r*m[0]*m[1];return [q.x+e1*c2-e2*s2,q.y+e1*s2+e2*c2,Math.sin(aa)]},.8,m[4],rr2*.9,function(c){return c[2]>=0||Math.hypot(c[0]-q.x,c[1]-q.y)>r*1.03});if(rr2>=2.6)bodyDraw(m[6],mx2,my2,rr2,lx,ly);else sphere(mx2,my2,rr2,m[4],m[5],lx,ly)}})
+      if(MN)MN.forEach(function(m,mi){var ma2=(t+WOFF)/(m[2]*3.5)*6.2832+mi*1.9,rot2=p[0]==='Saturnus'?-.35:0,ex=Math.cos(ma2)*r*m[0],ey=Math.sin(ma2)*r*m[0]*m[1],c2=Math.cos(rot2),s2=Math.sin(rot2),mx2=q.x+ex*c2-ey*s2,my2=q.y+ex*s2+ey*c2,front=Math.sin(ma2)>=0;if(front&&Math.hypot(mx2-q.x,my2-q.y)<r)transit(q,r,mx2,my2,Math.max(1.6,r*m[3]*1.25),lx,ly);if(front||Math.hypot(mx2-q.x,my2-q.y)>r*1.03){var rr2=Math.max(1.6,r*m[3]*1.25);mtrail(function(da){var aa=ma2-da,e1=Math.cos(aa)*r*m[0],e2=Math.sin(aa)*r*m[0]*m[1];return [q.x+e1*c2-e2*s2,q.y+e1*s2+e2*c2,Math.sin(aa)]},.8,m[4],rr2*.9,function(c){return c[2]>=0||Math.hypot(c[0]-q.x,c[1]-q.y)>r*1.03});if(rr2>=2.6)bodyDraw(m[6],mx2,my2,rr2,lx,ly);else sphere(mx2,my2,rr2,m[4],m[5],lx,ly)}})
     }
     items.filter(function(q){return q.d<0}).sort(function(a,b){return a.d-b.d}).forEach(drawPlanet);
     // sol
@@ -1251,7 +1251,7 @@ function ssStart(){
     items.filter(function(q){return q.d>=0}).sort(function(a,b){return a.d-b.d}).forEach(drawPlanet);
     // asteroidbälte (främre)
     ctx.fillStyle='rgba(215,205,185,.8)';
-    belt.forEach(function(b){var q=pos(b.r,b.a+t*.05*b.s,cx,cy,maxR);if(q.d>=0)rock(b,q,.8,t)});ceres(true);
+    belt.forEach(function(b){var q=pos(b.r,b.a+(t+WOFF)*.05*b.s,cx,cy,maxR);if(q.d>=0)rock(b,q,.8,t)});ceres(true);
     // ===== Notis-satelliter =====
     var SATS=SS.sats=SS.sats||{},nextIdx=SS.nextIdx||0;
     function easeB(x){x=x<0?0:x>1?1:x;var c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
