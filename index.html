@@ -1442,6 +1442,9 @@ html[data-look="a"] #cal .ev{border-radius:14px}
 .pxan .pxbar{transform-box:fill-box;transform-origin:50% 100%;animation:pxgrow 1.1s cubic-bezier(.2,.8,.2,1) both}
 
 @media (min-width:700px){.pxc{max-width:540px}}
+.px2w{display:none}.px2a{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-radius:18px 3px 18px 3px;padding:14px 18px;background:color-mix(in srgb,var(--accent) 16%,transparent);margin-bottom:12px}.px2a span{display:block;font-size:.8rem;color:var(--muted);font-weight:700}.px2a b{display:block;font-size:1.7rem;font-weight:800;line-height:1.15;color:var(--ink)}.px2r{text-align:right;font-size:.85rem;color:var(--muted);line-height:1.35}.px2r i{font-style:normal;font-weight:800;color:var(--accent)}
+.px2c2{border-radius:18px 3px 18px 3px;padding:14px 16px 12px;background:var(--card)}.px2t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;margin-bottom:4px}.px2t span:last-child{font-weight:600;font-size:.82rem;color:var(--muted)}.px2f{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-top:2px}
+@media (min-width:900px) and (orientation:landscape){#pbody{display:grid;grid-template-columns:minmax(0,540px) minmax(0,540px);gap:16px;align-items:start}.px2w{display:block}}
 .pxh{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px}
 .pxl{font-size:.95rem;font-weight:700;color:var(--ink)}
 .pxp{font-size:.8rem;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:2px 11px;white-space:nowrap}
@@ -1801,7 +1804,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 343</div>
+    <div id="verset">Versija 345</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3668,6 +3671,68 @@ function loadMonth(){
     if($('v-price').classList.contains('on'))renderPrice();
   }).catch(function(){});
 }
+var PTOD=null;
+function loadToday(){
+  var tok=getTok();if(!tok||tok.indexOf('https://')===0)return;
+  if(PTOD&&Date.now()-PTOD.at<600000)return;
+  PTOD={at:Date.now(),nodes:(PTOD&&PTOD.nodes)||[]};
+  fetch('https://api.tibber.com/v1-beta/gql',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+    body:JSON.stringify({query:'{viewer{homes{consumption(resolution:HOURLY,last:30){nodes{from to consumption cost}}}}}'})})
+  .then(function(r){return r.json()}).then(function(j){
+    var hs=(j&&j.data&&j.data.viewer&&j.data.viewer.homes)||[];
+    for(var i=0;i<hs.length;i++){var n=hs[i].consumption&&hs[i].consumption.nodes;if(n&&n.length){PTOD={at:Date.now(),nodes:n};break}}
+    if($('v-price').classList.contains('on'))renderPrice();
+  }).catch(function(){});
+}
+function todayUse(){
+  if(!PTOD||!PTOD.nodes||!PTOD.nodes.length)return null;
+  var d0=new Date();d0.setHours(0,0,0,0);var kwh=0,cost=0,last=null,any=false;
+  PTOD.nodes.forEach(function(n){if(n.consumption==null)return;if(new Date(n.from)>=d0){kwh+=n.consumption;cost+=(n.cost||0);any=true}last=n});
+  return {kwh:any?kwh:null,cost:any?cost:null,last:last?last.consumption:null};
+}
+function fl(x,d){return x==null?'–':x.toLocaleString('lt-LT',{maximumFractionDigits:d==null?1:d,minimumFractionDigits:0})}
+function px2(td,tm,cs){
+  var c2=document.createElement('div');c2.className='px2w';
+  var now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);var T0=d0.getTime(),DAY=86400000;
+  var sl=[];
+  [td,tm].forEach(function(L){(L||[]).forEach(function(x){var n=L.length||24,st=new Date(x.startsAt).getTime();sl.push({t:st,p:DAY/n,v:ore(x.total)})})});
+  sl.sort(function(a,b){return a.t-b.t});
+  if(sl.length<8)return c2;
+  var fut=sl.filter(function(a){return a.t+a.p>now}),w=Math.max(1,Math.round(4*3600000/fut[0].p)),best=-1,bs=1e9,tot=0,k,q;
+  fut.forEach(function(a){tot+=a.v});
+  for(var s0=0;s0+w<=fut.length;s0++){q=0;for(k=0;k<w;k++)q+=fut[s0+k].v;if(q<bs){bs=q;best=s0}}
+  var wS=best>=0?fut[best].t:null,wE=best>=0?fut[best+w-1].t+fut[best+w-1].p:null,wa=best>=0?bs/w:null,all=fut.length?tot/fut.length:0;
+  var dayW='';
+  if(wS!=null){var sd=new Date(wS);sd.setHours(0,0,0,0);var diff=Math.round((sd.getTime()-T0)/DAY),hr=new Date(wS).getHours();dayW=diff<=0?'idag ':(hr<7?'i natt ':'rytoj ')}
+  var U=todayUse();
+  var ad=document.createElement('div');ad.className='px2a';
+  if(wS!=null){var pc=Math.max(0,Math.round((all-wa)/all*100));
+    ad.innerHTML='<div><span>Billigast att ladda</span><b>'+dayW+hhmm(wS).slice(0,2)+'–'+hhmm(wE).slice(0,2)+'</b></div><div class="px2r">snitt '+Math.round(wa)+' öre<br><i>'+pc+' % billigare</i></div>';
+    c2.appendChild(ad)}
+  var card=document.createElement('div');card.className='px2c2';
+  var hd=document.createElement('div');hd.className='px2t';
+  hd.innerHTML='<span>Dygnet</span><span>'+(U&&U.kwh!=null?fl(U.kwh)+' kWh · '+fl(U.cost,0)+' kr hittills':'')+'</span>';card.appendChild(hd);
+  var tEnd=T0+DAY;if(wE!=null&&wE>tEnd)tEnd=Math.min(sl[sl.length-1].t+sl[sl.length-1].p,wE+2*3600000);
+  var pts=sl.filter(function(a){return a.t+a.p>T0&&a.t<tEnd});
+  var W=356,X0=4,X1=352,PT=14,PB=124,BB=170,sp=tEnd-T0;
+  function xx(t){return X0+(X1-X0)*(t-T0)/sp}
+  var vmn=Math.min.apply(null,pts.map(function(a){return a.v})),vmx=Math.max.apply(null,pts.map(function(a){return a.v})),vr=(vmx-vmn)||1;
+  function yy(v){return PB-(PB-PT-14)*(v-vmn)/vr}
+  var g='';
+  if(wS!=null&&wS<tEnd)g+='<rect x="'+xx(Math.max(wS,T0)).toFixed(1)+'" y="4" width="'+(xx(Math.min(wE,tEnd))-xx(Math.max(wS,T0))).toFixed(1)+'" height="'+(PB-2)+'" rx="2" fill="var(--accent)" opacity=".2"/><text x="'+(xx(Math.max(wS,T0))+4).toFixed(1)+'" y="17" style="font-size:11px;fill:var(--accent);font-weight:700">laddfönster</text>';
+  var ln='';pts.forEach(function(a,i){var x=xx(Math.max(a.t,T0)),x2=xx(Math.min(a.t+a.p,tEnd));ln+=(i?' L':'M')+x.toFixed(1)+' '+yy(a.v).toFixed(1)+' L'+x2.toFixed(1)+' '+yy(a.v).toFixed(1)});
+  g+='<path d="'+ln+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>';
+  var cn=(PTOD&&PTOD.nodes?PTOD.nodes:[]).filter(function(n){return n.consumption!=null&&new Date(n.from).getTime()>=T0&&new Date(n.from).getTime()<tEnd}),cm=Math.max.apply(null,cn.map(function(n){return n.consumption}).concat([.1]));
+  cn.forEach(function(n){var t=new Date(n.from).getTime(),bh=3+26*n.consumption/cm,x=xx(t),bw=xx(t+3600000)-x-1.5;g+='<rect x="'+x.toFixed(1)+'" y="'+(BB-bh).toFixed(1)+'" width="'+Math.max(1,bw).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="var(--ink)" opacity=".42" rx="1"/>'});
+  if(now>=T0&&now<tEnd){var cur=null;pts.forEach(function(a){if(a.t<=now&&now<a.t+a.p)cur=a});
+    var nx=xx(now);g+='<line x1="'+nx.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y1="4" y2="'+(BB)+'" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>';
+    if(cur){var ly=yy(cur.v);g+='<circle cx="'+nx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="'+(nx>260?nx-6:nx+6).toFixed(1)+'" y="'+Math.max(26,ly-9).toFixed(1)+'" text-anchor="'+(nx>260?'end':'start')+'" style="font-size:12px;font-weight:700;fill:var(--ink)">nu '+cur.v+' öre</text>'}}
+  for(var h=T0;h<=tEnd+1;h+=6*3600000){var hh=new Date(h).getHours();g+='<text x="'+Math.min(xx(h),W-10).toFixed(1)+'" y="188" text-anchor="'+(h===T0?'start':'middle')+'" style="font-size:11px;fill:var(--muted)">'+(hh<10?'0':'')+hh+'</text>'}
+  if(wS!=null&&wS<tEnd)g+='<text x="'+xx(Math.max(wS,T0)).toFixed(1)+'" y="'+(PB+11)+'" text-anchor="start" style="font-size:11px;fill:var(--accent);font-weight:700">'+hhmm(wS).slice(0,2)+'</text><text x="'+xx(Math.min(wE,tEnd)).toFixed(1)+'" y="'+(PB+11)+'" text-anchor="end" style="font-size:11px;fill:var(--accent);font-weight:700">'+hhmm(wE).slice(0,2)+'</text>';
+  var sv=document.createElement('div');sv.innerHTML='<svg viewBox="0 0 356 194" width="100%" role="img" aria-label="Elpris och förbrukning över dygnet, med billigaste laddfönstret markerat">'+g+'</svg>';card.appendChild(sv);
+  var imx=pts.reduce(function(m,a){return a.v>m.v?a:m},pts[0]),sum=0;pts.forEach(function(a){sum+=a.v});
+  var ft=document.createElement('div');ft.className='px2f';ft.innerHTML='<span>Dyrast '+hhmm(imx.t).slice(0,2)+'–'+hhmm(imx.t+imx.p).slice(0,2)+' · '+imx.v+' öre</span><span>Snitt '+Math.round(sum/pts.length)+' öre</span>';card.appendChild(ft);
+  c2.appendChild(card);return c2}
 var PXMO=0;
 function pxMonth(){
   if(!PMON||!PMON.nodes||!PMON.nodes.length)return null;
@@ -3704,6 +3769,7 @@ function renderPrice(){
   $('ptok').placeholder=getTok()?'Raktas išsaugotas. Įklijuok naują, kad pakeistum.':'Įklijuok savo raktą';
   var c=document.createElement('div');c.className='card pxc';b.appendChild(c);
   var cs=currentSlot();
+  loadToday();
   if(!PRICE||!cs){c.textContent='Pridėk savo Tibber raktą žemiau, kad matytum elektros kainą.';return}
   var td=PRICE.today||[],tm=PRICE.tomorrow||[];
   if(PDAY==='tomorrow'&&!tm.length)PDAY='today';
@@ -3757,6 +3823,7 @@ function renderPrice(){
     var d=document.createElement('div');var a1=document.createElement('span');a1.textContent=r[0];var a2=document.createElement('span');a2.textContent=r[1];d.appendChild(a1);d.appendChild(a2);st.appendChild(d)});
   c.appendChild(st);
   var mo=pxMonth();if(mo)c.appendChild(mo);
+  try{b.appendChild(px2(td,tm,cs))}catch(e){}
   if(anim){PXBUSY=Date.now()+3200;c.classList.add('pxan');var dot=$('pxdot'),num=$('pxnum'),t0=null,D1=1700,D2=1100;
     function stp(ts){if(!dot||!dot.isConnected)return;if(t0===null)t0=ts;var el=ts-t0,ff,vv;
       if(el<D1){var p=el/D1,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;ff=e;vv=mn+(mx-mn)*e}
