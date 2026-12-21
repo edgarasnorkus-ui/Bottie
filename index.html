@@ -1801,7 +1801,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 338</div>
+    <div id="verset">Versija 339</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5076,7 +5076,11 @@ function carSw(c){var sel=D.sel==='kodis'?'kodis':'puke';return '<div class="csw
 function wireSw(){var bs=ROOT.querySelectorAll('[data-cs]');for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){var v=b.getAttribute('data-cs');if((D.sel==='kodis'?'kodis':'puke')===v)return;D.sel=v;D.cpop=false;buildCar()}})(bs[i])}
 function buildCar(){
   var c=D.car;
-  if(D.sel==='kodis'){ROOT.innerHTML='<div class="cvc hero"><div class="nm">'+carSw(c)+'</div><div class="cko"><b>Kodis</b><span>Duomenų dar nėra.</span><small>Kai Home Assistant atsiųs Kodžio duomenis, jie bus rodomi čia.</small></div></div>';wireSw();return}
+  if(D.sel==='kodis'){
+    var kc=D.kodis&&D.kodis.lat!=null&&D.kodis.lon!=null?D.kodis:null,kb=kc||c,kpos=!!(kb&&kb.lat!=null&&kb.lon!=null&&isFinite(kb.lat)&&isFinite(kb.lon)),KM=kpos?mapHtml(kb):null;
+    if(KM&&!kc){KM.band=KM.band.replace('<div class="mk"></div>','');KM.chip=KM.chip.replace(/<span>[^<]*<\/span>(<small>[^<]*<\/small>)?/,'<span>Vieta dar nežinoma</span>')}
+    ROOT.innerHTML='<div class="cvc hero'+(kpos?' hm':'')+'">'+(kpos?KM.band+KM.chip:'')+'<div class="nm">'+carSw(c)+'</div><div class="carwrap"><div class="carimg'+(D.animIn?' in':'')+'" style="aspect-ratio:1100/507"><div class="gnd"></div><img src="kodis.png" alt=""></div></div><div class="brow"><div class="p" style="color:var(--muted)">Duomenų dar nėra</div></div></div>';
+    D.animIn=false;wireSw();placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);var kim=ROOT.querySelector('.carimg img');if(kim)kim.addEventListener('load',placeDot);return}
   var tl=(D.locks||[]).filter(function(l){return /tesla/i.test(l.n)})[0];
   if(!c){ROOT.innerHTML='';return}
   var I={
@@ -5244,7 +5248,7 @@ return {
     seed();parent.appendChild(ROOT);fit();buildCar();[60,300,900,2000].forEach(function(ms){setTimeout(function(){fit();placeDot()},ms)});
   },
   set:function(h){applyHome(h,0);if(liveNow())buildCar()},
-  preload:function(){try{new Image().src='car.png';new Image().src='car-top.png'}catch(e){}},
+  preload:function(){try{new Image().src='car.png';new Image().src='kodis.png';new Image().src='car-top.png'}catch(e){}},
   fb:function(im){im.parentNode.parentNode.innerHTML=carSvg(D.car)},
   tileErr:tileErr,lblClean:lblClean
 };
