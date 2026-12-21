@@ -1801,7 +1801,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 342</div>
+    <div id="verset">Versija 343</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5239,7 +5239,7 @@ function applyHome(h,age){
       }
       
   }
-  var kd=h&&h.kodis;if(kd&&typeof kd==='object'&&(kd.fuel!=null||kd.range!=null||kd.odo!=null||kd.lat!=null)){function nn(v){return v!=null&&v!==''&&isFinite(+v)?+v:null}D.kodis={fuel:nn(kd.fuel),range:nn(kd.range),odo:nn(kd.odo),lat:nn(kd.lat),lon:nn(kd.lon),unlocked:kd.unlocked==null?null:!!kd.unlocked,doors:!!kd.doors,windows:!!kd.windows,trunk:!!kd.trunk,hood:!!kd.hood,heat:kd.heat||null,at:Date.now()}}
+  var kd=h&&h.kodis;if(typeof kd==='string'){try{kd=JSON.parse(kd)}catch(e){kd=null}}if(kd&&typeof kd==='object'&&(kd.fuel!=null||kd.range!=null||kd.odo!=null||kd.lat!=null)){function nn(v){return v!=null&&v!==''&&isFinite(+v)?+v:null}D.kodis={fuel:nn(kd.fuel),range:nn(kd.range),odo:nn(kd.odo),lat:nn(kd.lat),lon:nn(kd.lon),unlocked:kd.unlocked==null?null:!!kd.unlocked,doors:!!kd.doors,windows:!!kd.windows,trunk:!!kd.trunk,hood:!!kd.hood,heat:kd.heat||null,at:Date.now()}}
   D.locks=(h.locks&&h.locks.length)?h.locks.map(function(l){return{n:l.n,ok:!!l.locked,door:l.door,bat:l.bat}}):null;
 }
 function liveNow(){return ROOT&&ROOT.isConnected&&!D.cpop&&!ROOT.querySelector('.track.drag')}
