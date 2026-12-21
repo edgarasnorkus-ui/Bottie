@@ -109,6 +109,11 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
 .wbal{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 2px 4px}
 .wsnd{margin-left:auto;min-height:40px;width:44px;padding:0;font-size:1.2rem}.w3t{min-height:40px;padding:0 12px;font-size:.95rem;margin-left:8px}.wsnd+.w3t{margin-left:8px}.wbal b{font-size:2.3rem;line-height:1}.wbal span{color:var(--muted);font-size:1rem}
 .wgoal{font-weight:800;margin:2px 2px 0;font-size:1.05rem}
+.wprog{margin:8px 2px 4px}.wp1{display:flex;align-items:baseline;gap:2px}.wp1 b{font-size:2rem;line-height:1;font-weight:800;color:var(--accent)}.wp1 i{font-style:normal;font-weight:800;color:var(--accent);font-size:1rem}.wp1 span{margin-left:auto;font-weight:700;font-size:.9rem;color:var(--muted)}
+.wbar{position:relative;height:14px;margin-top:10px;background:rgba(127,127,127,.18);border-radius:10px 3px 10px 3px}.wfill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:10px 3px 10px 3px;transition:width 1.4s cubic-bezier(.3,.7,.2,1)}
+.wbar u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--card);opacity:.85}.wbar s{position:absolute;bottom:100%;width:3px;margin-left:-1.5px;margin-bottom:2px;background:#E7A81C;border-radius:2px 2px 0 0}.wbar s.l{background:var(--ink);width:4px;margin-left:-2px}
+.wlb{position:relative;height:16px;margin-top:4px;font-size:.72rem;font-weight:700;color:var(--muted)}.wlb em{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}.wlb em:last-child{transform:translateX(-100%)}.wlb em.p{color:var(--accent)}
+.wlast{margin-top:6px;font-size:.85rem;color:var(--muted)}.wlast b{color:var(--ink)}
 .wnext{color:var(--muted);margin:2px 2px 10px;font-size:.92rem}
 .wbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .wbtns button{flex:1 1 auto}
@@ -1796,7 +1801,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 336</div>
+    <div id="verset">Versija 337</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6269,6 +6274,13 @@ function walLoadThree(cb){
   sc.onload=function(){fin(!!window.THREE)};sc.onerror=function(){fin(false)};
   sc.src='three.min.js';document.head.appendChild(sc);
   setTimeout(function(){if(window.__thr)fin(!!window.THREE)},9000)}
+function walMarks(it,goal){var ms=[],c=0;if(!it||!it.tx||!(goal>0))return ms;it.tx.slice().sort(function(a,b){return a.ts-b.ts}).forEach(function(t){c+=t.amt;if(t.amt>0)ms.push({f:Math.max(0,Math.min(1,c/goal)),amt:t.amt,ts:t.ts})});return ms.slice(-16)}
+function walHud(it,goal,bal){var F=Math.max(0,Math.min(1,bal/goal)),ms=walMarks(it,goal).filter(function(m){return m.f<=F+1e-6}),mx=Math.max.apply(null,ms.map(function(m){return m.amt}).concat([1])),pc=Math.floor(F*100+1e-6),stg=F>=1?4:Math.min(4,Math.floor(F*4)+1),last=ms[ms.length-1],h=document.createElement('div');h.className='wprog';
+  var tk='';ms.forEach(function(m,i){tk+='<s class="'+(i===ms.length-1?'l':'')+'" style="left:'+(m.f*100).toFixed(2)+'%;height:'+Math.round(5+11*m.amt/mx)+'px"></s>'});
+  var nt='';[.25,.5,.75].forEach(function(f){nt+='<u class="'+(F>=f-1e-6?'p':'')+'" style="left:'+f*100+'%"></u>'});
+  var lb='';[.25,.5,.75,1].forEach(function(f){lb+='<em class="'+(F>=f-1e-6?'p':'')+'" style="left:'+f*100+'%">'+(F>=f-1e-6?'✓ ':'')+Math.round(goal*f)+'</em>'});
+  h.innerHTML='<div class="wp1"><b>'+pc+'</b><i>%</i><span>'+(F>=1?'Tikslas pasiektas':'Etapas '+stg+' / 4')+'</span></div><div class="wbar"><div class="wfill" style="width:0"></div>'+nt+tk+'</div><div class="wlb">'+lb+'</div>'+(last?'<div class="wlast"><b>+'+kr(last.amt)+'</b> '+galDate(last.ts)+(ms.length>1?' · '+ms.length+' įnašai kelyje':'')+'</div>':'');
+  setTimeout(function(){var f=h.querySelector('.wfill');if(f)f.style.width=(F*100)+'%'},60);return h}
 function walMountT(host,sc,goal,bal,kid){
   var T3=THREE,cv=host.querySelector('canvas'),ov=host.querySelector('.w3o'),K=sc.tk||'rocket';
   var tok=WAL.tok=(WAL.tok||0)+1;
@@ -6299,6 +6311,13 @@ function walMountT(host,sc,goal,bal,kid){
   var stopObj=[];
   [.25,.5,.75,1].forEach(function(s,idx){var o={s:s,idx:idx,fin:idx===3,amt:Math.round(goal*s),pass:bal>=Math.round(goal*s)-0.001,q:at(s)};stopObj.push(o)});
   stopObj.forEach(function(o){W.stop(o,at)});
+  var mkObj=[];
+  (function(){var ms=walMarks(walItem(kid,false),goal).filter(function(m){return m.f<=Math.max(0,Math.min(1,bal/goal))+1e-6});if(!ms.length)return;var mx=Math.max.apply(null,ms.map(function(m){return m.amt})),sk=(W.dotS||.32)/.32,Y=new T3.Vector3(0,1,0);
+    var m1=new T3.MeshBasicMaterial({color:0xffc94a}),m2=new T3.MeshBasicMaterial({color:0xfff6d6});
+    ms.forEach(function(m,ix){var q=at(Math.min(.985,m.f)),P=q.p.slice();if(W.adjust)W.adjust(P,0);var up=vnrm(W.upAt?W.upAt(P):W.up),side=vnrm(vcross(q.t,up)),last=ix===ms.length-1,h=(1.6+3.2*m.amt/mx)*sk*(last?1.25:1),base=vadd(P,vmul(side,(ix%2?-1:1)*3.4*sk)),g=new T3.Group();
+      var st=new T3.CylinderGeometry(.13*sk,.13*sk,h,6);st.translate(0,h/2,0);g.add(new T3.Mesh(st,last?m2:m1));
+      var gem=new T3.Mesh(new T3.OctahedronGeometry(.6*sk*(last?1.35:1)),last?m2:m1);gem.position.set(0,h+.3*sk,0);g.add(gem);
+      g.position.set(base[0],base[1],base[2]);g.quaternion.setFromUnitVectors(Y,new T3.Vector3(up[0],up[1],up[2]));S.add(g);mkObj.push({g:g,f:m.f,gem:gem})})})();
   ov.innerHTML='';stopObj.forEach(function(o){var d=document.createElement('div');d.className='w3l';d.textContent=(o.pass?'✓ ':'')+o.amt+' kr';ov.appendChild(d);o.el=d});
   var DN=70,dots=mkPts(DN,true),dA=dots.geometry.attributes;for(i=0;i<DN;i++){var q0=at(i/(DN-1)),pp=q0.p.slice();if(W.adjust)W.adjust(pp,0);pp[1]+=W.dotY||0;dA.position.setXYZ(i,pp[0],pp[1],pp[2]);dA.size.setX(i,W.dotS||.32)}dA.position.needsUpdate=true;dA.size.needsUpdate=true;
   var PN=260,pts3=mkPts(PN,false),pA=pts3.geometry.attributes,parts=[],tNow=0;
@@ -6319,6 +6338,7 @@ function walMountT(host,sc,goal,bal,kid){
     dA.acol.needsUpdate=true;for(i=0;i<DN;i++){var passed=(i/(DN-1))<=frac;dA.acol.setXYZW(i,passed?1:.7,passed?.75:.82,passed?.35:1,passed?.8:.4)}
     var n=Math.min(PN,parts.length);for(i=0;i<n;i++){var p=parts[i],kf=p.t/p.life;pA.position.setXYZ(i,p.x,p.y,p.z);pA.acol.setXYZW(i,p.c[0],p.c[1],p.c[2],p.a*(1-kf));pA.size.setX(i,p.s0+(p.s1-p.s0)*kf)}
     for(i=n;i<PN;i++)pA.size.setX(i,0);pA.position.needsUpdate=pA.acol.needsUpdate=pA.size.needsUpdate=true;
+    mkObj.forEach(function(o){o.gem.rotation.y=tNow*1.6;var pop=frac>=o.f?Math.max(0,1-(frac-o.f)/.04):0;o.g.scale.setScalar(1+.45*pop)});
     R.render(S,cam);
     stopObj.forEach(function(o){v1.set(o.lab[0],o.lab[1],o.lab[2]);var zc=v1.clone().applyMatrix4(cam.matrixWorldInverse).z;if(zc>-.3||zc<-(W.labD||150)){o.el.style.display='none';return}v1.project(cam);o.el.style.display='';o.el.style.left=((v1.x*.5+.5)*100).toFixed(2)+'%';o.el.style.top=((1-(v1.y*.5+.5))*100).toFixed(2)+'%'});
     return {P:P,T:T}}
@@ -6556,6 +6576,7 @@ function renderWallet(){
     if(bal>=goal)nx.textContent='🎉 Tikslas pasiektas! Galite apsipirkti.';
     else{var st=[.25,.5,.75,1].map(function(f){return Math.round(goal*f)}).filter(function(a){return a>bal+0.001})[0];nx.textContent='Iki tikslo liko '+kr(goal-bal)+' · kitas sustojimas: '+kr(st)+' (liko '+kr(st-bal)+')'}
     w.appendChild(nx);
+    w.appendChild(walHud(it,goal,bal));
     var sc=walScene(it.theme,goal,bal,kid),host=document.createElement('div');host.className='wscene';host.innerHTML=sc.html;host.title='Paspauskite, kad pamatytumėte kelionę iš naujo';host.onclick=function(){WAL.pos[kid]=0;walAC();renderWallet()};w.appendChild(host);
     setTimeout(function(){if(host.isConnected)walMount(host,sc,goal,bal,kid)},30);
   }else{
