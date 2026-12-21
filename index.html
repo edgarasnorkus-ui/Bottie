@@ -1801,7 +1801,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 340</div>
+    <div id="verset">Versija 341</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4660,7 +4660,7 @@ function famFetch(){
       if(j&&j.error){FAMDBG='klaida: '+j.error;return}
       if(!h){FAMDBG='HA dar nieko neatsiuntė';return}
       if(j.age==null||j.age>1800){FAMDBG='HA duomenys seni ('+Math.round(j.age/60)+' min.)';return}
-      try{FAMLOCKS=h.locks||[];localStorage.setItem('bottie-locks',JSON.stringify(FAMLOCKS))}catch(e){}try{localStorage.setItem('bottie-rawhome',JSON.stringify({at:Date.now(),car:h.car||null,locks:h.locks||null}))}catch(e){}try{CARV.set(h)}catch(e){}
+      try{FAMLOCKS=h.locks||[];localStorage.setItem('bottie-locks',JSON.stringify(FAMLOCKS))}catch(e){}try{localStorage.setItem('bottie-rawhome',JSON.stringify({at:Date.now(),car:h.car||null,kodis:h.kodis||null,locks:h.locks||null}))}catch(e){}try{CARV.set(h)}catch(e){}
       var oldH=HAHOME,psig=nmSig(oldH);
       try{var hh=h.home;if(typeof hh==='string'){try{hh=JSON.parse(hh)}catch(e){hh=null}}HAHOME=hh&&typeof hh==='object'?Object.assign({at:Date.now()-Math.max(0,+j.age||0)*1000},hh):null;localStorage.setItem('bottie-home',JSON.stringify(HAHOME))}catch(e){}
       try{if(HAHOME&&HAHOME.media){var nw=Date.now();HAHOME.media.forEach(function(m){var p=NMVH[m.e];if(!p)return;if(nw>p.t||Math.abs((+m.vol||0)-p.v)<.025){delete NMVH[m.e];return}m.vol=p.v})}}catch(e){}
@@ -5077,10 +5077,19 @@ function wireSw(){var bs=ROOT.querySelectorAll('[data-cs]');for(var i=0;i<bs.len
 function buildCar(){
   var c=D.car;
   if(D.sel==='kodis'){
-    var kc=D.kodis&&D.kodis.lat!=null&&D.kodis.lon!=null?D.kodis:null,kb=kc||c,kpos=!!(kb&&kb.lat!=null&&kb.lon!=null&&isFinite(kb.lat)&&isFinite(kb.lon)),KM=kpos?mapHtml(kb):null;
+    var kc=D.kodis&&D.kodis.lat!=null&&D.kodis.lon!=null?{lat:D.kodis.lat,lon:D.kodis.lon,place:''}:null,kb=kc||c,kpos=!!(kb&&kb.lat!=null&&kb.lon!=null&&isFinite(kb.lat)&&isFinite(kb.lon)),KM=kpos?mapHtml(kb):null;
     if(KM&&!kc){KM.band=KM.band.replace('<div class="mk"></div>','');KM.chip=KM.chip.replace(/<span>[^<]*<\/span>(<small>[^<]*<\/small>)?/,'<span>Vieta dar nežinoma</span>')}
-    ROOT.innerHTML='<div class="cvc hero'+(kpos?' hm':'')+'">'+(kpos?KM.band+KM.chip:'')+'<div class="nm">'+carSw(c)+'</div><div class="carwrap"><div class="carimg'+(D.animIn?' in':'')+'" style="aspect-ratio:1100/509"><div class="gnd"></div><img src="kodis.png" alt=""></div></div><div class="brow"><div class="p" style="color:var(--muted)">Duomenų dar nėra</div></div></div>';
-    D.animIn=false;wireSw();placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);var kim=ROOT.querySelector('.carimg img');if(kim)kim.addEventListener('load',placeDot);return}
+    var kd=D.kodis,ico={lock:'<svg viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>',open:'<svg viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-5a4 4 0 0 1 8 0"/></svg>',car:'<svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',fuel:'<svg viewBox="0 0 24 24"><path d="M14 11h1a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0v-7l-3 -3"/><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14"/><path d="M3 20h12"/><path d="M18 7v1a1 1 0 0 0 1 1h1"/><path d="M4 11h10"/></svg>',dist:'<svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7H12"/></svg>'};
+    var ksi=function(ic,k,v,on){return '<div class="si'+(on?' on':'')+'">'+ico[ic]+'<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div></div>'};
+    var body='',kodisBody='';
+    if(kd){
+      var op=[];if(kd.doors)op.push('durys');if(kd.windows)op.push('langai');if(kd.trunk)op.push('bagažinė');if(kd.hood)op.push('kapotas');
+      var fu=kd.fuel!=null?Math.max(0,Math.min(100,Math.round(kd.fuel))):null,low=fu!=null&&fu<15;
+      var hv=kd.heat&&!/^(off|none|unknown|unavailable|inactive)$/i.test(kd.heat);body='<div class="srow" style="grid-template-columns:repeat('+((kd.unlocked==null?0:1)+1+(hv?1:0))+',1fr)">'+(kd.unlocked==null?'':ksi(kd.unlocked?'open':'lock','Spyna',kd.unlocked?'Atrakinta':'Užrakinta',!kd.unlocked))+ksi('car','Durys ir langai',op.length?'Atidaryta: '+op.join(', '):'Uždaryta',!op.length)+(kd.heat&&!/^(off|none|unknown|unavailable|inactive)$/i.test(kd.heat)?ksi('fuel','Šildymas','Veikia',true):'')+'</div>';
+      kodisBody='<div class="brow"><div class="p" style="color:'+(low?'var(--bad)':'var(--ink)')+'">'+ico.fuel+(fu!=null?fu+' %':'–')+'</div><div class="track"><div class="f" style="width:'+Math.max(2,fu||0)+'%;background-size:'+(10000/Math.max(2,fu||0))+'% 100%'+(low?';background:var(--bad)':'')+'"></div></div><div class="r">'+ico.dist+(kd.range!=null?Math.round(kd.range)+' km':'–')+'</div></div>';
+    }else kodisBody='<div class="brow"><div class="p" style="color:var(--muted)">Duomenų dar nėra</div></div>';
+    ROOT.innerHTML='<div class="cvc hero'+(kpos?' hm':'')+'">'+(kpos?KM.band+KM.chip:'')+'<div class="nm">'+carSw(c)+'</div>'+(kd&&kd.odo!=null?'<div class="odo">'+Math.round(kd.odo).toLocaleString('sv-SE')+' km</div>':'')+body+'<div class="carwrap"><div class="carimg'+(D.animIn?' in':'')+'" style="aspect-ratio:1100/509"><div class="gnd"></div><img src="kodis.png" alt=""></div></div>'+kodisBody+'</div>';
+    D.animIn=false;wireSw();if(kc)geoLookup(kc);placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);var kim=ROOT.querySelector('.carimg img');if(kim)kim.addEventListener('load',placeDot);return}
   var tl=(D.locks||[]).filter(function(l){return /tesla/i.test(l.n)})[0];
   if(!c){ROOT.innerHTML='';return}
   var I={
@@ -5230,12 +5239,13 @@ function applyHome(h,age){
       }
       
   }
+  var kd=h&&h.kodis;if(kd&&typeof kd==='object'&&(kd.fuel!=null||kd.range!=null||kd.odo!=null||kd.lat!=null)){function nn(v){return v!=null&&v!==''&&isFinite(+v)?+v:null}D.kodis={fuel:nn(kd.fuel),range:nn(kd.range),odo:nn(kd.odo),lat:nn(kd.lat),lon:nn(kd.lon),unlocked:kd.unlocked==null?null:!!kd.unlocked,doors:!!kd.doors,windows:!!kd.windows,trunk:!!kd.trunk,hood:!!kd.hood,heat:kd.heat||null,at:Date.now()}}
   D.locks=(h.locks&&h.locks.length)?h.locks.map(function(l){return{n:l.n,ok:!!l.locked,door:l.door,bat:l.bat}}):null;
 }
 function liveNow(){return ROOT&&ROOT.isConnected&&!D.cpop&&!ROOT.querySelector('.track.drag')}
 function seed(){
   if(seeded)return;seeded=true;
-  try{var rh=JSON.parse(localStorage.getItem('bottie-rawhome')||'null');if(rh&&rh.car&&rh.car.soc!=null&&Date.now()-rh.at<6*36e5){applyHome(rh,Math.round((Date.now()-rh.at)/1000));return}}catch(e){}
+  try{var rh=JSON.parse(localStorage.getItem('bottie-rawhome')||'null');if(rh&&((rh.car&&rh.car.soc!=null)||rh.kodis)&&Date.now()-rh.at<6*36e5){applyHome(rh,Math.round((Date.now()-rh.at)/1000));return}}catch(e){}
   try{var sc=JSON.parse(localStorage.getItem('bottie-sscar')||'null');if(sc&&sc.soc!=null&&Date.now()-(sc.at||0)<6*36e5)D.car={soc:sc.soc,range:sc.range||0,charging:!!sc.charging,limit:sc.limit!=null?sc.limit:null,plugged:!!sc.plugged,lat:null,lon:null,place:sc.place||'',name:sc.name||'',power:sc.power!=null?+sc.power:null,eta:sc.eta!=null?+sc.eta:null,odo:null,posAge:0}}catch(e){}
 }
 var rz=0;
