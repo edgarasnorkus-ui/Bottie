@@ -1444,7 +1444,7 @@ html[data-look="a"] #cal .ev{border-radius:14px}
 @media (min-width:700px){.pxc{max-width:540px}}
 .px2w{display:none}.px2a{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-radius:18px 3px 18px 3px;padding:14px 18px;background:color-mix(in srgb,var(--accent) 16%,transparent);margin-bottom:12px}.px2a span{display:block;font-size:.8rem;color:var(--muted);font-weight:700}.px2a b{display:block;font-size:1.7rem;font-weight:800;line-height:1.15;color:var(--ink)}.px2r{text-align:right;font-size:.85rem;color:var(--muted);line-height:1.35}.px2r i{font-style:normal;font-weight:800;color:var(--accent)}
 .px2c2{border-radius:18px 3px 18px 3px;padding:14px 16px 12px;background:var(--card)}.px2t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;margin-bottom:4px}.px2t span:last-child{font-weight:600;font-size:.82rem;color:var(--muted)}.px2f{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-top:2px}
-@media (min-width:900px) and (orientation:landscape){#pbody{display:grid;grid-template-columns:minmax(0,540px) minmax(0,540px);gap:16px;align-items:start}.px2w{display:block}}
+@media (min-width:900px) and (orientation:landscape){#pbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;max-width:1100px}#pbody>.pxc{max-width:none}.px2w{display:flex;flex-direction:column}.px2c2{flex:1;display:flex;flex-direction:column}.px2c2>div:nth-child(2){flex:1;min-height:0;display:flex;align-items:center}.px2c2 svg{display:block;width:100%;height:auto;max-height:100%}}
 .pxh{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px}
 .pxl{font-size:.95rem;font-weight:700;color:var(--ink)}
 .pxp{font-size:.8rem;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:2px 11px;white-space:nowrap}
@@ -1804,7 +1804,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 345</div>
+    <div id="verset">Versija 346</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3714,7 +3714,7 @@ function px2(td,tm,cs){
   hd.innerHTML='<span>Dygnet</span><span>'+(U&&U.kwh!=null?fl(U.kwh)+' kWh · '+fl(U.cost,0)+' kr hittills':'')+'</span>';card.appendChild(hd);
   var tEnd=T0+DAY;if(wE!=null&&wE>tEnd)tEnd=Math.min(sl[sl.length-1].t+sl[sl.length-1].p,wE+2*3600000);
   var pts=sl.filter(function(a){return a.t+a.p>T0&&a.t<tEnd});
-  var W=356,X0=4,X1=352,PT=14,PB=124,BB=170,sp=tEnd-T0;
+  var W=356,X0=4,X1=352,PT=14,PB=178,BB=244,sp=tEnd-T0;
   function xx(t){return X0+(X1-X0)*(t-T0)/sp}
   var vmn=Math.min.apply(null,pts.map(function(a){return a.v})),vmx=Math.max.apply(null,pts.map(function(a){return a.v})),vr=(vmx-vmn)||1;
   function yy(v){return PB-(PB-PT-14)*(v-vmn)/vr}
@@ -3723,13 +3723,13 @@ function px2(td,tm,cs){
   var ln='';pts.forEach(function(a,i){var x=xx(Math.max(a.t,T0)),x2=xx(Math.min(a.t+a.p,tEnd));ln+=(i?' L':'M')+x.toFixed(1)+' '+yy(a.v).toFixed(1)+' L'+x2.toFixed(1)+' '+yy(a.v).toFixed(1)});
   g+='<path d="'+ln+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>';
   var cn=(PTOD&&PTOD.nodes?PTOD.nodes:[]).filter(function(n){return n.consumption!=null&&new Date(n.from).getTime()>=T0&&new Date(n.from).getTime()<tEnd}),cm=Math.max.apply(null,cn.map(function(n){return n.consumption}).concat([.1]));
-  cn.forEach(function(n){var t=new Date(n.from).getTime(),bh=3+26*n.consumption/cm,x=xx(t),bw=xx(t+3600000)-x-1.5;g+='<rect x="'+x.toFixed(1)+'" y="'+(BB-bh).toFixed(1)+'" width="'+Math.max(1,bw).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="var(--ink)" opacity=".42" rx="1"/>'});
+  cn.forEach(function(n){var t=new Date(n.from).getTime(),bh=3+36*n.consumption/cm,x=xx(t),bw=xx(t+3600000)-x-1.5;g+='<rect x="'+x.toFixed(1)+'" y="'+(BB-bh).toFixed(1)+'" width="'+Math.max(1,bw).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="var(--ink)" opacity=".42" rx="1"/>'});
   if(now>=T0&&now<tEnd){var cur=null;pts.forEach(function(a){if(a.t<=now&&now<a.t+a.p)cur=a});
     var nx=xx(now);g+='<line x1="'+nx.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y1="4" y2="'+(BB)+'" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>';
     if(cur){var ly=yy(cur.v);g+='<circle cx="'+nx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="'+(nx>260?nx-6:nx+6).toFixed(1)+'" y="'+Math.max(26,ly-9).toFixed(1)+'" text-anchor="'+(nx>260?'end':'start')+'" style="font-size:12px;font-weight:700;fill:var(--ink)">nu '+cur.v+' öre</text>'}}
-  for(var h=T0;h<=tEnd+1;h+=6*3600000){var hh=new Date(h).getHours();g+='<text x="'+Math.min(xx(h),W-10).toFixed(1)+'" y="188" text-anchor="'+(h===T0?'start':'middle')+'" style="font-size:11px;fill:var(--muted)">'+(hh<10?'0':'')+hh+'</text>'}
+  for(var h=T0;h<=tEnd+1;h+=6*3600000){var hh=new Date(h).getHours();g+='<text x="'+Math.min(xx(h),W-10).toFixed(1)+'" y="262" text-anchor="'+(h===T0?'start':'middle')+'" style="font-size:11px;fill:var(--muted)">'+(hh<10?'0':'')+hh+'</text>'}
   if(wS!=null&&wS<tEnd)g+='<text x="'+xx(Math.max(wS,T0)).toFixed(1)+'" y="'+(PB+11)+'" text-anchor="start" style="font-size:11px;fill:var(--accent);font-weight:700">'+hhmm(wS).slice(0,2)+'</text><text x="'+xx(Math.min(wE,tEnd)).toFixed(1)+'" y="'+(PB+11)+'" text-anchor="end" style="font-size:11px;fill:var(--accent);font-weight:700">'+hhmm(wE).slice(0,2)+'</text>';
-  var sv=document.createElement('div');sv.innerHTML='<svg viewBox="0 0 356 194" width="100%" role="img" aria-label="Elpris och förbrukning över dygnet, med billigaste laddfönstret markerat">'+g+'</svg>';card.appendChild(sv);
+  var sv=document.createElement('div');sv.innerHTML='<svg viewBox="0 0 356 268" width="100%" role="img" aria-label="Elpris och förbrukning över dygnet, med billigaste laddfönstret markerat">'+g+'</svg>';card.appendChild(sv);
   var imx=pts.reduce(function(m,a){return a.v>m.v?a:m},pts[0]),sum=0;pts.forEach(function(a){sum+=a.v});
   var ft=document.createElement('div');ft.className='px2f';ft.innerHTML='<span>Dyrast '+hhmm(imx.t).slice(0,2)+'–'+hhmm(imx.t+imx.p).slice(0,2)+' · '+imx.v+' öre</span><span>Snitt '+Math.round(sum/pts.length)+' öre</span>';card.appendChild(ft);
   c2.appendChild(card);return c2}
