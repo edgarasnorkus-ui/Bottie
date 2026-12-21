@@ -1777,7 +1777,7 @@ body.disp main{padding:10px 22px 48px}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 333</div>
+    <div id="verset">Versija 334</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4639,6 +4639,7 @@ function famFetch(){
       try{FAMLOCKS=h.locks||[];localStorage.setItem('bottie-locks',JSON.stringify(FAMLOCKS))}catch(e){}try{localStorage.setItem('bottie-rawhome',JSON.stringify({at:Date.now(),car:h.car||null,locks:h.locks||null}))}catch(e){}try{CARV.set(h)}catch(e){}
       var oldH=HAHOME,psig=nmSig(oldH);
       try{var hh=h.home;if(typeof hh==='string'){try{hh=JSON.parse(hh)}catch(e){hh=null}}HAHOME=hh&&typeof hh==='object'?Object.assign({at:Date.now()-Math.max(0,+j.age||0)*1000},hh):null;localStorage.setItem('bottie-home',JSON.stringify(HAHOME))}catch(e){}
+      try{if(HAHOME&&HAHOME.media){var nw=Date.now();HAHOME.media.forEach(function(m){var p=NMVH[m.e];if(!p)return;if(nw>p.t||Math.abs((+m.vol||0)-p.v)<.025){delete NMVH[m.e];return}m.vol=p.v})}}catch(e){}
       var same=false;try{same=!!(oldH&&HAHOME&&psig===nmSig(HAHOME));if(same&&HAHOME.media&&oldH.media){HAHOME.media.forEach(function(m,i){var o=oldH.media[i];if(o){o.pos=m.pos;o.upd=m.upd;HAHOME.media[i]=o}})}}catch(e){same=false}
       try{if(!same&&NMFULL&&!(document.activeElement&&document.activeElement.type==='range'))nmFullRender()}catch(e){}
       try{if(!same&&$('v-home').classList.contains('on')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderHome()}catch(e){}
@@ -5396,6 +5397,7 @@ function wiSvg(k){var b='';
 function haMk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
 var NMTICKS=[],NMTT=null,NMPT=null,NMED=false;
+var NMVH={};
 function nmAfter(){setTimeout(famFetch,2200);setTimeout(famFetch,5500)}
 function nmFmt(x){x=Math.max(0,Math.round(x));var m=Math.floor(x/60),s=x%60;return m+':'+(s<10?'0':'')+s}
 var NMI={prev:'<path d="M6 5v14M19 5L9 12l10 7z"/>',next:'<path d="M18 5v14M5 5l10 7-10 7z"/>',play:'<path d="M7 4.500l13 7.500-13 7.500z"/>',pause:'<path d="M8 5v14M16 5v14"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6"/>',note:'<path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M13 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M9 17V4h10v13M9 8h10"/>'};
@@ -5438,7 +5440,7 @@ function nmProg(m,ticks){if(!(m.dur>0&&m.pos!=null&&!isNaN(+m.pos)))return null;
     mediaSend(m.e,'seek',{pos:np}).then(function(ok){if(ok){nmSave(nmMedia());nmAfter()}})};
   return pg}
 function nmVolEl(m){if(m.vol==null||isNaN(+m.vol))return null;var vw=haMk('label','nm-vr'),ic=haMk('span');ic.appendChild(nmIc('vol'));var rg=document.createElement('input');rg.type='range';rg.min=0;rg.max=100;rg.value=Math.round(Math.max(0,Math.min(1,+m.vol))*100);rg.setAttribute('aria-label','Garsumas');
-  var vt=null;rg.oninput=function(){clearTimeout(vt);var v=+rg.value;rg.style.setProperty('--p',v+'%');vt=setTimeout(function(){m.vol=v/100;mediaSend(m.e,'volume',{vol:v/100}).then(function(ok){if(ok)nmSave(nmMedia())})},350)};
+  var vt=null;rg.oninput=function(){clearTimeout(vt);var v=+rg.value;rg.style.setProperty('--p',v+'%');vt=setTimeout(function(){m.vol=v/100;NMVH[m.e]={v:v/100,t:Date.now()+10000};mediaSend(m.e,'volume',{vol:v/100}).then(function(ok){if(ok)nmSave(nmMedia())})},350)};
   rg.style.setProperty('--p',rg.value+'%');vw.appendChild(ic);vw.appendChild(rg);return vw}
 function nmSub(m){return m.st==='playing'?'spelar nu':m.st==='paused'?'pausad':m.st==='off'?'av':'vilar'}
 function nmPhase(el){try{el.style.animationDelay=(-((Date.now()/1000)%18)).toFixed(2)+'s'}catch(e){}}
