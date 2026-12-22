@@ -1246,7 +1246,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .ha-sec b{display:inline-flex;align-items:center}.ha-tl h3{display:flex;align-items:center}.ha-tl h3 span.ha-ti{width:26px;height:26px;margin-right:8px}
 .ha-sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .ha-sec b{font-size:1rem}.ha-sec span{font-size:.8rem;font-weight:800;border-radius:12px;padding:4px 10px;background:var(--t1);color:var(--ha-g,#1F6F60)}
-.ha-fam{display:flex;gap:4px}
+.ha-fam{display:flex;gap:4px}.ha-bt{display:flex;align-items:center;gap:5px;margin-top:3px;color:var(--muted);font-size:11px;line-height:1}.ha-bx{position:relative;width:20px;height:10px;box-sizing:border-box;border:1px solid currentColor;border-radius:3px 1px 3px 1px;padding:1px;flex:none}.ha-bx:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}.ha-bx i{display:block;height:100%;background:#1F8F7A;border-radius:2px 0 2px 0}.ha-bt.lo{color:#C0392B}.ha-bt.lo .ha-bx i{background:#C0392B}.ha-bp{font-variant-numeric:tabular-nums}.ha-bz{width:10px;height:10px;fill:#1F8F7A;stroke:#1F8F7A;stroke-width:1.5;stroke-linejoin:round;flex:none}
 .ha-p{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
 .ha-av{position:relative;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
 .ha-av .av{width:50px;height:50px}
@@ -1843,7 +1843,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 362</div>
+    <div id="verset">Versija 363</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4882,7 +4882,7 @@ function famFetch(){
       try{var k=h.car;if(k&&k.soc!=null)SSO.setCar({soc:Math.floor((k.usable!=null&&k.usable!==''&&+k.usable>0?+k.usable:k.soc)+1e-6),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,plugged:!!k.plugged,power:k.power!=null?+k.power:0,limit:k.limit!=null?Math.round(k.limit):null,place:(k.place==='Hemma'?'Namie':(k.place||'')),name:k.name||'',eta:k.eta!=null?+k.eta:null,clim:(k.climate===true||k.climate==='on'||k.climate==='heat_cool'||k.climate==='heat'||k.climate==='cool'||k.climate==='auto')})}catch(e){}
       if(!h.people||!h.people.length){FAMDBG='HA nesiunčia žmonių (people)';return}
       FAMDBG='';FAMAGE=j.age;
-      var l=h.people.map(function(p){return{n:p.n,st:p.st,mins:p.mins,km:p.km,dir:p.dir}});
+      var l=h.people.map(function(p){return{n:p.n,st:p.st,mins:p.mins,km:p.km,dir:p.dir,bat:p.bat,chg:p.chg}});
       SSO.setPeople(l);
     }).catch(function(){FAMDBG='nepavyko prisijungti'})}catch(e){FAMDBG='klaida'}}
 var SSO=(function(){
@@ -5922,6 +5922,10 @@ function renderHomeA(){
         av.style.cursor='pointer';av.addEventListener('click',function(e){e.stopPropagation();prOn();prOff();setTimeout(call,220)});
         nr.appendChild(tb)}
       var pg=haMk('div','ha-pt');pg.appendChild(nr);pg.appendChild(s2);
+      try{var bv=p.bat!=null&&p.bat!==''&&!isNaN(+p.bat)?Math.max(0,Math.min(100,Math.round(+p.bat))):null;
+        if(bv!=null){var bt=haMk('div','ha-bt'+(bv<=20?' lo':'')),bx=haMk('span','ha-bx'),bi=haMk('i');bi.style.width=Math.max(bv,4)+'%';bx.appendChild(bi);bt.appendChild(bx);bt.appendChild(haMk('span','ha-bp',bv+' %'));
+          if(p.chg===true||p.chg==='true'||p.chg===1){var bz=icoSvg('<path d="M13 3 6 13.500h5L10 21l7-10.500h-5z"/>');bz.setAttribute('class','ha-bz');bt.appendChild(bz)}
+          bt.setAttribute('aria-label','Telefono baterija '+bv+' %'+(p.chg===true?', kraunasi':''));pg.appendChild(bt)}}catch(e){}
       pe.appendChild(av);pe.appendChild(pg);row.appendChild(pe)});
     fc.appendChild(row)}
   else fc.appendChild(haMk('div','ha-sub',FAMDBG||'Kraunama…'));
