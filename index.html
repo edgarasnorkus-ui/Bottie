@@ -1843,7 +1843,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 360</div>
+    <div id="verset">Versija 362</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -2427,7 +2427,8 @@ function dayFacts(){
 var lastFact='',botN=0,botIdle=null,botBubbleT=null;
 var LTV=null;
 function voiceScore(v){var n=(v.name||'').toLowerCase(),sc=0;if(/premium|enhanced|neural|natural|siri/.test(n))sc+=5;if(/compact/.test(n))sc-=2;if(v.localService===false)sc+=1;return sc}
-function loadVoices(){try{var vs=window.speechSynthesis.getVoices()||[];var l=vs.filter(function(v){return /^lt([-_]|$)/i.test(v.lang||'')||/lithuan|lietuv/i.test(v.name||'')});l.sort(function(x,y){return voiceScore(y)-voiceScore(x)});if(l.length)LTV=l[0]}catch(e){}}
+var SVV=null,SAYLANG='lt';
+function loadVoices(){try{var vs=window.speechSynthesis.getVoices()||[];var sl=vs.filter(function(v){return /^sv([-_]|$)/i.test(v.lang||'')});sl.sort(function(x,y){return voiceScore(y)-voiceScore(x)});if(sl.length)SVV=sl[0];var l=vs.filter(function(v){return /^lt([-_]|$)/i.test(v.lang||'')||/lithuan|lietuv/i.test(v.name||'')});l.sort(function(x,y){return voiceScore(y)-voiceScore(x)});if(l.length)LTV=l[0]}catch(e){}}
 loadVoices();
 try{window.speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){try{window.speechSynthesis.onvoiceschanged=loadVoices}catch(e2){}}
 function ltPl(n,a,b,c){var m=n%10,h=n%100;return (m===1&&h!==11)?a:(m===0||(h>=11&&h<=19))?c:b}
@@ -2479,6 +2480,7 @@ function ltSpeak(t){
 }
 function speakable(t){return ltSpeak(t)}
 function botSay(text,speak,cheer,spoken){
+  var sayL=SAYLANG;SAYLANG='lt';
   var b=$('bubble');b.style.pointerEvents='';window.__keepB=0;b.textContent=text;b.classList.add('show');clearTimeout(botBubbleT);
   var after=window.__afterSay;window.__afterSay=null;
   var myId=(window.__bsid=(window.__bsid||0)+1);
@@ -2488,7 +2490,7 @@ function botSay(text,speak,cheer,spoken){
   try{
     var ss=window.speechSynthesis;if(!ss){if(after)setTimeout(after,300);return}
     loadVoices();
-    var sp=speakable(spoken||text),parts=[];
+    var sp=sayL==='sv'?String(spoken||text).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,''):speakable(spoken||text),parts=[];
     (sp.match(/[^.!?]+[.!?]*/g)||[sp]).forEach(function(x){x=x.trim();if(!x)return;
       if(x.length>70){var cs=x.split(/(?<=[,;:])\s+/),cur='';cs.forEach(function(c){if((cur+' '+c).length>70&&cur){parts.push(cur.trim());cur=c}else cur=cur?cur+' '+c:c});if(cur)parts.push(cur.trim())}
       else parts.push(x)});
@@ -2496,9 +2498,9 @@ function botSay(text,speak,cheer,spoken){
       if(!REC)audSess('playback');
       try{ss.resume()}catch(e){}
       parts.forEach(function(p){
-        var u=new SpeechSynthesisUtterance(p);u.lang='lt-LT';
+        var u=new SpeechSynthesisUtterance(p);u.lang=sayL==='sv'?'sv-SE':'lt-LT';
         u.pitch=cheer?1.1:1.0;u.rate=cheer?0.98:0.94;u.volume=1
-        if(LTV)u.voice=LTV;
+        if(sayL==='sv'){if(SVV)u.voice=SVV}else if(LTV)u.voice=LTV;
         if(p===parts[parts.length-1]){u.onend=function(){hideB(2200);if(after)setTimeout(after,600)};u.onerror=function(){hideB(3000);if(after)setTimeout(after,600)}}
         ss.speak(u);
       });
@@ -2782,19 +2784,23 @@ function nluCtx(){
   for(i=0;i<14;i++){var d=new Date(d0);d.setDate(d.getDate()+i);var dk=dkey(d);dayList(d).forEach(function(e){ev.push({date:dk,time:e.time||'',title:e.title,child:e.child||'',done:!!(e.acks&&e.acks[dk])})})}
   var rem=notes.filter(function(n){return n.text&&n.due&&!n.deleted&&!n.ack&&n.kind===undefined}).slice(0,15).map(function(n){var dd=new Date(n.due);return{text:n.text,due:dkey(dd)+'T'+('0'+dd.getHours()).slice(-2)+':'+('0'+dd.getMinutes()).slice(-2)}});
   var raw=schoolRaw();if(raw&&raw.children){var lim=dkey(new Date(d0.getTime()+7*864e5)),t0=dkey(d0);Object.keys(raw.children).forEach(function(n){raw.children[n].forEach(function(x){if(x.d>=t0&&x.d<=lim&&sc.length<30)sc.push({child:n,date:x.d,time:x.t||'',title:x.title})})})}
-  return{now:dkey(now)+'T'+('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2),weekday:wd[now.getDay()],kids:cfgItem().children.map(function(c){return c.name}),events:ev,reminders:rem,school:sc,history:NLU_HIST.slice(-6),canvas:nluCanvas()};
+  return{now:dkey(now)+'T'+('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2),weekday:wd[now.getDay()],kids:cfgItem().children.map(function(c){return c.name}),events:ev,reminders:rem,school:sc,history:NLU_HIST.slice(-6),canvas:nluCanvas(),vehicles:nluVeh(),player:nluPlayer(),lang:vLang(NLU_LASTTXT||'')};
 }
+var NLU_LASTTXT='';
+function nluVeh(){var o={},c=hxCar(),k=kodisRaw();if(c)o.tesla={name:c.name||'Pūkė',batteryPercent:c.soc,rangeKm:c.range,charging:!!c.charging,plugged:!!c.plugged,limitPercent:c.limit};if(k&&k.fuel!=null)o.kodis={fuelLiters:fuelL(k.fuel),tankLiters:TANK_L,rangeKm:k.range,odometerKm:k.odo,locked:k.unlocked==null?null:!k.unlocked};return o}
+function nluPlayer(){var m=vMedia();return m?{name:m.n,state:m.st,title:m.title,artist:m.artist,volume:m.vol}:null}
 function nluCanvas(){var r=canvasRaw(),o=[];if(!r||!r.children)return o;Object.keys(r.children).forEach(function(n){var c=r.children[n];c.missing.slice(0,10).forEach(function(x){o.push({child:n,kind:'missing',title:x.title,course:x.course,due:x.due})});c.news.slice(0,5).forEach(function(x){o.push({child:n,kind:'announcement',title:x.title,course:x.course,date:x.at,text:(x.text||'').slice(0,150)})});c.msgs.slice(0,5).forEach(function(x){o.push({child:n,kind:'message',subject:x.subject,from:x.from,unread:x.unread})});c.grades.forEach(function(g){o.push({child:n,kind:'grade',course:g.course,grade:g.grade,score:g.score})})});return o}
 function nluCall(text,cb){
-  var c=schoolCfg();if(!c){cb({error:'no cfg'});return}
+  var c=schoolCfg();if(!c){cb({error:'no cfg'});return}NLU_LASTTXT=text;
   var ac=new AbortController(),tmo=setTimeout(function(){ac.abort()},30000);
   fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},signal:ac.signal,body:JSON.stringify({op:'nlu',key:c.key,text:text,ctx:nluCtx()})})
     .then(function(r){return r.text()}).then(function(tx){clearTimeout(tmo);var j;try{j=JSON.parse(tx)}catch(e){cb({error:'Netikėtas atsakymas'});return}cb(j)})
     .catch(function(e){clearTimeout(tmo);cb({error:e&&e.name==='AbortError'?'Per ilgai laukta':'Nepavyko prisijungti'})});
 }
 function nluApply(j,text){
-  if(j.error)return{s:'Nesupratau. '+(j.error==='unauthorized'?'Neteisingas raktas.':'')+' Pabandyk pasakyti paprasčiau.'};
-  var made=[],acked=[],kids=cfgItem().children.map(function(c){return c.name}),fo=function(x){return String(x).toLowerCase().replace(/[ąä]/g,'a').replace(/č/g,'c').replace(/[ęė]/g,'e').replace(/į/g,'i').replace(/š/g,'s').replace(/[ųū]/g,'u').replace(/ž/g,'z')},fails=0;
+  var LG=(j&&j.lang==='sv')||(!(j&&j.lang)&&vLang(text)==='sv')?'sv':'lt',svx=LG==='sv';
+  if(j.error)return{s:svx?'Det där förstod jag inte. '+(j.error==='unauthorized'?'Fel nyckel. ':'')+'Försök säga det enklare.':'Nesupratau. '+(j.error==='unauthorized'?'Neteisingas raktas.':'')+' Pabandyk pasakyti paprasčiau.',lang:LG};
+  var acted=0,cq='',made=[],acked=[],kids=cfgItem().children.map(function(c){return c.name}),fo=function(x){return String(x).toLowerCase().replace(/[ąä]/g,'a').replace(/č/g,'c').replace(/[ęė]/g,'e').replace(/į/g,'i').replace(/š/g,'s').replace(/[ųū]/g,'u').replace(/ž/g,'z')},fails=0;
   (j.actions||[]).forEach(function(a){try{
     if(a.type==='add_event'){
       var dt=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?new Date(a.date+'T12:00:00'):null,tm=/^\d{1,2}:\d{2}$/.test(a.time||'')?('0'+a.time).slice(-5):'';
@@ -2812,25 +2818,121 @@ function nluApply(j,text){
       if(!hit.length){fails++;return}
       var stamp=(myName()?myName()+' ':'')+hhmm(Date.now());
       hit.forEach(function(e){e.acks=e.acks||{};e.acks[dk2]=stamp;touch(e);acked.push({e:e,dk:dk2})});
+    }else if(a.type==='charge'){
+      var cc=hxCar(),on=!!a.on;if(!cc){fails++;return}
+      var cnm=cc.name||'Pūkė';
+      if(on&&cc.charging||!on&&!cc.charging){acted++;return}
+      VCONF={t:Date.now(),lang:LG,fn:function(){return CARV.charge(on).then(function(ok){return {s:ok?(on?(svx?'Laddningen startar.':'Pradedu krauti.'):(svx?'Laddningen stoppas.':'Sustabdau krovimą.')):(svx?'Det gick inte att skicka kommandot.':'Nepavyko išsiųsti komandos.'),lang:LG}})}};
+      cq=on?(svx?'Ska jag börja ladda '+cnm+'?':'Pradėti krauti '+cnm+'?'):(svx?'Ska jag sluta ladda '+cnm+'?':'Sustabdyti '+cnm+' krovimą?');
+    }else if(a.type==='player'){
+      var pc={play:'play',pause:'pause',next:'next',prev:'prev',vol_up:'volup',vol_down:'voldown'}[a.cmd];if(!pc){fails++;return}
+      acted++;voicePlayer(pc,LG).then(function(r){if(r&&r.s)botSay(r.s,false)});
     }else fails++;
   }catch(x){fails++}});
   if(made.length||acked.length){save();try{render();check();renderCal();renderHome();dispRefresh()}catch(e){}}
-  var say=String(j.say||'').trim()||(made.length||acked.length?'Padaryta.':'Nesupratau.');
-  if(fails)say+=' (Kai ko nepavyko padaryti.)';
+  var say=String(j.say||'').trim()||(made.length||acked.length||acted?(svx?'Klart.':'Padaryta.'):(svx?'Det förstod jag inte.':'Nesupratau.'));
+  if(cq)say=cq;
+  if(fails)say+=svx?' (Något gick inte att göra.)':' (Kai ko nepavyko padaryti.)';
   NLU_HIST.push({user:text,bottie:say});if(NLU_HIST.length>8)NLU_HIST.shift();
-  var res={s:say};
-  if(j.ask&&!made.length&&!acked.length){res.ask=1;NLU_ASK=Date.now()}else NLU_ASK=0;
+  var res={s:say,lang:LG};
+  if(cq){res.ask=1;NLU_ASK=0}else if(j.ask&&!made.length&&!acked.length){res.ask=1;NLU_ASK=Date.now()}else NLU_ASK=0;
   if(made.length||acked.length)res.undoFn=function(){made.forEach(function(n){n.deleted=true;touch(n)});acked.forEach(function(x){if(x.e.acks)delete x.e.acks[x.dk];touch(x.e)});save();try{render();check();renderCal();renderHome();dispRefresh()}catch(e){}};
   return res;
 }
 function voiceFinish(res,text,viaV){
   if(viaV)window.__afterSay=function(){if(!REC&&!voiceOn&&recCanDo()){window.__viaVoice=true;cueBeep();recStart(!res.ask)}};
+  SAYLANG=res.lang||'lt';
   botSay(res.ask?res.s:'„'+text+'“ – '+res.s,true,false,res.say);
   if(res.call||res.undo||res.unack||res.undoFn)voiceShowCall(res);
+}
+
+var VCONF=null;
+function vLang(t){var x=String(t||'').toLowerCase();if(/[ąčęėįšųūž]/.test(x))return 'lt';if(/[åäö]/.test(x))return 'sv';
+  if(/\b(och|jag|bilen|bil|ladda|laddar|starta|spelaren|spela|batteri|hur|vad|är|det|kvar|nästa|pausa|låt|volym|höj|sänk|klockan|datum|bensin|tanken|ring|lägg|tänd|släck|ja|nej|vilken|idag|imorgon|imorgon|på|av|mycket)\b/.test(x))return 'sv';
+  return 'lt'}
+function vYes(t){return /^\s*(ja|jo|japp|jepp|ok|okej|visst|gör det|kör|absolut|taip|gerai|aišku|puiku|yes)(?=[\s.,!?]|$)/i.test(t)}
+function vNo(t){return /^\s*(nej|nä|nix|avbryt|låt bli|ne|nereikia|atšauk\w*|no)(?=[\s.,!?]|$)/i.test(t)}
+function vMedia(){var l=(HAHOME&&HAHOME.media||[]).filter(function(x){return x.e});return l.filter(function(x){return x.st==='playing'})[0]||l.filter(function(x){return x.st==='paused'})[0]||l[0]||null}
+function voicePlayer(cmd,L){
+  var sv=L==='sv',m=vMedia();
+  var T=function(a,b){return Promise.resolve({s:sv?a:b,lang:L})};
+  if(!m)return T('Jag hittar ingen spelare.','Neradau grotuvo.');
+  var pl=m.st==='playing',nm=m.n||'spelaren';
+  if(cmd==='play'&&pl)return T('Spelaren spelar redan.','Grotuvas jau groja.');
+  if(cmd==='pause'&&!pl)return T('Spelaren är redan pausad.','Grotuvas jau sustabdytas.');
+  var go=cmd==='play'||cmd==='pause'?'play_pause':cmd,ex=null;
+  if(cmd==='volup'||cmd==='voldown'){if(m.vol==null||isNaN(+m.vol))return T('Jag vet inte vilken volym den har just nu.','Nežinau dabartinio garsumo.');go='volume';ex={vol:Math.max(0,Math.min(1,Math.round((+m.vol+(cmd==='volup'?.1:-.1))*100)/100))}}
+  return mediaSend(m.e,go,ex).then(function(ok){
+    if(!ok)return {s:sv?'Det gick inte att styra spelaren.':'Nepavyko valdyti grotuvo.',lang:L};
+    try{if(go==='play_pause'){m.st=pl?'paused':'playing';nmSave(HAHOME.media)}if(go==='volume')m.vol=ex.vol}catch(e){}
+    try{nmAfter()}catch(e){}
+    var M={play:['Startar spelaren.','Įjungiu grotuvą.'],pause:['Pausar.','Pristabdau.'],next:['Nästa låt.','Kita daina.'],prev:['Föregående låt.','Ankstesnė daina.'],volup:['Högre volym.','Garsiau.'],voldown:['Lägre volym.','Tyliau.']}[cmd]||['Klart.','Padaryta.'];
+    return {s:sv?M[0]:M[1],lang:L}});
+}
+function voiceExtra(raw,L){
+  var t=String(raw).toLowerCase(),sv=L==='sv';
+  var kod=/kodis|škoda|skoda|kodiaq/.test(t),tes=/pūk|puk[eė]|tesla/.test(t),carw=kod||tes||/\bbil(en)?\b|automobil|mašin|\bauto\b/.test(t);
+  var qst=/hur mycket|hur full|hur långt|vad är|kiek|koks|kokia|\?/.test(t);
+  var chOn=/(börja|starta|påbörja|sätt igång|kör igång)\s+(att\s+)?ladda|ladda\s+bilen|pradėk\w*\s+(\w+\s+)?(krov|įkrov)|įjunk\w*\s+(\w+\s+)?(krov|įkrov)/.test(t);
+  var chOff=/(sluta|stoppa|avbryt|stäng av)\s+(att\s+)?(ladda|laddningen)|(stabdyk|sustabdyk|nutrauk|išjunk)\w*\s+(\w+\s+)?(krov|įkrov)/.test(t);
+  if((chOn||chOff)&&!qst){
+    var c=hxCar();if(!c)return {s:sv?'Jag har ingen bildata just nu.':'Neturiu automobilio duomenų.',lang:L};
+    var nm=c.name||'Pūkė';
+    if(chOn&&c.charging)return {s:sv?nm+' laddar redan.':nm+' jau kraunasi.',lang:L};
+    if(chOff&&!c.charging)return {s:sv?nm+' laddar inte just nu.':nm+' dabar nesikrauna.',lang:L};
+    if(chOn&&c.plugged===false)return {s:sv?nm+' är inte inkopplad, så jag kan inte starta laddningen.':nm+' neprijungtas, negaliu pradėti krauti.',lang:L};
+    VCONF={t:Date.now(),lang:L,fn:function(){return CARV.charge(!!chOn).then(function(ok){return {s:ok?(chOn?(sv?'Laddningen startar.':'Pradedu krauti.'):(sv?'Laddningen stoppas.':'Sustabdau krovimą.')):(sv?'Det gick inte att skicka kommandot.':'Nepavyko išsiųsti komandos.'),lang:L}})}};
+    return {s:chOn?(sv?'Ska jag börja ladda '+nm+'?':'Pradėti krauti '+nm+'?'):(sv?'Ska jag sluta ladda '+nm+'?':'Sustabdyti '+nm+' krovimą?'),ask:1,lang:L};
+  }
+  var stat=carw&&(/batteri|räckvidd|bensin|tanken|liter|laddad|laddning|baterij|įkrov|degal|benzin|likut|atstum/.test(t));
+  if(stat||(/hur mycket.*(batteri|bensin)|kiek.*(baterij|degal|benzin)/.test(t))){
+    var fuelQ=kod||(!tes&&/bensin|tanken|liter|degal|benzin/.test(t));
+    if(fuelQ){var k=kodisRaw();if(!k||k.fuel==null)return {s:sv?'Jag har ingen data från Kodis just nu.':'Neturiu Kodis duomenų.',lang:L};
+      var lit=fuelL(k.fuel),rg=k.range!=null?Math.round(+k.range):null;
+      return {s:sv?'Kodis har '+lit+' liter bensin kvar'+(rg!=null?', cirka '+rg+' km.':'.'):'Kodis: '+lit+' l degalų'+(rg!=null?', apie '+rg+' km.':'.'),lang:L}}
+    var c2=hxCar();if(!c2)return {s:sv?'Jag har ingen data från bilen just nu.':'Neturiu automobilio duomenų.',lang:L};
+    var n2=c2.name||'Pūkė',old=Date.now()-(c2.at||0)>6*36e5,st=c2.charging?(sv?' Den laddar just nu.':' Dabar kraunasi.'):(c2.plugged?(sv?' Den är inkopplad men laddar inte.':' Prijungtas, bet nesikrauna.'):(sv?' Den är inte inkopplad.':' Neprijungtas.'));
+    return {s:(sv?n2+' har '+c2.soc+' % kvar'+(c2.range?', cirka '+c2.range+' km.':'.'):n2+': baterija '+c2.soc+' %'+(c2.range?', apie '+c2.range+' km.':'.'))+st+(old?(sv?' (Uppgifterna är gamla.)':' (Duomenys seni.)'):''),lang:L};
+  }
+  var pw=/spelar|musik|låten|\blåt\b|volym|spotify|sonos|grotuv|muzik|daina|dainą|garsum|garsiau|tyliau/.test(t);
+  if(pw){
+    var cmd=/nästa|kita|pirmyn/.test(t)?'next':/föregående|förra|tillbaka|ankstesn|atgal/.test(t)?'prev':/höj|högre|garsiau|padidink/.test(t)?'volup':/sänk|lägre|tystare|tyliau|sumažink/.test(t)?'voldown':/pausa|paus|stoppa|stanna|tysta|sluta spela|sustabdyk|pauz|išjunk/.test(t)?'pause':/starta|spela|sätt på|fortsätt|sätt igång|börja spela|įjunk|groti|paleisk|tęsk/.test(t)?'play':null;
+    if(cmd)return {s:'…',lang:L,async:function(){return voicePlayer(cmd,L)}};
+  }
+  if(sv){
+    if(/väder|vädret|temperatur|regn|snö|blåser|grader|paraply|kallt ute|varmt ute/.test(t)){
+      if(!WX||!WX.now)return {s:'Jag har inget väder än.',lang:'sv'};
+      var WS={'giedra':'klart','daugiausia giedra':'mestadels klart','apsiniaukę':'mulet','rūkas':'dimma','dulksna':'duggregn','lietus':'regn','sniegas':'snö','liūtys':'skurar','sniego škvalai':'snöbyar','perkūnija':'åska'},pl=String(WX.place||'').replace(/,.*/,'');
+      var tm=/i ?morgon/.test(t),dw=WX.days&&WX.days[tm?1:0];
+      if(tm){if(!dw)return {s:'Jag har ingen prognos för imorgon än.',lang:'sv'};return {s:'Imorgon blir det mellan '+dw[2]+' och '+dw[1]+' grader'+(dw[3]>=40?', och '+dw[3]+' % risk för nederbörd.':'.'),lang:'sv'}}
+      return {s:'Just nu är det '+WX.now.t+' grader'+(pl?' i '+pl:'')+', '+(WS[String(WX.now.c).toLowerCase()]||String(WX.now.c).toLowerCase())+'.'+(dw?' Idag mellan '+dw[2]+' och '+dw[1]+' grader'+(dw[3]>=40?', '+dw[3]+' % risk för nederbörd.':'.'):''),lang:'sv'};
+    }
+    if(/elpris|elen\b|strömmen|strömpris|elektricitet/.test(t)){
+      var cs=null;try{cs=currentSlot()}catch(e){}
+      if(!PRICE||!cs)return {s:'Jag har inget elpris än.',lang:'sv'};
+      var LS={VERY_CHEAP:'mycket billigt',CHEAP:'billigt',NORMAL:'normalt',EXPENSIVE:'dyrt',VERY_EXPENSIVE:'mycket dyrt'};
+      return {s:'Elen kostar just nu '+ore(cs.total)+' öre per kilowattimme'+(LS[cs.level]?', det är '+LS[cs.level]+'.':'.'),lang:'sv'};
+    }
+    if(/klockan/.test(t)){var n=new Date();return {s:'Klockan är '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+'.',lang:'sv'}}
+    if(/vilken dag|vilket datum|datum/.test(t))return {s:'Idag är det '+new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'})+'.',lang:'sv'};
+  }
+  return null;
 }
 function voiceRun(text){
   if(/persk|pirsk|prutt|prūsk|prusk|\bfart/i.test(text)){fartSound();botSay('💨 Prrrt!',false);return}
   var viaV=window.__viaVoice;window.__viaVoice=false;
+  var L0=vLang(text);
+  if(VCONF&&Date.now()-VCONF.t<40000){var vc=VCONF;VCONF=null;
+    if(vYes(text)){botSay('…',false);vc.fn().then(function(r){voiceFinish(r,text,viaV)});return}
+    if(vNo(text)){voiceFinish({s:vc.lang==='sv'?'Okej, jag avbryter.':'Gerai, atšaukiu.',lang:vc.lang},text,viaV);return}
+  }else VCONF=null;
+  var ex0=voiceExtra(text,L0);
+  if(ex0){if(ex0.async){botSay('…',false);ex0.async().then(function(r){voiceFinish(r,text,viaV)})}else voiceFinish(ex0,text,viaV);return}
+  if(L0==='sv'){
+    if(schoolCfg()){botSay('Jag tänker…',false);clearTimeout(botBubbleT);nluCall(text,function(j){voiceFinish(nluApply(j,text),text,viaV)})}
+    else voiceFinish({s:'Jag förstår inte just nu.',lang:'sv'},text,viaV);
+    return;
+  }
   var prevN=0;if(VPEND&&Date.now()-VPEND.t<90000){text=VPEND.raw+' '+text;prevN=VPEND.n||0}VPEND=null;
   var parts=voiceSplit(text),rs=[],res;
   var allUnk=parts.every(function(p){var t=voiceIntent(p).t,w=p.trim().split(/\s+/).length;return t==='unknown'||(w>6&&/^(events|school|weather|price|date|time|hello)$/.test(t))});
@@ -5196,7 +5298,7 @@ function buildCar(){
       var op=[];if(kd.doors)op.push('durys');if(kd.windows)op.push('langai');if(kd.trunk)op.push('bagažinė');if(kd.hood)op.push('kapotas');
       var fu=kd.fuel!=null?Math.max(0,Math.min(100,Math.round(kd.fuel))):null,low=fu!=null&&fu<15;
       var hv=kd.heatleft!=null&&kd.heatleft>0&&kd.heat&&!/^(off|none|unknown|unavailable|inactive)$/i.test(kd.heat);body='<div class="srow" style="grid-template-columns:repeat('+((kd.unlocked==null?0:1)+1+(hv?1:0)+(kd.odo!=null?1:0))+',1fr)">'+(kd.unlocked==null?'':ksi(kd.unlocked?'open':'lock','Spyna',kd.unlocked?'Atrakinta':'Užrakinta',!kd.unlocked))+ksi('car','Durys ir langai',op.length?'Atidaryta: '+op.join(', '):'Uždaryta',!op.length)+(kd.odo!=null?ksi('odo','Rida',Math.round(kd.odo).toLocaleString('sv-SE')+' km',false):'')+(hv?ksi('fuel',/vent/i.test(kd.heat)?'Vėdinimas':'Šildymas','Veikia',true):'')+'</div>';
-      kodisBody='<div class="brow"><div class="p" style="color:'+(low?'var(--bad)':'var(--ink)')+'">'+ico.fuel+(fu!=null?fu+' %':'–')+'</div><div class="track"><div class="f" style="width:'+Math.max(2,fu||0)+'%;background-size:'+(10000/Math.max(2,fu||0))+'% 100%'+(low?';background:var(--bad)':'')+'"></div></div><div class="r">'+ico.dist+(kd.range!=null?Math.round(kd.range)+' km':'–')+'</div></div>';
+      kodisBody='<div class="brow"><div class="p" style="color:'+(low?'var(--bad)':'var(--ink)')+'">'+ico.fuel+(fu!=null?fuelL(fu)+' l':'–')+'</div><div class="track"><div class="f" style="width:'+Math.max(2,fu||0)+'%;background-size:'+(10000/Math.max(2,fu||0))+'% 100%'+(low?';background:var(--bad)':'')+'"></div></div><div class="r">'+ico.dist+(kd.range!=null?Math.round(kd.range)+' km':'–')+'</div></div>';
     }else kodisBody='<div class="brow"><div class="p" style="color:var(--muted)">Duomenų dar nėra</div></div>';
     ROOT.innerHTML='<div class="cvc hero'+(kpos?' hm':'')+'">'+(kpos?KM.band+KM.chip:'')+'<div class="nm">'+carSw(c)+'</div>'+body+'<div class="carwrap"><div class="carimg'+(D.animIn?' in':'')+'" style="aspect-ratio:1100/509"><div class="gnd"></div><img src="kodis.png" alt=""></div></div>'+kodisBody+'</div>';
     D.animIn=false;wireSw();if(kc)geoLookup(kc);placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);var kim=ROOT.querySelector('.carimg img');if(kim)kim.addEventListener('load',placeDot);return}
@@ -5368,6 +5470,7 @@ return {
     if(!ROOT){ROOT=document.createElement('div');ROOT.className='cv';window.addEventListener('resize',onResize)}
     seed();try{var cs=localStorage.getItem('bottie-carsel');if(cs){D.sel=cs==='kodis'?'kodis':'puke';localStorage.removeItem('bottie-carsel')}}catch(e){}parent.appendChild(ROOT);fit();buildCar();[60,300,900,2000].forEach(function(ms){setTimeout(function(){fit();placeDot()},ms)});
   },
+  charge:function(go){return sendCmd(go?'charge_start':'charge_stop',null,go?'Įkrovimas pradėtas':'Įkrovimas sustabdytas')},
   pick:function(v){try{localStorage.removeItem('bottie-carsel')}catch(e){}D.sel=v==='kodis'?'kodis':'puke';if(ROOT&&ROOT.isConnected)buildCar()},
   set:function(h){applyHome(h,0);if(liveNow())buildCar()},
   preload:function(){try{new Image().src='car.png';new Image().src='kodis.png';new Image().src='car-top.png'}catch(e){}},
@@ -5547,6 +5650,8 @@ function wiSvg(k){var b='';
   else if(k==='sun')b=WI_SUN;
   else if(k==='moon')b='<path d="M50 40a16 16 0 1 1-16-24 12.500 12.500 0 0 0 16 24z" fill="#DDE7FF" fill-opacity=".9"/><g fill="#EAF2FF"><circle class="wi-tw" cx="58" cy="16" r="1.5"/><circle class="wi-tw" cx="66" cy="28" r="1.2"/><circle class="wi-tw" cx="24" cy="14" r="1.2"/></g>';
   if(!b)return null;var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 80 64');s.setAttribute('class','ha-wi');s.setAttribute('aria-hidden','true');s.innerHTML=b;return s}
+var TANK_L=60;function fuelL(p){return Math.round(Math.max(0,Math.min(100,+p))*TANK_L/100)}
+function kodisRaw(){try{var r=JSON.parse(localStorage.getItem('bottie-rawhome')||'null'),k=r&&r.kodis;if(typeof k==='string')k=JSON.parse(k);return k&&typeof k==='object'?k:null}catch(e){return null}}
 function homeDist(lat,lon){try{var h=JSON.parse(localStorage.getItem('bottie-homepos')||'null');if(!h||lat==null||lon==null)return null;var R=6371,dx=(lon-h.lon)*Math.PI/180*Math.cos(lat*Math.PI/180),dy=(lat-h.lat)*Math.PI/180;return R*Math.sqrt(dx*dx+dy*dy)}catch(e){return null}}
 function kodisPlace(kd){if(!kd)return '';var p=String(kd.place||'').trim();if(/^(home|hemma|namie)$/i.test(p))return 'Namie';if(p&&!/^(not_home|unknown|unavailable|none)$/i.test(p))return p;var lat=kd.lat!=null&&isFinite(+kd.lat)?+kd.lat:null,lon=kd.lon!=null&&isFinite(+kd.lon)?+kd.lon:null;if(lat==null||lon==null)return '';var d=homeDist(lat,lon);if(d!=null&&d<.25)return 'Namie';try{return localStorage.getItem('disp-geo-'+lat.toFixed(3)+','+lon.toFixed(3))||''}catch(e){return ''}}
 function haMk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -5913,10 +6018,10 @@ function renderHomeA(){
     var kl=kf!=null&&kf<15,kcol=kl?'#E0584B':kf!=null&&kf<30?'#E8A93C':'var(--ha-g2,#5FD4B0)',kfh=kf==null?0:Math.max(0,Math.min(100,kf))*14.5/100;
     var kring=haMk('div','ha-ring pump'),kfr=kf==null?0:Math.max(0,Math.min(100,kf))/100,kang=(135+270*kfr)*Math.PI/180,kex=(50+44*Math.cos(kang)).toFixed(2),key=(50+44*Math.sin(kang)).toFixed(2);
     kring.innerHTML='<svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.89 81.11A44 44 0 1 1 81.11 81.11" stroke="rgba(150,170,210,.22)" stroke-width="6"/>'+(kfr>0?'<path d="M18.89 81.11A44 44 0 '+(kfr>.6667?1:0)+' 1 '+kex+' '+key+'" stroke="'+kcol+'" stroke-width="6"/>':'')+'<g stroke="currentColor" stroke-width="3.6" transform="translate(50 47) scale(.82) translate(-50 -46)"><rect x="38" y="30" width="17" height="31" rx="4.500"/><path d="M42 37h9" stroke-width="3"/><path d="M55 38h5a3.200 3.200 0 0 1 3.200 3.200v12a2.800 2.800 0 0 0 5.600 0V35l-5-5"/><path d="M34 61h25"/></g><text x="19" y="97" font-size="11" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" opacity=".7">E</text><text x="81" y="97" font-size="11" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" opacity=".7">F</text></svg>';
-    kring.setAttribute('role','img');kring.setAttribute('aria-label','Benzinas '+(kf!=null?kf+' procentai':''));
+    kring.setAttribute('role','img');kring.setAttribute('aria-label','Benzinas '+(kf!=null?fuelL(kf)+' litrai':''));
     var kr2=haMk('div','ha-carrow');kr2.appendChild(kring);
     var KF=[];
-    if(kf!=null)KF.push(['Kuro likutis',Math.round(kf)+' %','<path d="M14 11h1a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0v-7l-3-3"/><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M3 20h12"/><path d="M4 11h10"/>',kl?'warn':'']);
+    if(kf!=null)KF.push(['Kuro likutis',fuelL(kf)+' l','<path d="M14 11h1a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0v-7l-3-3"/><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M3 20h12"/><path d="M4 11h10"/>',kl?'warn':'']);
     if(kr!=null)KF.push(['Atstumas',Math.round(kr)+' km','<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7H12"/>']);
     if(ko!=null)KF.push(['Rida',Math.round(ko).toLocaleString('sv-SE').replace(/\s/g,' ')+' km','<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>']);
     if(KD.unlocked!=null)KF.push(['Durelės',KD.unlocked?'Neužrakinta':'Užrakinta',KD.unlocked?'<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 11V6a4 4 0 0 1 8 0"/>':'<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/>',KD.unlocked?'warn':'']);
