@@ -1852,7 +1852,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 370</div>
+    <div id="verset">Versija 371</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4894,9 +4894,10 @@ function famFetch(){
       try{if(!same&&$('v-home').classList.contains('on')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderHome()}catch(e){}
       try{if(!same&&$('v-namai').classList.contains('on')&&!(document.activeElement&&document.activeElement.type==='range'))renderNamai(true)}catch(e){}
       try{var k=h.car;if(k&&k.soc!=null)SSO.setCar({soc:Math.floor((k.usable!=null&&k.usable!==''&&+k.usable>0?+k.usable:k.soc)+1e-6),range:k.range!=null?Math.round(k.range):0,charging:!!k.charging,plugged:!!k.plugged,power:k.power!=null?+k.power:0,limit:k.limit!=null?Math.round(k.limit):null,place:(k.place==='Hemma'?'Namie':(k.place||'')),name:k.name||'',eta:k.eta!=null?+k.eta:null,clim:(k.climate===true||k.climate==='on'||k.climate==='heat_cool'||k.climate==='heat'||k.climate==='cool'||k.climate==='auto')})}catch(e){}
-      if(!h.people||!h.people.length){FAMDBG='HA nesiunčia žmonių (people)';return}
+      var pp0=h.people;if(typeof pp0==='string'){try{pp0=JSON.parse(pp0)}catch(e){pp0=null}}
+      if(!pp0||!pp0.length){FAMDBG='HA nesiunčia žmonių (people)';return}
       FAMDBG='';FAMAGE=j.age;
-      var l=h.people.map(function(p){return{n:p.n,st:p.st,mins:p.mins,km:p.km,dir:p.dir,bat:p.bat,chg:p.chg}});
+      var l=pp0.map(function(p){return{n:p.n,st:p.st,mins:p.mins,km:p.km,dir:p.dir,bat:p.bat,chg:p.chg}});
       SSO.setPeople(l);
     }).catch(function(){FAMDBG='nepavyko prisijungti'})}catch(e){FAMDBG='klaida'}}
 var SSO=(function(){
