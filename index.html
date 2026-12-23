@@ -1397,16 +1397,19 @@ html[data-skin="d"] .ha-chip{border-radius:12px 4px 12px 4px}
 html[data-skin="d"] .ha-tl h3,html[data-skin="d"] .hb-sh2{text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:500}
 html[data-skin="d"] .ha-dh{text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:500}
 html:not([data-skin="b"]):not([data-skin="c"]) select.inp{-webkit-appearance:none;appearance:none;padding-right:34px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.500 4.500 6 8l3.500-3.500' fill='none' stroke='%238E8AA3' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px}
-html[data-skin="d"] .ha-ib.ha-rb,html[data-skin="d"] .tdrb{border:0!important;background:var(--gl)!important;box-shadow:var(--sh)!important}
-html[data-skin="d"] #calmode button.on{box-shadow:var(--sh)!important;background:var(--gl)!important}
+html[data-skin="d"] .ha-ib.ha-rb,html[data-skin="d"] .tdrb{border:0!important;background:var(--glass)!important;box-shadow:var(--sh)!important}
+html[data-skin="d"] #calmode button.on{box-shadow:var(--sh)!important;background:var(--glass)!important}
 html[data-skin="d"] #v-cal .chip:not(.on){box-shadow:var(--sh)}
-html[data-skin="d"] .cv .cswt button.on{position:relative;isolation:isolate}
-html[data-skin="d"] .cv .cswt button.on:before{content:"";position:absolute;left:0;right:0;bottom:0;height:150%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 100% at 50% 100%,color-mix(in srgb,var(--ha-g) 34%,transparent),transparent)}
+html[data-skin="d"] .cv .cswt.hasind{position:relative;isolation:isolate}
+html[data-skin="d"] .cv .cswt.hasind button{position:relative;z-index:1}
+html[data-skin="d"] .cv .cswt.hasind button.on{border-bottom-color:transparent}
+html[data-skin="d"] .cv .cswt .ha-ind{height:max(2px,.45cqh)}
+html[data-skin="d"] .cv .cswt .ha-ind:before{bottom:max(2px,.45cqh);height:max(30px,5cqh)}
 html[data-skin="d"] .ha-csw.hasind{position:relative;isolation:isolate}
 html[data-skin="d"] .ha-csw.hasind span[role=button]{position:relative;z-index:1}
 html[data-skin="d"] .ha-csw.hasind span[role=button].on{border-bottom-color:transparent!important}
 html[data-skin="d"] .ha-ind{position:absolute;bottom:0;left:0;width:0;height:2px;border-radius:2px;background:var(--ha-g);z-index:0;pointer-events:none;transition:left .46s cubic-bezier(.45,.05,.2,1),width .46s cubic-bezier(.45,.05,.2,1)}
-html[data-skin="d"] .ha-ind:before{content:"";position:absolute;left:0;right:0;bottom:2px;height:30px;background:radial-gradient(ellipse 50% 100% at 50% 100%,color-mix(in srgb,var(--ha-g) 36%,transparent),transparent);opacity:0;transform:scaleY(.15);transform-origin:50% 100%;transition:opacity .55s ease .1s,transform .7s cubic-bezier(.2,.7,.2,1) .05s}
+html[data-skin="d"] .ha-ind:before{content:"";position:absolute;left:0;right:0;bottom:2px;height:30px;background:radial-gradient(ellipse 50% 100% at 50% 100%,color-mix(in srgb,var(--ha-g) 22%,transparent),transparent);opacity:0;transform:scaleY(.15);transform-origin:50% 100%;transition:opacity 1.3s ease .2s,transform 1.5s cubic-bezier(.25,.6,.2,1) .1s}
 html[data-skin="d"] .ha-ind.lit:before{opacity:1;transform:scaleY(1)}
 html[data-skin="d"] .ha-ind.snap,html[data-skin="d"] .ha-ind.snap:before{transition:none}
 @media (prefers-reduced-motion:reduce){html[data-skin="d"] .ha-ind,html[data-skin="d"] .ha-ind:before{transition:none}}
@@ -1889,7 +1892,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 378</div>
+    <div id="verset">Versija 379</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5337,7 +5340,13 @@ function portBat(c){var N=6,soc=Math.max(0,Math.min(100,+c.soc||0)),on=soc>=99.5
   for(var i=0;i<N;i++){var y=(23.4-(i+1)*h-i*g).toFixed(2),cl='pc'+(i<on?' on':(c.charging?' ch':'')),st=(c.charging&&i>=on)?' style="--d:'+(((i-on)*.28).toFixed(2))+'s"':'';o+='<rect class="'+cl+'" x="3" y="'+y+'" width="8" height="'+h+'" rx=".7"'+st+'/>'}
   return o+'</svg>'}
 function carSw(c){var sel=D.sel==='kodis'?'kodis':'puke';return '<div class="cswt"><button type="button" data-cs="puke" class="'+(sel==='puke'?'on':'')+'">'+esc((c&&c.name)||'Pūkė')+'</button><button type="button" data-cs="kodis" class="'+(sel==='kodis'?'on':'')+'">Kodis</button></div>'}
-function wireSw(){var bs=ROOT.querySelectorAll('[data-cs]');for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){var v=b.getAttribute('data-cs');if((D.sel==='kodis'?'kodis':'puke')===v)return;D.sel=v;D.cpop=false;buildCar()}})(bs[i])}
+function wireSw(){var bs=ROOT.querySelectorAll('[data-cs]');for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){var v=b.getAttribute('data-cs');if((D.sel==='kodis'?'kodis':'puke')===v)return;D.sel=v;D.cpop=false;buildCar()}})(bs[i]);cswInd()}
+function cswInd(){if(document.documentElement.getAttribute('data-skin')!=='d')return;var b=ROOT&&ROOT.querySelector('.cswt');if(!b)return;var tries=0,key=D.sel==='kodis'?'k':'p';
+  (function go(){if(!b.isConnected)return;var on=b.querySelector('button.on');if(!on||!on.offsetWidth){if(++tries<40)setTimeout(go,100);return}
+    var H=window.HAIND2||(window.HAIND2={}),ind=document.createElement('i'),x=on.offsetLeft,w=on.offsetWidth;ind.className='ha-ind';b.appendChild(ind);b.classList.add('hasind');
+    if(H.w!=null&&H.k!==key){ind.style.left=H.x+'px';ind.style.width=H.w+'px';void ind.offsetWidth;ind.style.left=x+'px';ind.style.width=w+'px';ind.className='ha-ind lit'}
+    else{ind.style.left=x+'px';ind.style.width=w+'px';ind.className='ha-ind lit snap'}
+    H.x=x;H.w=w;H.k=key})()}
 function buildCar(){
   var c=D.car;
   if(D.sel==='kodis'){
