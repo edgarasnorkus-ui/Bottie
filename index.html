@@ -1892,7 +1892,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 379</div>
+    <div id="verset">Versija 380</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4912,7 +4912,7 @@ function famSummary(pp){
     if(et!=null&&et<=90)return nm+' 🚗 '+et+' min.';
     if(p.dir==='towards'&&km!=null&&km<=HOMEKM)return nm+' 🚗 '+(Math.round(km*10)/10+' km').replace('.',',');
     return nm+' ✕'});
-  return {big:home+' / '+pp.length+' namie',sub:parts.join(' · ')}}
+  return {big:home?home+' / '+pp.length+' namie':'Nieko nėra namie',sub:parts.join(' · ')}}
 function famPeople(){try{var j=JSON.parse(localStorage.getItem('bottie-people')||'null');if(j&&j.l&&j.l.length&&Date.now()-j.t<30*60000)return j.l}catch(e){}return []}
 var FAMDBG='',FAMAGE=null;
 function nmSig(h){try{return h?JSON.stringify(h,function(k,v){return(k==='pos'||k==='upd'||k==='at')?undefined:v}):''}catch(e){return''}}
@@ -5953,7 +5953,7 @@ function renderHomeA(){
   var fc=haMk('div','ha-card ha-fm');fc.setAttribute('role','button');fc.tabIndex=0;fc.onclick=function(){setView('disp')};
   var fp=[];try{fp=famPeople()}catch(e){}
   var sec=haMk('div','ha-sec');sec.appendChild(haMk('b',null,'Šeima'));
-  if(fp.length){var hm=fp.filter(function(p){return p.st==='home'}).length;var fsp=haMk('span',null,hm===fp.length?'Visi namie':hm+' iš '+fp.length+' namie');if(hm===fp.length)fsp.insertBefore(icoSvg('<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.800v9.700h13V9.800"/><path d="M10 19.500v-5h4v5"/>'),fsp.firstChild);sec.appendChild(fsp)}
+  if(fp.length){var hm=fp.filter(function(p){return p.st==='home'}).length;var fsp=haMk('span',null,hm===fp.length?'Visi namie':hm?hm+' iš '+fp.length+' namie':'Nieko nėra namie');if(hm===fp.length)fsp.insertBefore(icoSvg('<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.800v9.700h13V9.800"/><path d="M10 19.500v-5h4v5"/>'),fsp.firstChild);sec.appendChild(fsp)}
   fc.appendChild(sec);
   if(fp.length){
     var pal=[['#D9F3EB','#1F6F60'],['#FFE3EA','#B23A5C'],['#E4E0FA','#4B3FA8'],['#FFF0D4','#9A6A00']],row=haMk('div','ha-fam');
@@ -7640,6 +7640,10 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 })();
 
 (function(){var de=document.documentElement,t=null;function on(e){var n=e.target&&e.target.tagName;if(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'){clearTimeout(t);de.classList.add('kb')}}
+function chk(){var a=document.activeElement&&document.activeElement.tagName;if(a!=='INPUT'&&a!=='TEXTAREA'&&a!=='SELECT')de.classList.remove('kb')}
+window.kbFix=chk;
+['pointerdown','touchend','visibilitychange','pageshow','resize','orientationchange','scroll'].forEach(function(ev){(ev==='visibilitychange'?document:window).addEventListener(ev,function(){if(de.classList.contains('kb'))setTimeout(chk,200)},true)});
+setInterval(function(){if(de.classList.contains('kb'))chk()},1500);
 document.addEventListener('focusin',on);document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement&&document.activeElement.tagName;if(a!=='INPUT'&&a!=='TEXTAREA'&&a!=='SELECT')de.classList.remove('kb')},150)})})();
 </script>
 </body>
