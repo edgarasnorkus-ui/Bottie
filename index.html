@@ -1135,9 +1135,9 @@ html[data-skin="d"] #v-budget .bq-card{border-radius:26px 6px 26px 6px}
 #v-budget .bq-st span{display:block;color:var(--muted)}#v-budget .bq-st b{display:block;font-size:1rem;font-weight:600;margin-top:1px}
 #v-budget .bq-up{font-size:.78rem;color:var(--muted);margin-top:10px}
 #v-budget .bq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 12px}
-#v-budget .bq-cat{cursor:pointer}
+
 #v-budget .bq-ch{display:flex;align-items:center;gap:10px}
-#v-budget .bq-cn{font-weight:600;flex:1;min-width:0}
+#v-budget .bq-cn{font-weight:600;min-width:0}#v-budget .bq-ex{flex:none;width:30px;height:30px;margin:0}#v-budget .bq-ex svg{transition:transform .25s}#v-budget .bq-ex.on svg{transform:rotate(180deg)}@media (prefers-reduced-motion:reduce){#v-budget .bq-ex svg{transition:none}}
 #v-budget .bq-cl{font-weight:600;color:var(--accent);white-space:nowrap}#v-budget .bq-cl.bq-o{color:var(--bq-w)}
 #v-budget .bq-mt{font-size:.82rem;color:var(--muted)}
 #v-budget .bq-its{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
@@ -1941,7 +1941,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 383</div>
+    <div id="verset">Versija 384</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3292,18 +3292,33 @@ function renderBudget(){
   var MN=['Sausis','Vasaris','Kovas','Balandis','Gegužė','Birželis','Liepa','Rugpjūtis','Rugsėjis','Spalis','Lapkritis','Gruodis'];
   var mk=haMk;
   function bqChip(p){var c=mk('span','bq-ic');c.innerHTML=hxSvg(p);c.setAttribute('aria-hidden','true');return c}
-  function bqIco(n){n=String(n||'').toLowerCase();
-    var I=[[/maist|produkt|parduot|livs|\bmat\b|food/,'<circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M3 4h2.5l2 11h10.5l1.8-8H6.3"/>'],
-      [/būst|nuom|namai|namų|komunal|boende|hyra|\bhem\b|home|rent/,'<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 9.8V19a1 1 0 0 0 1 1H10v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20h3.5a1 1 0 0 0 1-1V9.8"/>'],
-      [/transp|kuras|auto|mašin|tesla|\bbil|car\b|fuel/,'<path d="M5 16.5V13l1.8-4.5A2 2 0 0 1 8.7 7.2h6.6a2 2 0 0 1 1.9 1.3L19 13v3.5"/><path d="M3.5 13h17M5 16.5h3M16 16.5h3"/>'],
-      [/vaik|mokykl|barn|skol|kid|child/,'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 10h.01M15 10h.01"/>'],
-      [/pramog|laisv|poil|nöje|fritid|kino|restor|fun/,'<path d="M12 3.5l2.2 5 5.3.5-4 3.6 1.2 5.3L12 15.1 7.3 17.9l1.2-5.3-4-3.6 5.3-.5z"/>'],
-      [/sveik|vaist|gydym|läk|hälsa|apotek|health/,'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
-      [/taup|spar|invest|saving/,'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>'],
-      [/drabuž|apranga|kläd|cloth/,'<path d="M8 4 3.5 7l2 3.5L8 9.5V20h8V9.5l2.5 1L20.5 7 16 4a4 4 0 0 1-8 0z"/>'],
-      [/internet|telefon|ryšy|abon|mobil|wifi/,'<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.5a3 3 0 0 1 4 0"/><path d="M12 20h.01"/>']];
-    for(var i=0;i<I.length;i++)if(I[i][0].test(n))return I[i][1];
-    return '<path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l7.5 7.5-8.5 8.5z"/><circle cx="8.5" cy="8.5" r="1"/>'}
+  var BQK=[[/maist|produkt|parduot|livs|\bmat\b|food/,'<circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M3 4h2.5l2 11h10.5l1.8-8H6.3"/>'],
+    [/būst|nuom|namai|namų|boende|hyra|\bhem\b|home|rent/,'<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 9.8V19a1 1 0 0 0 1 1H10v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20h3.5a1 1 0 0 0 1-1V9.8"/>'],
+    [/transp|kuras|auto|mašin|tesla|\bbil|car\b|fuel/,'<path d="M5 16.5V13l1.8-4.5A2 2 0 0 1 8.7 7.2h6.6a2 2 0 0 1 1.9 1.3L19 13v3.5"/><path d="M3.5 13h17M5 16.5h3M16 16.5h3"/>'],
+    [/vaik|mokykl|barn|skol|kid|child/,'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 10h.01M15 10h.01"/>'],
+    [/pramog|laisv|poil|nöje|fritid|kino|fun/,'<path d="M12 3.5l2.2 5 5.3.5-4 3.6 1.2 5.3L12 15.1 7.3 17.9l1.2-5.3-4-3.6 5.3-.5z"/>'],
+    [/sveik|vaist|gydym|läk|hälsa|apotek|health/,'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
+    [/taup|spar|invest|saving/,'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>'],
+    [/drabuž|apranga|kläd|cloth/,'<path d="M8 4 3.5 7l2 3.5L8 9.5V20h8V9.5l2.5 1L20.5 7 16 4a4 4 0 0 1-8 0z"/>'],
+    [/internet|telefon|ryšy|abon|mobil|wifi/,'<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.5a3 3 0 0 1 4 0"/><path d="M12 20h.01"/>'],
+    [/dovan|gåva|present|gift/,'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17"/><path d="M12 9c-2.5 0-4-1-4-2.5S9.500 4.500 10.500 5.500 12 7.500 12 9zM12 9c2.500 0 4-1 4-2.500s-1.500-2-2.500-1S12 7.500 12 9z"/>'],
+    [/gyvūn|husdjur|šun|kat|pet/,'<circle cx="7" cy="10" r="1.6"/><circle cx="11" cy="6.5" r="1.6"/><circle cx="15.5" cy="7" r="1.6"/><circle cx="18" cy="11.5" r="1.6"/><path d="M8 18c0-3 2-5 4-5s4 2 4 5c0 1.5-1.5 2-4 2s-4-.5-4-2z"/>'],
+    [/kav|café|kafe|coffee|restor|valgykl/,'<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 4v2M12 4v2"/>'],
+    [/sport|treniru|gym/,'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>'],
+    [/draud|försäk|insur/,'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>'],
+    [/remont|renov|verkt|tool/,'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3z"/>'],
+    [/kelion|atostog|resa|semester|trip|travel/,'<path d="M3 13l18-8-6 15-3-6z"/>'],
+    [/mokes|skat|sąsk|räkning|bill|tax/,'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
+    [/knyg|kurs|moky|bok|book|educ/,'<path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h12"/>'],
+    [/muzik|musik|music|prenum/,'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>'],
+    [/grož|skaist|frisör|beauty|kirpykl/,'<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.5 8l11 9M8.5 16l11-9"/>']];
+  var BQP=['<path d="M5 8h14l-1 11.5a1 1 0 0 1-1 .9H7a1 1 0 0 1-1-.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>','<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-7 10-9"/>','<path d="M13 2.5 5 13.5h6L10 21.5l9-12h-6.5z"/>','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>','<path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l7.5 7.5-8.5 8.5z"/><circle cx="8.5" cy="8.5" r="1"/>','<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="12" cy="12" r="2.8"/>','<path d="M12 3.5v17M7 8.5c0-1.7 2.2-2.5 5-2.5s5 .8 5 2.5-2.200 2.300-5 3-5 1.300-5 3 2.200 3 5 3 5-1.300 5-3"/>','<path d="M4 18V9l8-5 8 5v9z"/><path d="M9 18v-5h6v5"/>'];
+  function bqIcons(secs){
+    var used={},out=[],i,j,n;
+    for(i=0;i<secs.length;i++){out[i]=null;n=String(secs[i].n||'').toLowerCase();
+      for(j=0;j<BQK.length;j++)if(BQK[j][0].test(n)){if(!used[j]){used[j]=1;out[i]=BQK[j][1]}break}}
+    var pi=0;for(i=0;i<secs.length;i++)if(!out[i])out[i]=BQP[(pi++)%BQP.length];
+    return out}
   function bqRb(svg,lab,fn){var x=mk('button','ha-ib ha-rb');x.type='button';x.setAttribute('aria-label',lab);x.title=lab;x.innerHTML='<svg viewBox="0 0 24 24">'+svg+'</svg>';x.onclick=fn;return x}
   var nav=mk('div','bq-nav');
   nav.appendChild(bqRb('<path d="M15 5l-7 7 7 7"/>','Ankstesnis mėnuo',function(){bMon=(bMon+11)%12;renderBudget();loadBudget(false)}));
@@ -3335,21 +3350,25 @@ function renderBudget(){
     if(d.why)h.appendChild(mk('div','bq-up bq-o','Excel nepavyko: '+d.why));
     v.appendChild(h);
     var g=mk('div','bq-grid');
-    d.sections.forEach(function(sc){
+    var icl=bqIcons(d.sections);
+    d.sections.forEach(function(sc,ix){
       var left=sc.p-sc.a,c=bcls(sc.p,sc.a),open=!!bOpen[sc.n];
-      var b=mk('button','bq-card bq-cat'+(c==='bover'?' bq-ov':''));b.type='button';
-      b.setAttribute('aria-expanded',open?'true':'false');
-      var hd=mk('div','bq-ch');hd.appendChild(bqChip(bqIco(sc.n)));hd.appendChild(mk('b','bq-cn',sc.n));
+      var b=mk('div','bq-card bq-cat'+(c==='bover'?' bq-ov':''));
+      var tg=function(){bOpen[sc.n]=!bOpen[sc.n];renderBudget()};
+      var hd=mk('div','bq-ch');hd.appendChild(bqChip(icl[ix]));hd.appendChild(mk('b','bq-cn',sc.n));
+      var ex=mk('button','ha-ib ha-rb bq-ex'+(open?' on':''));ex.type='button';ex.setAttribute('aria-expanded',open?'true':'false');ex.setAttribute('aria-label',(open?'Suskleisti: ':'Išskleisti: ')+sc.n);ex.title=open?'Suskleisti':'Išskleisti';
+      ex.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';ex.onclick=function(e){e.stopPropagation();tg()};hd.appendChild(ex);
+      var spc=mk('span');spc.style.flex='1';hd.appendChild(spc);
       hd.appendChild(mk('span','bq-cl '+(c==='bover'?'bq-o':''),(left<0?'Viršyta ':'Liko ')+fmtM(Math.abs(left)).replace('−','')));b.appendChild(hd);
       var bar=mk('div','bq-bar'),bi=mk('i',c==='bover'?'o':c==='bwarn'?'w':'');bi.style.width=Math.min(100,sc.p>0?sc.a/sc.p*100:(sc.a>0?100:0))+'%';bar.appendChild(bi);b.appendChild(bar);
       b.appendChild(mk('div','bq-mt','Išleista '+fmtM(sc.a)+' iš '+fmtM(sc.p)));
       if(open){
         var it=mk('div','bq-its');
-        sc.items.forEach(function(x){
+        if(!sc.items||!sc.items.length)it.appendChild(mk('div','bq-mt','Nėra smulkesnių eilučių'));
+        (sc.items||[]).forEach(function(x){
           var lx=x.p-x.a,r=mk('div','bq-it');r.appendChild(mk('span',null,x.n));r.appendChild(mk('span',lx<-0.5?'bq-o':null,fmtM(lx)));it.appendChild(r)});
         b.appendChild(it);
       }
-      b.onclick=function(){bOpen[sc.n]=!bOpen[sc.n];renderBudget()};
       g.appendChild(b);
     });
     v.appendChild(g);
