@@ -1819,6 +1819,25 @@ html[data-look="a"] #cal .ev .evt{overflow-wrap:anywhere}
 html[data-look="a"] #cal .ev .pen{order:2}
 html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
 }
+/* Menyrad: knopp för vald flik, tät i vila och glas vid rullning (skin D) */
+#bnav button svg{stroke-width:1.7}
+#bnav button svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
+#bnav button svg .d{fill:currentColor;stroke:none}
+html[data-look="a"] #bnav{--ic-y:12px;--knob-up:14px}
+html[data-look="a"] #bnav .bpill{top:0;margin-top:0;height:0;background:none;box-shadow:none;border-radius:0}
+html[data-look="a"] #bnav .bpill::before{content:"";position:absolute;left:50%;top:calc(var(--ic-y) - 21px);width:48px;height:42px;margin-left:-24px;border-radius:18px 6px 18px 6px;background:var(--accent,var(--navonc,#1F6F60));box-shadow:0 4px 10px color-mix(in srgb,var(--accent,#1F6F60) 38%,transparent)}
+html[data-look="a"] #bnav button.on{color:var(--accent,var(--navonc,#1F6F60))}
+html[data-look="a"] #bnav button svg{transition:transform .4s cubic-bezier(.3,1.3,.5,1),color .3s ease}
+html[data-look="a"] #bnav button.on svg{transform:translateY(calc(-1 * var(--knob-up)));color:var(--onaccent,#fff)}
+html[data-look="a"] #bnav button.on svg .f{fill-opacity:.35}
+@media (min-width:900px){html[data-look="a"] #bnav{--ic-y:6px;--knob-up:10px}html[data-look="a"] nav#bnav .bpill{height:0;margin-top:0;border-radius:0}}
+html[data-skin="d"] #bnav{--navrest:var(--card);--navring:rgba(255,255,255,.5);border-radius:34px 10px 34px 10px;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .35s ease,box-shadow .35s ease}
+html[data-skin="d"] #bnav{background:var(--navrest);box-shadow:var(--nav-sh),inset 0 0 0 1px var(--navring0,transparent)}
+@media (min-width:900px){html[data-skin="d"] nav#bnav{border-radius:28px 9px 28px 9px}}
+html[data-skin="d"][data-theme="dark"] #bnav{--navring:rgba(255,255,255,.1);--navring0:rgba(255,255,255,.09)}
+@media (prefers-color-scheme:dark){html[data-skin="d"]:not([data-theme="light"]) #bnav{--navring:rgba(255,255,255,.1);--navring0:rgba(255,255,255,.09)}}
+html[data-skin="d"].bn-g #bnav{background:color-mix(in srgb,var(--navrest) 68%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--nav-sh),inset 0 0 0 1px var(--navring)}
+@media (prefers-reduced-motion:reduce){html[data-skin="d"] #bnav,html[data-look="a"] #bnav button svg{transition:none}}
 </style>
 </head>
 <body>
@@ -1960,7 +1979,7 @@ html[data-look="a"] #cal .ev .av{order:3;margin-left:auto}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 387</div>
+    <div id="verset">Versija 388</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6321,15 +6340,17 @@ function renderHomeA(){
   H.__sg=sg;H.innerHTML='';while(h.firstChild)H.appendChild(h.firstChild);window.__haNew=true;
   try{var ne=H.querySelector('.ha-evs');if(ne)ne.scrollTop=keepTop}catch(e){}
 }
-var BN_PRIM=[['home','Pradžia','<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 9.8V19a1 1 0 0 0 1 1H10v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20h3.5a1 1 0 0 0 1-1V9.8"/>'],['cal','Kalendorius','<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>'],['todo','Darbai','<path d="M3.500 6.500 5 8l2.500-2.500"/><path d="M11 6.500h9"/><path d="M3.500 13 5 14.500 7.500 12"/><path d="M11 13h4"/><circle cx="17" cy="17.500" r="4.300"/><path d="M17 15.300v2.400l1.500 1"/>'],['weather','Orai','<path d="M7.5 18.5h9a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7.5 18.5z"/>'],['more','Daugiau','<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>']];
+var BN_PRIM=[['home','Pradžia','<path class="f" d="M4.5 11.2c0-.8.4-1.5 1-2L11 4.6c.6-.5 1.4-.5 2 0l5.5 4.6c.6.5 1 1.2 1 2V17a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/><path d="M4.5 11.2c0-.8.4-1.5 1-2L11 4.6c.6-.5 1.4-.5 2 0l5.5 4.6c.6.5 1 1.2 1 2V17a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/><circle cx="12" cy="14" r="2.1"/>'],['cal','Kalendorius','<path class="f" d="M5 8.5A2.5 2.5 0 0 1 7.5 6H17a2 2 0 0 1 2 2v8.5L15.5 20h-8A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 8.5A2.5 2.5 0 0 1 7.5 6H17a2 2 0 0 1 2 2v8.5L15.5 20h-8A2.5 2.5 0 0 1 5 17.5z"/><path d="M19 16.5h-2.5a1 1 0 0 0-1 1V20M9 3.5v3M14.5 3.5v3"/><circle class="d" cx="9.5" cy="12" r="1.4"/>'],['todo','Darbai','<rect class="f" x="3.5" y="4.5" width="17" height="6" rx="3"/><rect x="3.5" y="4.5" width="17" height="6" rx="3"/><circle class="d" cx="7" cy="7.5" r="1.3"/><path d="M11 7.5h6"/><rect x="3.5" y="13.5" width="11" height="6" rx="3"/><circle cx="7" cy="16.5" r="1.3"/><path d="M11 16.5h1.5"/>'],['weather','Orai','<circle class="f" cx="9" cy="9" r="3.6"/><circle cx="9" cy="9" r="3.6"/><path d="M9 2.8v1M3.2 9h1M4.8 4.8l.7.7M13.2 4.8l-.7.7"/><path class="f" d="M8 19.5a3.5 3.5 0 0 1 .3-7 5 5 0 0 1 9.6 1.2A3 3 0 0 1 17.5 19.5z"/><path d="M8 19.5a3.5 3.5 0 0 1 .3-7 5 5 0 0 1 9.6 1.2A3 3 0 0 1 17.5 19.5z"/>'],['more','Daugiau','<circle class="f" cx="7.5" cy="7.5" r="3"/><circle cx="7.5" cy="7.5" r="3"/><rect x="13.5" y="4.5" width="6" height="6" rx="2"/><path d="M7.5 13.5l3 3-3 3-3-3z"/><path d="M16.5 13.5l3.2 5.7h-6.4z"/>']];
 var BN_MORE=[
 ['namai','Namai','<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 9.8V19a1 1 0 0 0 1 1H10v-5.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20h3.5a1 1 0 0 0 1-1V9.8"/>'],
-['kc','Vaikų kampelis','<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 10h.01M15 10h.01"/>'],
+['kc','Vaikų kampelis','<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 10h.01M15 10h.01"/>'],
 ['notes','Užrašai','<path d="M6 3.5h8.5L19 8v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h5M8.5 12.5h7M8.5 16.5h5"/>'],
 ['price','Elektros kaina','<path d="M13 2.5 5 13.5h6L10 21.5l9-12h-6.5z"/>'],
 ['budget','Biudžetas','<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.6-1.2-2.8-1.2-1.6 0-2.7.8-2.7 2 0 2.8 5.4 1.3 5.4 4 0 1.2-1.200 2-2.700 2-1.300 0-2.400-.5-2.900-1.300M12 6.500V8M12 16v1.500"/>'],
 ['set','Nustatymai','<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>']];
 var bnCur='home';
+(function(){var t=0,on=false,h=document.documentElement;function g(){if(!on){on=true;h.classList.add('bn-g')}clearTimeout(t);t=setTimeout(function(){on=false;h.classList.remove('bn-g')},650)}
+  window.addEventListener('scroll',g,{passive:true,capture:true})})();
 function bnSync(v){
   bnCur=v||bnCur;var nv=$('bnav');if(!nv)return;
   var cur=(['kids','tasks','wallet','school'].indexOf(bnCur)>=0)?'kc':bnCur;var prim=Array.prototype.map.call(nv.querySelectorAll('button[data-k]'),function(b){return b.getAttribute('data-k')}).filter(function(k){return k!=='more'});
