@@ -1845,6 +1845,9 @@ html[data-skin="d"][data-theme="dark"] #bnav{--navring0:rgba(255,255,255,.26);--
 html[data-skin="d"].bn-g #bnav{background:color-mix(in srgb,var(--navrest) 34%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 html[data-look="a"] #bnav button.on svg{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2);animation:bnPop .6s cubic-bezier(.3,1.4,.5,1)}
 @keyframes bnPop{0%{transform:translateY(0) scale(.85)}55%{transform:translateY(calc(-1 * var(--knob-up) - 7px)) scale(1.38)}100%{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2)}}
+html[data-look="a"] #bnav .bpill{transition:transform .9s cubic-bezier(.32,.9,.3,1),width .9s cubic-bezier(.32,.9,.3,1),opacity .3s}
+html[data-look="a"] #bnav button svg{transition:transform .8s cubic-bezier(.3,1.3,.5,1),color .6s ease}
+html[data-look="a"] #bnav button.on svg{animation-duration:1.2s}
 @media (prefers-reduced-motion:reduce){html[data-look="a"] #bnav button.on svg{animation:none}}
 /* v393: Užduotys med mynthögar, ett fält per barn */
 .ha-tk .tkc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
@@ -1853,12 +1856,13 @@ html[data-look="a"] #bnav button.on svg{transform:translateY(calc(-1 * var(--kno
 .ha-tk .tkc-c0{--c:var(--accent)}
 .ha-tk .tkc-nm{display:flex;align-items:center;gap:8px;min-width:0}
 .ha-tk .tkc-nb{display:flex;flex-direction:column;min-width:0}.ha-tk .tkc-nb b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ha-tk .tkc-av{width:30px!important;height:30px!important;border-radius:12px 4px 12px 4px!important;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ha-tk .tkc-av{width:30px!important;height:30px!important;border-radius:50%!important;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .ha-tk .tkc-ini{background:var(--c);color:var(--onaccent,#fff);font-weight:700;font-size:.82rem}
 .ha-tk .tkc-stk{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;height:64px}
 .ha-tk .tkc-stk i{display:block;width:44px;height:9px;border-radius:50%;background:#E9B949;box-shadow:inset 0 -3px 0 #C9962A,0 1px 0 #B58420;margin-top:-4px}
 .ha-tk .tkc-big{display:flex;align-items:center;gap:6px;font-size:1.6rem;font-weight:700;line-height:1}
-.ha-tk .tkc-co{display:inline-block;width:20px;height:20px;border-radius:50%;background:#E9B949;box-shadow:inset 0 0 0 2px #C9962A,inset 0 0 0 4px #F3D07A;flex:none}
+.ha-tk .tkc-co{display:inline-flex;font-size:.95em;flex:none}.ha-tk .tkc-co svg{width:1.15em;height:1.15em;vertical-align:0}
+.ha-tk .tkc-stk i:last-child{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpath d='M10 1.6l1.3 2.4 2.9.4-2.1 1.9.5 2.7L10 7.5 7.4 9l.5-2.7L5.8 4.4l2.9-.4z' fill='%23C9961C' stroke='%23FFE9A0' stroke-width='.4'/%3E%3C/svg%3E") center/16px 8px no-repeat #E9B949}
 .ha-tk .tkc-nu small,.ha-tk .tkc-sw{color:var(--muted);font-size:.74rem;font-weight:400}
 .ha-tk .tkc-sw{display:none}
 @media (min-width:900px){
@@ -1866,7 +1870,7 @@ html[data-look="a"] #bnav button.on svg{transform:translateY(calc(-1 * var(--kno
 .ha-tk .tkc-t{flex-direction:row;align-items:center;gap:10px;padding:5px 12px}
 .ha-tk .tkc-stk{order:-1;height:38px;width:44px;flex:none}.ha-tk .tkc-stk i{margin-top:-6px}
 .ha-tk .tkc-nm{flex:1}.ha-tk .tkc-sw{display:block}
-.ha-tk .tkc-big{font-size:1.35rem}.ha-tk .tkc-co{width:16px;height:16px}
+.ha-tk .tkc-big{font-size:1.35rem}
 .ha-tk .tkc-sp{display:none}.ha-tk .tkc-nu{min-width:54px}.ha-tk .tkc-big{justify-content:flex-end}
 }
 /* Daugiau-ark i samma språk som menyraden */
@@ -2017,7 +2021,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 393</div>
+    <div id="verset">Versija 394</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6236,7 +6240,7 @@ function renderHomeA(){
       var nm=haMk('div','tkc-nm'),a=avEl(k.name,30);
       if(a){a.classList.add('tkc-av');nm.appendChild(a)}else nm.appendChild(haMk('span','tkc-av tkc-ini',(k.name||'?').charAt(0)));
       var nb=haMk('div','tkc-nb');nb.appendChild(haMk('b',null,k.name));nb.appendChild(haMk('small','tkc-sw','Saldo '+bal));nm.appendChild(nb);
-      var nu=haMk('div','tkc-nu'),bg=haMk('div','tkc-big');bg.appendChild(haMk('i','tkc-co'));bg.appendChild(document.createTextNode('+'+wp));nu.appendChild(bg);nu.appendChild(haMk('small','tkc-sp','Saldo '+bal));
+      var nu=haMk('div','tkc-nu'),bg=haMk('div','tkc-big');var cs=haMk('span','tkc-co');cs.innerHTML=COINI;bg.appendChild(cs);bg.appendChild(document.createTextNode('+'+wp));nu.appendChild(bg);nu.appendChild(haMk('small','tkc-sp','Saldo '+bal));
       t.appendChild(nm);t.appendChild(stk);t.appendChild(nu);t.setAttribute('aria-label',k.name+': šią savaitę '+wp+' monetų, saldo '+bal);grd.appendChild(t)});
     tc2.appendChild(grd);
     h.appendChild(tc2)}}catch(e){}
