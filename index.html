@@ -1838,6 +1838,37 @@ html[data-skin="d"][data-theme="dark"] #bnav{--navring:rgba(255,255,255,.1);--na
 @media (prefers-color-scheme:dark){html[data-skin="d"]:not([data-theme="light"]) #bnav{--navring:rgba(255,255,255,.1);--navring0:rgba(255,255,255,.09)}}
 html[data-skin="d"].bn-g #bnav{background:color-mix(in srgb,var(--navrest) 68%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--nav-sh),inset 0 0 0 1px var(--navring)}
 @media (prefers-reduced-motion:reduce){html[data-skin="d"] #bnav,html[data-look="a"] #bnav button svg{transition:none}}
+/* v391: genomskinligare menyrad, ljus kant, pop på vald ikon */
+html[data-skin="d"] #bnav{--navring0:rgba(255,255,255,.8);--navring:rgba(255,255,255,.85);background:color-mix(in srgb,var(--navrest) 52%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+html[data-skin="d"][data-theme="dark"] #bnav{--navring0:rgba(255,255,255,.26);--navring:rgba(255,255,255,.3)}
+@media (prefers-color-scheme:dark){html[data-skin="d"]:not([data-theme="light"]) #bnav{--navring0:rgba(255,255,255,.26);--navring:rgba(255,255,255,.3)}}
+html[data-skin="d"].bn-g #bnav{background:color-mix(in srgb,var(--navrest) 34%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+html[data-look="a"] #bnav button.on svg{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2);animation:bnPop .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bnPop{0%{transform:translateY(0) scale(.85)}55%{transform:translateY(calc(-1 * var(--knob-up) - 7px)) scale(1.38)}100%{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){html[data-look="a"] #bnav button.on svg{animation:none}}
+/* v393: Užduotys med mynthögar, ett fält per barn */
+.ha-tk .tkc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ha-tk .tkc-t{border-radius:24px 7px 24px 7px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--accent) 13%,var(--card))}
+.ha-tk .tkc-c1{background:color-mix(in srgb,var(--ha-w) 14%,var(--card));--c:var(--ha-w)}
+.ha-tk .tkc-c0{--c:var(--accent)}
+.ha-tk .tkc-nm{display:flex;align-items:center;gap:8px;min-width:0}
+.ha-tk .tkc-nb{display:flex;flex-direction:column;min-width:0}.ha-tk .tkc-nb b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ha-tk .tkc-av{width:30px!important;height:30px!important;border-radius:12px 4px 12px 4px!important;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ha-tk .tkc-ini{background:var(--c);color:var(--onaccent,#fff);font-weight:700;font-size:.82rem}
+.ha-tk .tkc-stk{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;height:64px}
+.ha-tk .tkc-stk i{display:block;width:44px;height:9px;border-radius:50%;background:#E9B949;box-shadow:inset 0 -3px 0 #C9962A,0 1px 0 #B58420;margin-top:-4px}
+.ha-tk .tkc-big{display:flex;align-items:center;gap:6px;font-size:1.6rem;font-weight:700;line-height:1}
+.ha-tk .tkc-co{display:inline-block;width:20px;height:20px;border-radius:50%;background:#E9B949;box-shadow:inset 0 0 0 2px #C9962A,inset 0 0 0 4px #F3D07A;flex:none}
+.ha-tk .tkc-nu small,.ha-tk .tkc-sw{color:var(--muted);font-size:.74rem;font-weight:400}
+.ha-tk .tkc-sw{display:none}
+@media (min-width:900px){
+.ha-tk .tkc-g{grid-template-columns:1fr;gap:6px;margin-top:6px}
+.ha-tk .tkc-t{flex-direction:row;align-items:center;gap:10px;padding:5px 12px}
+.ha-tk .tkc-stk{order:-1;height:38px;width:44px;flex:none}.ha-tk .tkc-stk i{margin-top:-6px}
+.ha-tk .tkc-nm{flex:1}.ha-tk .tkc-sw{display:block}
+.ha-tk .tkc-big{font-size:1.35rem}.ha-tk .tkc-co{width:16px;height:16px}
+.ha-tk .tkc-sp{display:none}.ha-tk .tkc-nu{min-width:54px}.ha-tk .tkc-big{justify-content:flex-end}
+}
 /* Daugiau-ark i samma språk som menyraden */
 #bmore .ib svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 #bmore .ib svg .d{fill:currentColor;stroke:none}
@@ -1986,7 +2017,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 390</div>
+    <div id="verset">Versija 393</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6197,14 +6228,17 @@ function renderHomeA(){
   try{var kk0=kidsList();if(kk0.length){
     var tc2=haMk('button','ha-card ha-tk');tc2.type='button';tc2.onclick=function(){setView('tasks')};
     var ts=haMk('div','ha-sec');ts.appendChild(haMk('b',null,'Užduotys'));ts.appendChild(haMk('span',null,'šią savaitę'));tc2.appendChild(ts);
-    var gl0=choreCfg().goal||20;
-    kk0.forEach(function(k){
-      var rw=haMk('div','ha-tkrow'),a=avEl(k.name,48);if(a)rw.appendChild(a);
-      var tx=haMk('div','ha-tkt'),wp=weekPtsOf(k.name,0);
-      var n1=haMk('b');setCT(n1,k.name+' · 🟡 '+availPts(k.name));
-      tx.appendChild(n1);tx.appendChild(haMk('span','ha-tkm','savaitė '+wp+' / '+gl0));
-      var br=haMk('div','ha-bar'),bi=haMk('i');bi.style.width=Math.max(0,Math.min(100,wp/gl0*100))+'%';br.appendChild(bi);tx.appendChild(br);
-      rw.appendChild(tx);tc2.appendChild(rw)});
+    var grd=haMk('div','tkc-g');
+    kk0.forEach(function(k,ix){
+      var wp=weekPtsOf(k.name,0),bal=availPts(k.name),t=haMk('div','tkc-t tkc-c'+(ix%2));
+      var stk=haMk('div','tkc-stk');stk.setAttribute('aria-hidden','true');
+      for(var q=0,nd=wp>0?Math.min(10,Math.max(1,Math.ceil(wp/2))):0;q<nd;q++)stk.appendChild(document.createElement('i'));
+      var nm=haMk('div','tkc-nm'),a=avEl(k.name,30);
+      if(a){a.classList.add('tkc-av');nm.appendChild(a)}else nm.appendChild(haMk('span','tkc-av tkc-ini',(k.name||'?').charAt(0)));
+      var nb=haMk('div','tkc-nb');nb.appendChild(haMk('b',null,k.name));nb.appendChild(haMk('small','tkc-sw','Saldo '+bal));nm.appendChild(nb);
+      var nu=haMk('div','tkc-nu'),bg=haMk('div','tkc-big');bg.appendChild(haMk('i','tkc-co'));bg.appendChild(document.createTextNode('+'+wp));nu.appendChild(bg);nu.appendChild(haMk('small','tkc-sp','Saldo '+bal));
+      t.appendChild(nm);t.appendChild(stk);t.appendChild(nu);t.setAttribute('aria-label',k.name+': šią savaitę '+wp+' monetų, saldo '+bal);grd.appendChild(t)});
+    tc2.appendChild(grd);
     h.appendChild(tc2)}}catch(e){}
   var car=null;try{car=JSON.parse(localStorage.getItem('bottie-sscar')||'null')}catch(e){}
   var KD=null;try{var _rh=JSON.parse(localStorage.getItem('bottie-rawhome')||'null'),_k=_rh&&_rh.kodis;if(typeof _k==='string')_k=JSON.parse(_k);if(_k&&typeof _k==='object'&&(_k.fuel!=null||_k.range!=null||_k.odo!=null))KD=_k}catch(e){}
