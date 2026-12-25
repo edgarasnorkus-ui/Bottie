@@ -2031,7 +2031,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 399</div>
+    <div id="verset">Versija 400</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5870,7 +5870,7 @@ var HL_P={rem:'<circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500M
 function haLead(k){var s=document.createElement('span');s.className='ha-lead';s.innerHTML='<svg viewBox="0 0 24 24">'+HL_P[k]+'</svg>';return s}
 
 var WI_P='M22 46a11 11 0 0 1 1.500-21.900A15 15 0 0 1 51.500 21 12 12 0 0 1 56 46z';
-function wiCloud(back,dk){return '<g class="wi-cl'+(dk?' dk':'')+'">'+(back?'<path class="wc-b" d="'+WI_P+'" transform="translate(29 2.500) scale(.66)"/>':'')+'<path class="wc-t" d="'+WI_P+'" transform="translate(0 2.600)"/><path class="wc-f" d="'+WI_P+'"/><path class="wc-h" d="M16.500 31c2-4.500 6-6.500 10.500-7"/></g>'}
+function wiCloud(back,dk){return '<g class="wi-cl'+(dk?' dk':'')+'">'+(back?'<path class="wc-b" d="'+WI_P+'" transform="translate(29 2.500) scale(.66)"/>':'')+'<path class="wc-t" d="'+WI_P+'" transform="translate(0 4.800)"/><path class="wc-f" d="'+WI_P+'"/><path class="wc-h" d="M27 22c1.400-4.600 5-7.600 9.800-8.600"/></g>'}
 var WI_CL=wiCloud(true,false),WI_C1=wiCloud(false,false),WI_CD=wiCloud(true,true),
  WI_SUN='<g class="wi-sun"><circle cx="40" cy="32" r="11" fill="#FFD27A" fill-opacity=".92"/></g><g class="wi-ray" stroke="#FFD27A" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"><path d="M40 11v5M40 48v5M19 32h5M56 32h5M25 17l3.500 3.500M51.500 43.500 55 47M55 17l-3.500 3.500M28.500 43.500 25 47"/></g>';
 var WI={
@@ -6070,7 +6070,7 @@ function renderHomeC(){
   try{var kk=kidsList();if(kk.length){var kc=haMk('button','hc-card hc-kids');kc.type='button';kc.onclick=function(){setView('tasks')};kc.appendChild(haMk('div','hb-sh2','UŽDUOTYS'));kk.forEach(function(k){var r=haMk('div','hc-krow'),a=avEl(k.name,40);if(a)r.appendChild(a);var tx=haMk('div'),n1=haMk('b');setCT(n1,k.name+' · 🟡 '+availPts(k.name));tx.appendChild(n1);tx.appendChild(haMk('small',null,'savaitė '+weekPtsOf(k.name,0)+' / '+(choreCfg().goal||20)));r.appendChild(tx);kc.appendChild(r)});W.appendChild(kc)}}catch(e){}
 }
 
-var HA_TI={'Orai':['<mask id="wtm"><rect width="24" height="24" fill="#fff"/><path d="M16 12.800V4.800a2 2 0 0 1 4 0v8a4.200 4.200 0 1 1-4 0z" transform="translate(-1 1.500)" fill="#000" stroke="#000" stroke-width="3.400" stroke-linejoin="round"/></mask><g mask="url(#wtm)"><path class="f" d="M5 20a4.400 4.400 0 0 1-.5-8.700 6.200 6.200 0 0 1 11.800 1.200 3.700 3.700 0 0 1-.4 7.500z" transform="translate(-1 0)"/><path d="M5 20a4.400 4.400 0 0 1-.5-8.700 6.200 6.200 0 0 1 11.800 1.200 3.700 3.700 0 0 1-.4 7.500z" transform="translate(-1 0)"/></g><g transform="translate(-1 1.500)"><path class="f" d="M16 12.800V4.800a2 2 0 0 1 4 0v8a4.200 4.200 0 1 1-4 0z"/><path d="M16 12.800V4.800a2 2 0 0 1 4 0v8a4.200 4.200 0 1 1-4 0z"/><circle class="o" cx="18" cy="16.800" r="2.300"/><path d="M18 14.800V8.800" stroke-width="2.300"/></g>','var(--t2)'],
+var HA_TI={'Orai':['<g transform="translate(1.900 0)"><mask id="wtm" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M16 12.800V4.800a2 2 0 0 1 4 0v8a4.200 4.200 0 1 1-4 0z" transform="translate(-1 1.500)" fill="#000" stroke="#000" stroke-width="3.400" stroke-linejoin="round"/></mask><g mask="url(#wtm)"><path class="f" d="M5 20a4.400 4.400 0 0 1-.5-8.700 6.200 6.200 0 0 1 11.800 1.200 3.700 3.700 0 0 1-.4 7.500z" transform="translate(-1 0)"/><path d="M5 20a4.400 4.400 0 0 1-.5-8.700 6.200 6.200 0 0 1 11.800 1.200 3.700 3.700 0 0 1-.4 7.500z" transform="translate(-1 0)"/></g><g transform="translate(-1 1.500)"><path class="f" d="M16 12.800V4.800a2 2 0 0 1 4 0v8a4.200 4.200 0 1 1-4 0z"/><path d="M16 12.800V4.800a2 2 0 0 1 4 0v8a4.200 4.200 0 1 1-4 0z"/><circle class="o" cx="18" cy="16.800" r="2.300"/><path d="M18 14.800V8.800" stroke-width="2.300"/></g></g>','var(--t2)'],
 'Šeima':['<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3.2 2.7-5 5.5-5s5.100 1.800 5.500 5"/><circle cx="17" cy="9.500" r="2.300"/><path d="M16 14.100c2.600-.3 4.600 1.200 5 4.400"/>','var(--t2)'],
 'Elektra':[HX_I.bolt,'var(--t1)'],'Elektromobilis':['<path d="M5 16.500V13l1.800-4.500A2 2 0 0 1 8.700 7.200h6.600a2 2 0 0 1 1.900 1.300L19 13v3.500"/><path d="M3.500 13h17M5 16.500h3M16 16.500h3"/><circle cx="7.500" cy="13" r=".6"/><circle cx="16.500" cy="13" r=".6"/>','var(--t1)'],
 'Užduotys':[HX_I.star,'var(--t4)'],'Savaitė':['<rect x="4" y="5.500" width="16" height="14" rx="3"/><path d="M8 3.500v4M16 3.500v4M4 10h16"/>','var(--t3)'],
