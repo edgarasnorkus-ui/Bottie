@@ -1887,6 +1887,8 @@ html .ha-wi .wc-f{fill:var(--wf)}html .ha-wi .wc-t{fill:var(--wt)}html .ha-wi .w
 html .ha-wi .wi-cl path.wc-h{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:1.8;stroke-linecap:round}
 html .ha-wi .wi-cl.dk .wc-f{fill:color-mix(in srgb,var(--wf) 55%,#2A2438)}html .ha-wi .wi-cl.dk .wc-t{fill:color-mix(in srgb,var(--wt) 55%,#1A1626)}html .ha-wi .wi-cl.dk .wc-b{fill:color-mix(in srgb,var(--wb) 45%,#2A2438)}
 .ha-ti svg .f{fill:currentColor;fill-opacity:.16;stroke:none}.ha-ti svg .o{fill:currentColor;stroke:none}
+.ha-tk .tkc-stk{flex-direction:row;align-items:flex-end;justify-content:center}.ha-tk .tkc-stk svg{display:block;width:44px;height:auto;overflow:visible}
+@media (min-width:900px){.ha-tk .tkc-stk svg{width:36px}}
 /* Daugiau-ark i samma språk som menyraden */
 #bmore .ib svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 #bmore .ib svg .d{fill:currentColor;stroke:none}
@@ -2035,7 +2037,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 402</div>
+    <div id="verset">Versija 403</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6084,6 +6086,13 @@ var HA_TI={'Orai':['<g transform="translate(1.900 0)"><mask id="wtm" maskUnits="
 'Kameros':['<path d="M5 7h1a2 2 0 0 0 2-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M9 13a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/>','var(--t3)'],
 'Garsas':['<path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M13 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M9 17V4h10v13M9 8h10"/>','var(--t2)'],
 'Namai':['<path d="M3.500 11.200 12 4l8.500 7.200"/><path d="M5.500 9.800V19a1 1 0 0 0 1 1H10v-5.200a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20h3.500a1 1 0 0 0 1-1V9.800"/>','var(--t2)'],'Darbai/priminimai':['<path d="M3.500 6.500 5 8l2.500-2.500"/><path d="M11 6.500h9"/><path d="M3.500 13 5 14.500 7.500 12"/><path d="M11 13h4"/><circle cx="17" cy="17.500" r="4.300"/><path d="M17 15.300v2.400l1.500 1"/>','var(--t3)'],'Užrašai/priminimai':[HX_I.note,'var(--t4)']};
+function coinStack(n){var rx=21,ry=4.2,t=4.2,pi=3.7,H=Math.ceil((n-1)*pi+2*ry+t+1),s='<svg viewBox="0 0 44 '+H+'" aria-hidden="true">',cy;
+  for(var i=0;i<n;i++){cy=H-1-t-ry-i*pi;
+    s+='<path d="M1 '+cy.toFixed(2)+'v'+t+'a'+rx+' '+ry+' 0 0 0 42 0v-'+t+'z" fill="#C9962A"/><path d="M1 '+(cy+t-1.100).toFixed(2)+'a'+rx+' '+ry+' 0 0 0 42 0" fill="none" stroke="#A97A16" stroke-width=".7" stroke-opacity=".6"/>';
+    if(i<n-1)s+='<ellipse cx="22" cy="'+cy.toFixed(2)+'" rx="'+rx+'" ry="'+ry+'" fill="#E9B949"/>'}
+  var st=[];for(var k=0;k<10;k++){var r=k%2?.45:1,an=(-90+36*k)*Math.PI/180;st.push((22+6.800*r*Math.cos(an)).toFixed(1)+','+(cy+2.500*r*Math.sin(an)+.2).toFixed(1))}
+  s+='<ellipse cx="22" cy="'+cy.toFixed(2)+'" rx="'+rx+'" ry="'+ry+'" fill="#7A560A"/><ellipse cx="22" cy="'+(cy-.4).toFixed(2)+'" rx="'+rx+'" ry="'+ry+'" fill="url(#cgr)"/><ellipse cx="22" cy="'+(cy-.4).toFixed(2)+'" rx="'+(rx-3.600)+'" ry="'+(ry-1.300)+'" fill="url(#cgf)" stroke="#8A6208" stroke-width=".45"/><path d="M'+st.join('L')+'z" transform="translate(0 -.4)" fill="#C9961C" stroke="#FFE9A0" stroke-width=".35" stroke-linejoin="round"/></svg>';
+  return s}
 function haTitleIcons(root){
   Array.prototype.forEach.call(root.querySelectorAll('.ha-sec b,.ha-tl h3'),function(b){
     var t=b.textContent.trim(),k=b.getAttribute('data-ti')||t.split(' · ')[0],m=HA_TI[k];if(!m||b.querySelector('.ha-ti'))return;
@@ -6251,7 +6260,7 @@ function renderHomeA(){
     kk0.forEach(function(k,ix){
       var wp=weekPtsOf(k.name,0),bal=availPts(k.name),t=haMk('div','tkc-t tkc-c'+(ix%2));
       var stk=haMk('div','tkc-stk');stk.setAttribute('aria-hidden','true');
-      for(var q=0,nd=wp>0?Math.min(10,Math.max(1,Math.ceil(wp/2))):0;q<nd;q++){var di=document.createElement('i');if(q===nd-1){di.className='top';di.innerHTML='<svg viewBox=\"0 0 44 15\" width=\"44\" height=\"15\" style=\"display:block\"><ellipse cx=\"22\" cy=\"8.2\" rx=\"21.5\" ry=\"6.8\" fill=\"#7A560A\"/><ellipse cx=\"22\" cy=\"7.4\" rx=\"21.5\" ry=\"6.8\" fill=\"url(#cgr)\"/><ellipse cx=\"22\" cy=\"7.4\" rx=\"17.5\" ry=\"5.2\" fill=\"url(#cgf)\" stroke=\"#8A6208\" stroke-width=\".5\"/><path d=\"M22.0,4.0L24.0,6.1L29.2,6.3L25.3,7.8L26.5,10.0L22.0,8.8L17.5,10.0L18.7,7.8L14.8,6.3L20.0,6.1z\" fill=\"#C9961C\" stroke=\"#FFE9A0\" stroke-width=\".4\" stroke-linejoin=\"round\"/></svg>'}stk.appendChild(di)}
+      var nd=wp>0?Math.min(10,Math.max(1,Math.ceil(wp/2))):0;if(nd)stk.innerHTML=coinStack(nd);
       var nm=haMk('div','tkc-nm'),a=avEl(k.name,30);
       if(a){a.classList.add('tkc-av');nm.appendChild(a)}else nm.appendChild(haMk('span','tkc-av tkc-ini',(k.name||'?').charAt(0)));
       var nb=haMk('div','tkc-nb');nb.appendChild(haMk('b',null,k.name));nb.appendChild(haMk('small','tkc-sw','Sutaupyta iš viso '+bal));nm.appendChild(nb);
