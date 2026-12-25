@@ -2035,7 +2035,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 401</div>
+    <div id="verset">Versija 402</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6433,7 +6433,7 @@ function bnBuild(){
   var more=BN_PRIM[BN_PRIM.length-1],ex=bnWide?BN_MORE.filter(function(x){return BN_WIDE_X.indexOf(x[0])>=0}):[];
   var bar=BN_PRIM.slice(0,-1).concat(ex,[more]);
   bar.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-k',x[0]);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg><span>'+x[1]+'</span>';
-    b.onclick=function(){if(x[0]==='more'){bnMore(!sh.classList.contains('open'));return}bnMore(false);setView(x[0])};nv.appendChild(b)});
+    b.onclick=function(){if(x[0]==='more'){bnMore(!sh.classList.contains('open'));return}bnMore(false);try{bnSync(x[0])}catch(e){}requestAnimationFrame(function(){setTimeout(function(){setView(x[0])},0)})};nv.appendChild(b)});
   BN_MORE.filter(function(x){return !ex.some(function(e){return e[0]===x[0]})}).forEach(function(x,i){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="ib" style="background:var(--t'+(i%4+1)+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg></span><span class="bl">'+x[1]+'</span>';b.onclick=function(){if(sh.classList.contains('picking'))return;sh.classList.add('picking');b.classList.add('pick');setTimeout(function(){bnMore(false);setTimeout(function(){setView(x[0]);sh.classList.remove('picking');b.classList.remove('pick')},320)},460)};inner.appendChild(b)});
 }
 (function(){
