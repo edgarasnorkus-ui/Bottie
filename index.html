@@ -1844,11 +1844,15 @@ html[data-skin="d"][data-theme="dark"] #bnav{--navring0:rgba(255,255,255,.26);--
 @media (prefers-color-scheme:dark){html[data-skin="d"]:not([data-theme="light"]) #bnav{--navring0:rgba(255,255,255,.26);--navring:rgba(255,255,255,.3)}}
 html[data-skin="d"].bn-g #bnav{background:color-mix(in srgb,var(--navrest) 34%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 html[data-look="a"] #bnav button.on svg{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2);animation:bnPop .6s cubic-bezier(.3,1.4,.5,1)}
-@keyframes bnPop{0%{transform:translateY(0) scale(.85)}55%{transform:translateY(calc(-1 * var(--knob-up) - 7px)) scale(1.38)}100%{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2)}}
+@keyframes bnPop{0%{transform:translateY(0) scale(.9)}55%{transform:translateY(calc(-1 * var(--knob-up) - 4px)) scale(1.28)}100%{transform:translateY(calc(-1 * var(--knob-up))) scale(1.2)}}
 html[data-look="a"] #bnav .bpill{transition:transform .9s cubic-bezier(.32,.9,.3,1),width .9s cubic-bezier(.32,.9,.3,1),opacity .3s}
 html[data-look="a"] #bnav button svg{transition:transform .8s cubic-bezier(.3,1.3,.5,1),color .6s ease}
-html[data-look="a"] #bnav button.on svg{animation-duration:1.2s}
+html[data-look="a"] #bnav button.on svg{animation-duration:.85s}
 html[data-skin="d"] #bnav,html[data-skin="d"].bn-g #bnav{box-shadow:0 4px 12px rgba(0,0,0,.26),0 1px 3px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-look="a"] #bnav .bpill::before{transform-origin:center}
+html[data-look="a"] #bnav .bpill.st::before{animation:bnStr .9s cubic-bezier(.45,0,.25,1)}
+@keyframes bnStr{0%{transform:scaleX(1) scaleY(1)}38%{transform:scaleX(var(--st,1.5)) scaleY(.93)}100%{transform:scaleX(1) scaleY(1)}}
+@media (prefers-reduced-motion:reduce){html[data-look="a"] #bnav .bpill.st::before{animation:none}}
 @media (prefers-reduced-motion:reduce){html[data-look="a"] #bnav button.on svg{animation:none}}
 /* v393: Užduotys med mynthögar, ett fält per barn */
 .ha-tk .tkc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
@@ -1875,9 +1879,9 @@ html[data-skin="d"] #bnav,html[data-skin="d"].bn-g #bnav{box-shadow:0 4px 12px r
 .ha-tk .tkc-sp{display:none}.ha-tk .tkc-nu{min-width:54px}.ha-tk .tkc-big{justify-content:flex-end}
 }
 /* v398: moln med tjocklek och lager */
-.ha-wi{--wf:color-mix(in srgb,var(--accent,#6A4A9A) 68%,#fff);--wt:color-mix(in srgb,var(--accent,#6A4A9A) 78%,#000);--wb:color-mix(in srgb,var(--accent,#6A4A9A) 38%,#fff)}
-html[data-theme="dark"] .ha-wi{--wf:color-mix(in srgb,var(--accent,#F2B99B) 88%,#000);--wt:color-mix(in srgb,var(--accent,#F2B99B) 62%,#000);--wb:var(--accent,#F2B99B)}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .ha-wi{--wf:color-mix(in srgb,var(--accent,#F2B99B) 88%,#000);--wt:color-mix(in srgb,var(--accent,#F2B99B) 62%,#000);--wb:var(--accent,#F2B99B)}}
+.ha-wi{--wf:color-mix(in srgb,var(--accent,#6A4A9A) 68%,#fff);--wt:color-mix(in srgb,var(--accent,#6A4A9A) 66%,#5A2E14);--wb:color-mix(in srgb,var(--accent,#6A4A9A) 38%,#fff)}
+html[data-theme="dark"] .ha-wi{--wf:color-mix(in srgb,var(--accent,#F2B99B) 88%,#000);--wt:color-mix(in srgb,var(--accent,#F2B99B) 50%,#7A3A18);--wb:var(--accent,#F2B99B)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .ha-wi{--wf:color-mix(in srgb,var(--accent,#F2B99B) 88%,#000);--wt:color-mix(in srgb,var(--accent,#F2B99B) 50%,#7A3A18);--wb:var(--accent,#F2B99B)}}
 html .ha-wi .wi-cl path{stroke:none}
 html .ha-wi .wc-f{fill:var(--wf)}html .ha-wi .wc-t{fill:var(--wt)}html .ha-wi .wc-b{fill:var(--wb);fill-opacity:.6}
 html .ha-wi .wi-cl path.wc-h{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:1.8;stroke-linecap:round}
@@ -2031,7 +2035,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 400</div>
+    <div id="verset">Versija 401</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5870,7 +5874,7 @@ var HL_P={rem:'<circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500M
 function haLead(k){var s=document.createElement('span');s.className='ha-lead';s.innerHTML='<svg viewBox="0 0 24 24">'+HL_P[k]+'</svg>';return s}
 
 var WI_P='M22 46a11 11 0 0 1 1.500-21.900A15 15 0 0 1 51.500 21 12 12 0 0 1 56 46z';
-function wiCloud(back,dk){return '<g class="wi-cl'+(dk?' dk':'')+'">'+(back?'<path class="wc-b" d="'+WI_P+'" transform="translate(29 2.500) scale(.66)"/>':'')+'<path class="wc-t" d="'+WI_P+'" transform="translate(0 4.800)"/><path class="wc-f" d="'+WI_P+'"/><path class="wc-h" d="M27 22c1.400-4.600 5-7.600 9.800-8.600"/></g>'}
+function wiCloud(back,dk){return '<g class="wi-cl'+(dk?' dk':'')+'">'+(back?'<path class="wc-b" d="'+WI_P+'" transform="translate(29 2.500) scale(.66)"/>':'')+'<path class="wc-t" d="'+WI_P+'" transform="translate(0 5.800)"/><path class="wc-f" d="'+WI_P+'"/><path class="wc-h" d="M29.500 22c1-3.400 3.400-5.600 6.600-6.400"/></g>'}
 var WI_CL=wiCloud(true,false),WI_C1=wiCloud(false,false),WI_CD=wiCloud(true,true),
  WI_SUN='<g class="wi-sun"><circle cx="40" cy="32" r="11" fill="#FFD27A" fill-opacity=".92"/></g><g class="wi-ray" stroke="#FFD27A" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"><path d="M40 11v5M40 48v5M19 32h5M56 32h5M25 17l3.500 3.500M51.500 43.500 55 47M55 17l-3.500 3.500M28.500 43.500 25 47"/></g>';
 var WI={
@@ -6412,7 +6416,7 @@ function bnSync(v){
   var cur=(['kids','tasks','wallet','school'].indexOf(bnCur)>=0)?'kc':bnCur;var prim=Array.prototype.map.call(nv.querySelectorAll('button[data-k]'),function(b){return b.getAttribute('data-k')}).filter(function(k){return k!=='more'});
   var onb=null;Array.prototype.forEach.call(nv.children,function(b){var k=b.getAttribute('data-k');if(!k)return;var on=k===cur||(k==='more'&&prim.indexOf(cur)<0);b.classList.toggle('on',on);if(on)onb=b});
   var pl=nv.querySelector('.bpill');if(!pl){pl=document.createElement('i');pl.className='bpill';nv.insertBefore(pl,nv.firstChild)}
-  if(onb&&onb.offsetWidth){pl.style.width=onb.offsetWidth+'px';pl.style.transform='translateX('+onb.offsetLeft+'px)';pl.style.opacity=1}
+  if(onb&&onb.offsetWidth){var px=pl._x;pl.style.width=onb.offsetWidth+'px';pl.style.transform='translateX('+onb.offsetLeft+'px)';pl.style.opacity=1;pl._x=onb.offsetLeft;if(px!=null&&Math.abs(px-onb.offsetLeft)>4){var stp=Math.abs(px-onb.offsetLeft)/onb.offsetWidth;pl.style.setProperty('--st',Math.min(1.45,1.18+.08*stp).toFixed(2));pl.classList.remove('st');void pl.offsetWidth;pl.classList.add('st');clearTimeout(pl._t);pl._t=setTimeout(function(){pl.classList.remove('st')},1000)}}
 }
 window.addEventListener('resize',function(){try{var p=$('bnav').querySelector('.bpill');if(p){p.style.transition='none';bnSync();void p.offsetWidth;p.style.transition=''}}catch(e){}});
 var bmT=0;
