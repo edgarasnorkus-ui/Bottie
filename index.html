@@ -2125,7 +2125,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 430</div>
+    <div id="verset">Versija 432</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6569,6 +6569,12 @@ var KC_I={pal:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.5-1.8-.3-1 .2-2.2 1.
   kid:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 10h.01M15 10h.01"/>'};
 function kcGo(view){try{GAL.kid=KC.kid;if(KC.kid)WAL.kid=KC.kid}catch(e){}setView(view)}
 function renderKc(){
+  if(KC.rn){KC.again=1;return}
+  KC.rn=1;
+  try{renderKc0()}finally{KC.rn=0}
+  if(KC.again){KC.again=0;renderKc()}
+}
+function renderKc0(){
   var v=$('v-kc');if(!v)return;v.innerHTML='';clearTimeout(KC.t);
   var mk=haMk,kids=kidsList();
   var hd=mk('div','kc-hd');var ic=mk('span','kc-ic');ic.innerHTML=hxSvg(KC_I.kid);hd.appendChild(ic);hd.appendChild(mk('b',null,'Vaikų kampelis'));v.appendChild(hd);
@@ -7606,11 +7612,11 @@ function chartCard(kid){
       if(sdk>today){toast('Dar ne ta diena');return}
       if(!canFill(kid.name)){toast(chProf?'Tai ne tavo lentelė':'Pirmiausia pasirink savo profilį');return}
       var it=weekItem(kid.name,mk,true);
-      if(it.marks[key])delete it.marks[key];else{it.marks[key]=t.pts||1;window.__chRip={k:key,t:Date.now()}}
+      if(it.marks[key])delete it.marks[key];else{it.marks[key]=t.pts||1;window.__chRip={k:kid.name+'|'+key,t:Date.now()}}
       touch(it);save();renderChores();renderHome();
     };
     var bw=document.createElement('span');bw.className='tc2-ckw';
-    var rp=window.__chRip,age=rp&&rp.k===key?(Date.now()-rp.t)/1000:99;if(on&&age<1.9){b.classList.add('pop');b.style.setProperty('--ag',(-age)+'s');for(var q=0;q<3;q++){var rg=document.createElement('i');rg.className='tc2-wv';rg.style.animationDelay=(q*.18-age)+'s';bw.appendChild(rg)}}
+    var rp=window.__chRip,age=rp&&rp.k===kid.name+'|'+key?(Date.now()-rp.t)/1000:99;if(on&&age<1.9){b.classList.add('pop');b.style.setProperty('--ag',(-age)+'s');for(var q=0;q<3;q++){var rg=document.createElement('i');rg.className='tc2-wv';rg.style.animationDelay=(q*.18-age)+'s';bw.appendChild(rg)}}
     bw.appendChild(b);r.appendChild(bw);card.appendChild(r);
   });
   var rh=document.createElement('div');rh.className='tc2-rwh';rh.textContent='Prizai';card.appendChild(rh);
