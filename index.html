@@ -1927,11 +1927,11 @@ html[data-skin="d"] .bpill{will-change:transform}
 @keyframes rgIn{from{stroke-dasharray:0 999}}
 @keyframes fuIn{from{stroke-dashoffset:100}}
 @keyframes crIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-html.intro .tkc-rp{animation:tkIn 1.2s cubic-bezier(.3,.7,.2,1) .25s both}
-html.intro .ha-bx i{animation:bxIn .9s cubic-bezier(.3,.7,.2,1) .15s both}
-html.intro .ha-ring:not(.chg):not(.pump) svg circle:nth-child(2){animation:rgIn 1.1s cubic-bezier(.3,.7,.2,1) .2s both}
-html.intro .ha-ring.pump svg>path:nth-of-type(2){stroke-dasharray:100;animation:fuIn 1.1s cubic-bezier(.3,.7,.2,1) .2s both}
-html.intro .ha-curve{animation:crIn 1.2s cubic-bezier(.3,.7,.2,1) .1s both}
+html.intro .tkc-rp{animation:tkIn 2.2s cubic-bezier(.3,.7,.2,1) .35s both}
+html.intro .ha-bx i{animation:bxIn 1.7s cubic-bezier(.3,.7,.2,1) .25s both}
+html.intro .ha-ring:not(.chg):not(.pump) svg circle:nth-child(2){animation:rgIn 2s cubic-bezier(.3,.7,.2,1) .3s both}
+html.intro .ha-ring.pump svg>path:nth-of-type(2){stroke-dasharray:100;animation:fuIn 2s cubic-bezier(.3,.7,.2,1) .3s both}
+html.intro .ha-curve{animation:crIn 2.2s cubic-bezier(.3,.7,.2,1) .2s both}
 /* Daugiau-ark i samma språk som menyraden */
 #bmore .ib svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 #bmore .ib svg .d{fill:currentColor;stroke:none}
@@ -2080,7 +2080,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 423</div>
+    <div id="verset">Versija 424</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6162,7 +6162,7 @@ function callSheet(fn,full,num){
   requestAnimationFrame(function(){o.classList.add('on')});
 }
 function renderHomeA(){
-  if(!window.__introDone){window.__introDone=1;var _ih=document.documentElement;if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){_ih.classList.add('intro');setTimeout(function(){_ih.classList.remove('intro')},2300)}}
+  if(!window.__introDone){window.__introDone=1;var _ih=document.documentElement;if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){_ih.classList.add('intro');setTimeout(function(){_ih.classList.remove('intro')},3500)}}
   var sk=document.documentElement.getAttribute('data-skin');if(sk==='b')return renderHomeB();if(sk==='c')return renderHomeC();
   try{Array.prototype.forEach.call(document.querySelectorAll('header .ha-mini'),function(e){e.remove()})}catch(e){}
   var H=$('v-home'),oev=H.querySelector('.ha-evs'),keepTop=oev?oev.scrollTop:(window.__evTop||0),h=document.createElement('div');
@@ -6499,16 +6499,16 @@ function bnBuild(){
   bnBuild();
   sh.addEventListener('click',function(e){if(e.target===sh)bnMore(false)});
   function haIndFix(){try{
-    Array.prototype.forEach.call(document.querySelectorAll('.ha-csw.hasind'),function(b){var on=b.querySelector('span[role=button].on'),ind=b.querySelector('.ha-ind');if(!on||!ind||!on.offsetWidth||Date.now()-(ind._b||0)<2300)return;var x=on.offsetLeft,w=on.offsetWidth;
+    Array.prototype.forEach.call(document.querySelectorAll('.ha-csw.hasind'),function(b){var on=b.querySelector('span[role=button].on'),ind=b.querySelector('.ha-ind');if(!on||!ind||!on.offsetWidth||Date.now()-(ind._b||0)<3600)return;var x=on.offsetLeft,w=on.offsetWidth;
       if(ind.style.left!==x+'px'||ind.style.width!==w+'px'||!ind.classList.contains('lit')){ind.style.left=x+'px';ind.style.width=w+'px';ind.className='ha-ind lit snap'}
       var H=window.HAIND||(window.HAIND={});H.x=x;H.w=w;H.k=/Kodis/.test(on.textContent)?'k':'p'});
-    Array.prototype.forEach.call(document.querySelectorAll('.cv .cswt'),function(b){var on=b.querySelector('button.on');if(!on||!on.offsetWidth)return;var ind=b.querySelector('.ha-ind');if(ind&&Date.now()-(ind._b||0)<2300)return;
+    Array.prototype.forEach.call(document.querySelectorAll('.cv .cswt'),function(b){var on=b.querySelector('button.on');if(!on||!on.offsetWidth)return;var ind=b.querySelector('.ha-ind');if(ind&&Date.now()-(ind._b||0)<3600)return;
       if(!ind){if(window.__cswInd)window.__cswInd();return}
       var x=on.offsetLeft,w=on.offsetWidth;if(ind.style.left!==x+'px'||ind.style.width!==w+'px'||!ind.classList.contains('lit')){ind.style.left=x+'px';ind.style.width=w+'px';ind.className='ha-ind lit snap'}
       var H=window.HAIND2||(window.HAIND2={});H.x=x;H.w=w;H.k=/Kodis/.test(on.textContent)?'k':'p'})}catch(e){}}
   var _sv=setView;setView=function(v){_sv(v);try{bnSync(v)}catch(e){}setTimeout(haIndFix,60);setTimeout(haIndFix,500);setTimeout(haIndFix,1500)};
   document.addEventListener('visibilitychange',function(){if(!document.hidden){setTimeout(haIndFix,100);setTimeout(haIndFix,800)}});
-  function haIndGlow(){try{Array.prototype.forEach.call(document.querySelectorAll('.ha-ind.lit'),function(i){if(Date.now()-(i._b||0)<2300)return;if(!i.offsetParent&&!i.offsetWidth)return;if(parseFloat(getComputedStyle(i,'::before').opacity)===0){i.classList.remove('lit');void i.offsetWidth;i.classList.add('lit','snap')}})}catch(e){}}
+  function haIndGlow(){try{Array.prototype.forEach.call(document.querySelectorAll('.ha-ind.lit'),function(i){if(Date.now()-(i._b||0)<3600)return;if(!i.offsetParent&&!i.offsetWidth)return;if(parseFloat(getComputedStyle(i,'::before').opacity)===0){i.classList.remove('lit');void i.offsetWidth;i.classList.add('lit','snap')}})}catch(e){}}
   document.addEventListener('click',function(){setTimeout(function(){haIndFix();haIndGlow()},120);setTimeout(function(){haIndFix();haIndGlow()},900)},true);
   setInterval(function(){if(!document.hidden){haIndFix();haIndGlow()}},2000);
   bnSync('home');window.addEventListener('load',function(){setTimeout(function(){try{bnSync()}catch(e){}},60)});
