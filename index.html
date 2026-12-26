@@ -2050,7 +2050,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 417</div>
+    <div id="verset">Versija 418</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6475,6 +6475,9 @@ function bnBuild(){
       var H=window.HAIND2||(window.HAIND2={});H.x=x;H.w=w;H.k=/Kodis/.test(on.textContent)?'k':'p'})}catch(e){}}
   var _sv=setView;setView=function(v){_sv(v);try{bnSync(v)}catch(e){}setTimeout(haIndFix,60);setTimeout(haIndFix,500);setTimeout(haIndFix,1500)};
   document.addEventListener('visibilitychange',function(){if(!document.hidden){setTimeout(haIndFix,100);setTimeout(haIndFix,800)}});
+  function haIndGlow(){try{Array.prototype.forEach.call(document.querySelectorAll('.ha-ind.lit'),function(i){if(!i.offsetParent&&!i.offsetWidth)return;if(parseFloat(getComputedStyle(i,'::before').opacity)===0){i.classList.remove('lit');void i.offsetWidth;i.classList.add('lit','snap')}})}catch(e){}}
+  document.addEventListener('click',function(){setTimeout(function(){haIndFix();haIndGlow()},120);setTimeout(function(){haIndFix();haIndGlow()},900)},true);
+  setInterval(function(){if(!document.hidden){haIndFix();haIndGlow()}},2000);
   bnSync('home');window.addEventListener('load',function(){setTimeout(function(){try{bnSync()}catch(e){}},60)});
   window.addEventListener('resize',function(){try{if(bnIsWide()!==bnWide){bnBuild();bnSync()}}catch(e){}});
 })();
