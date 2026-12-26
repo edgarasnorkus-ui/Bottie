@@ -1989,6 +1989,15 @@ html.intro .ha-curve{animation:crIn 3.8s cubic-bezier(.3,.7,.2,1) .3s both}
 #v-kc .kc-ld{flex:none;min-width:86px;color:var(--accent);font-weight:600}
 #v-kc .kc-lt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #v-kc .kc-lk{flex:none;color:var(--muted);font-size:.76rem}
+#v-kc .kc-hd{flex-wrap:nowrap;gap:8px;min-width:0}#v-kc .kc-hd b{min-width:0;white-space:nowrap}
+#v-kc .kc-hd .kc-fl{margin:0 0 0 auto;gap:4px;flex-wrap:nowrap;flex:none}
+#v-kc .kc-hd .kc-fl .chip{min-height:0;padding:5px 9px;font-size:.78rem;border-radius:14px 5px 14px 5px}
+#v-kc .kc-g{gap:10px;margin-top:10px}
+#v-kc .kc-t{padding:12px 14px}
+#v-kc .kc-n{width:100%}#v-kc .kc-bt{margin-left:auto;font-size:1.02rem;font-weight:600;line-height:1;white-space:nowrap}
+#v-kc .kc-r{margin-top:8px}
+#v-kc .kc-th{margin-top:10px}#v-kc .kc-th i{width:48px;height:48px}
+#v-kc .kc-bar{margin-top:10px}#v-kc .kc-s{padding-top:6px}#v-kc .kc-l{margin-top:8px;gap:5px}
 /* Daugiau-ark i samma språk som menyraden */
 #bmore .ib svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 #bmore .ib svg .d{fill:currentColor;stroke:none}
@@ -2137,7 +2146,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 434</div>
+    <div id="verset">Versija 435</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6600,9 +6609,9 @@ function renderKc0(){
   var hd=mk('div','kc-hd');var ic=mk('span','kc-ic');ic.innerHTML=hxSvg(KC_I.kid);hd.appendChild(ic);hd.appendChild(mk('b',null,'Vaikų kampelis'));v.appendChild(hd);
   if(!kids.length){v.appendChild(mk('div','kempty','Nėra vaikų. Pridėkite vaikus nustatymuose.'));return}
   if(KC.kid&&!kids.some(function(k){return k.name===KC.kid}))KC.kid='';
-  var chips=mk('div','chips');
+  var chips=mk('div','chips kc-fl');
   [''].concat(kids.map(function(k){return k.name})).forEach(function(n){var b=mk('button','chip'+(KC.kid===n?' on':''),n||'Visi');b.type='button';b.onclick=function(){KC.kid=n;renderKc()};chips.appendChild(b)});
-  v.appendChild(chips);
+  hd.appendChild(chips);
   var sel=KC.kid?kids.filter(function(k){return k.name===KC.kid}):kids;
   var g=mk('div','kc-g');
   function tile(ico,title,view){var b=mk('button','kc-t');b.type='button';b.setAttribute('aria-label',title);var n=mk('div','kc-n');var c=mk('span','kc-ic');c.innerHTML=hxSvg(ico);n.appendChild(c);n.appendChild(mk('b',null,title));b.appendChild(n);b.onclick=function(){kcGo(view)};g.appendChild(b);return b}
@@ -6619,15 +6628,14 @@ function renderKc0(){
   try{sel.forEach(function(k){pts+=weekPtsOf(k.name,0)})}catch(e){}
   t2.appendChild(mk('div','kc-big',pts+' '+kcPl(pts,'taškas','taškai','taškų')));
   if(sel.length>1){var gk=choreCfg().goal||20;sel.forEach(function(k){var p=0;try{p=weekPtsOf(k.name,0)}catch(e){}kcRow(t2,k.name,p+' / '+gk,p/gk)})}
-  else bar(t2,gl>0?pts/gl:0);
-  t2.appendChild(mk('div','kc-s','šią savaitę'));
+  else{bar(t2,gl>0?pts/gl:0);t2.appendChild(mk('div','kc-s','šią savaitę'))}
   /* Taupyklė */
   var t3=tile(KC_I.coin,'Vaikų taupyklė','wallet');
   var bal=0,gs=0;try{sel.forEach(function(k){var it=walItem(k.name,false);bal+=walBal(it);gs+=(it&&+it.goal)||0})}catch(e){}
   t3.appendChild(mk('div','kc-big',kr(bal)));
-  if(sel.length>1){sel.forEach(function(k){var b1=0,g1=0;try{var w=walItem(k.name,false);b1=walBal(w);g1=(w&&+w.goal)||0}catch(e){}kcRow(t3,k.name,kr(b1),g1>0?b1/g1:0,g1>0?'iš '+kr(g1)+' tikslo':'tikslas nenustatytas')})}
+  if(sel.length>1){sel.forEach(function(k){var b1=0,g1=0;try{var w=walItem(k.name,false);b1=walBal(w);g1=(w&&+w.goal)||0}catch(e){}kcRow(t3,k.name,g1>0?kr(b1)+' / '+kr(g1):kr(b1),g1>0?b1/g1:0)})}
   else bar(t3,gs>0?bal/gs:0);
-  if(sel.length>1){if(gs>0)t3.appendChild(mk('div','kc-s','bendras tikslas '+kr(gs)))}else t3.appendChild(mk('div','kc-s',gs>0?'iš '+kr(gs)+' tikslo':'tikslas nenustatytas'));
+  if(sel.length>1){}else t3.appendChild(mk('div','kc-s',gs>0?'iš '+kr(gs)+' tikslo':'tikslas nenustatytas'));
   /* Mokykla */
   var t4=tile(KC_I.sch,'Mokykla','school');
   var r=null;try{r=schoolRaw()}catch(e){}
@@ -6641,6 +6649,7 @@ function renderKc0(){
     var nx=all[0];
     if(!all.length)t4.appendChild(mk('div','kc-s','nėra artėjančių įrašų'));
     else{var ls=mk('div','kc-l');all.slice(0,3).forEach(function(x){var li=mk('div','kc-li');li.appendChild(mk('span','kc-ld',kcDate(x.d)+(x.t?' '+x.t:'')));li.appendChild(mk('span','kc-lt',String(x.title||'').slice(0,40)));if(x.kn)li.appendChild(mk('span','kc-lk',x.kn));ls.appendChild(li)});t4.appendChild(ls)}}
+  Array.prototype.forEach.call(g.children,function(b){var bg=b.querySelector('.kc-big'),n=b.querySelector('.kc-n');if(bg&&n){bg.className='kc-bt';n.appendChild(bg)}});
   v.appendChild(g);
   try{loadSchool(false);loadCanvas(false)}catch(e){}
   KC.t=setTimeout(function(){try{if($('v-kc').classList.contains('on'))renderKc()}catch(e){}},2500);
