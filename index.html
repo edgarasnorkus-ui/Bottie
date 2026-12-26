@@ -1955,7 +1955,7 @@ html.intro .ha-curve{animation:crIn 3.8s cubic-bezier(.3,.7,.2,1) .3s both}
 .tc2-dots i.o{background:var(--c)}
 .tc2-dots i.s{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--c)}
 .tc2-pt{display:flex;align-items:center;gap:3px;font-weight:700;color:var(--muted);font-size:.9rem}.tc2-pt svg{width:16px;height:16px}
-.tc2-ck{width:42px;height:42px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 45%,var(--card));background:transparent;display:flex;align-items:center;justify-content:center;flex:none;padding:0;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tc2-ck{width:42px;height:42px;min-height:0;min-width:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 45%,var(--card));background:transparent;display:flex;align-items:center;justify-content:center;flex:none;padding:0;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none}
 .tc2-ck.on{background:var(--c);border-color:var(--c)}.tc2-ck svg{width:22px;height:22px}
 .tc2-rwh{margin:12px 0 4px;font-weight:700;color:var(--muted);font-size:.9rem}
 .tc2-rw{display:block;width:100%;text-align:left;background:transparent;border:0;padding:7px 0;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none;font:inherit}
@@ -1971,6 +1971,12 @@ html.intro .ha-curve{animation:crIn 3.8s cubic-bezier(.3,.7,.2,1) .3s both}
 .icob svg{width:22px;height:22px}.icob.on{border-color:var(--accent);color:var(--accent)}
 .ered-l{display:flex;align-items:center;gap:8px;min-width:0}.ered-ic{display:inline-flex;color:var(--accent);flex:none}.ered-ic svg{width:20px;height:20px}
 .ered .row .inp[aria-label="Užduotis"],.ered .row .inp[aria-label="Prizas"]{flex:1 1 150px;min-width:120px}
+.tc2-ckw{position:relative;display:flex;flex:none;width:42px;height:42px}
+.tc2-rg{position:absolute;left:0;top:0;width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none;animation:tc2ra 1.5s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes tc2ra{0%{transform:scale(1);opacity:.7;border-width:2px}100%{transform:scale(2.5);opacity:0;border-width:.5px}}
+.tc2-ck.pop svg{animation:tc2pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tc2pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.tc2-rg{display:none}.tc2-ck.pop svg{animation:none}}
 /* Daugiau-ark i samma språk som menyraden */
 #bmore .ib svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 #bmore .ib svg .d{fill:currentColor;stroke:none}
@@ -2119,7 +2125,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 428</div>
+    <div id="verset">Versija 429</div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -7600,10 +7606,12 @@ function chartCard(kid){
       if(sdk>today){toast('Dar ne ta diena');return}
       if(!canFill(kid.name)){toast(chProf?'Tai ne tavo lentelė':'Pirmiausia pasirink savo profilį');return}
       var it=weekItem(kid.name,mk,true);
-      if(it.marks[key])delete it.marks[key];else it.marks[key]=t.pts||1;
+      if(it.marks[key])delete it.marks[key];else{it.marks[key]=t.pts||1;window.__chRip=key}
       touch(it);save();renderChores();renderHome();
     };
-    r.appendChild(b);card.appendChild(r);
+    var bw=document.createElement('span');bw.className='tc2-ckw';
+    if(on&&window.__chRip===key){window.__chRip=null;b.classList.add('pop');for(var q=0;q<3;q++){var rg=document.createElement('i');rg.className='tc2-rg';rg.style.animationDelay=(q*.18)+'s';bw.appendChild(rg)}}
+    bw.appendChild(b);r.appendChild(bw);card.appendChild(r);
   });
   var rh=document.createElement('div');rh.className='tc2-rwh';rh.textContent='Prizai';card.appendChild(rh);
   cfg.rewards.forEach(function(rw){
