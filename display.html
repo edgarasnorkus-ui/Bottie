@@ -931,7 +931,7 @@ function ssStart(){
   function planetAt(x,y){var H=SS.phit||[],best=null,bd=1e9;H.forEach(function(h){var dd=Math.hypot(x-h.x,y-h.y),lim=Math.max(h.r*1.35,22);if(dd<=lim&&dd<bd){bd=dd;best=h}});return best}
   function hideCard(){var c=document.getElementById('sscard');SS.card=null;clearTimeout(SS.cardT);if(c){c.style.opacity='0';c.style.transform='scale(.94)';setTimeout(function(){c.remove()},260)}}
   function showCard(h){var f=h.kid?kidFacts(h.kid,h.i):PF[h.n];if(!f)return false;hideCard();var c=document.createElement('div');c.id='sscard';var col=f[f.length-1],fact=f[f.length-2],rows=f.slice(1,f.length-2);
-    c.style.cssText='position:absolute;z-index:5;width:'+Math.min(310,innerWidth*.84)+'px;box-sizing:border-box;padding:16px 18px 14px;border-radius:20px;color:#fff;background:rgba(51,45,64,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(241,233,238,.2);box-shadow:0 18px 50px rgba(0,0,0,.55);font-family:-apple-system,Inter,system-ui,sans-serif;opacity:0;transform:scale(.94);transition:opacity .28s ease,transform .32s cubic-bezier(.2,1.1,.3,1);pointer-events:none';
+    c.style.cssText='position:absolute;z-index:5;width:'+Math.min(310,innerWidth*.84)+'px;box-sizing:border-box;padding:16px 18px 14px;border-radius:20px;color:#fff;background:rgba(51,45,64,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0;box-shadow:0 4px 12px rgba(0,0,0,.26),0 1px 3px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08);font-family:-apple-system,Inter,system-ui,sans-serif;opacity:0;transform:scale(.94);transition:opacity .28s ease,transform .32s cubic-bezier(.2,1.1,.3,1);pointer-events:none';
     var h1=f[0].split(' · '),pi=h.kid?null:PIMG[h.n],fb='<i style=&quot;width:14px;height:14px;border-radius:50%;background:'+col+';box-shadow:0 0 12px '+col+'&quot;></i>',im=pi?'<span id="ssph" style="width:62px;height:62px;flex:none;display:block;position:relative'+(h.n==='Ceres'?';border-radius:50%;overflow:hidden':'')+'"></span>':(h.kid?'<span style="width:46px;height:46px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,'+kidPal(h.kid)[0]+','+kidPal(h.kid)[1]+');box-shadow:0 0 16px '+kidPal(h.kid)[1]+'aa"></span>':fb),html='<div style="display:flex;align-items:center;gap:13px;margin-bottom:12px;padding-right:26px">'+im+'<div><div style="font-weight:800;font-size:18px;line-height:1.1">'+h1[0]+'</div><div style="font-size:11px;opacity:.6;margin-top:2px">'+(h1[1]||'')+'</div></div></div>';
     rows.forEach(function(r){var p=r.split('|');html+='<div style="display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:5px 0;border-top:1px solid rgba(255,255,255,.09)"><span style="opacity:.62">'+p[0]+'</span><b style="font-weight:700;text-align:right">'+p[1]+'</b></div>'});
     html+='<div style="margin-top:10px;font-size:12px;line-height:1.45;opacity:.85;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.07)">'+fact+'</div>';
@@ -1376,11 +1376,13 @@ function ssStart(){
       if(w<=maxW+.5){paint(x);return w}
       var cyc=w+sz*3,v=sz*2.6,hold=2,ph=t%(hold+cyc/v),off=ph<hold?0:(ph-hold)*v;
       ctx.save();ctx.beginPath();ctx.rect(x,y-sz*1.15,maxW,sz*1.55);ctx.clip();paint(x-off);paint(x-off+cyc);ctx.restore();return maxW}
+    /* samma kant som menyraden och de runda knapparna: inset 0 1px 0 rgba(255,255,255,.08) */
+    function topEdge(x,y,w,h,r){ctx.save();rr(x,y,w,h,r);ctx.clip();rr(x,y,w,h,r);var d=1,yy=y+d;ctx.moveTo(x+r,yy);ctx.arcTo(x+w,yy,x+w,yy+h,r);ctx.arcTo(x+w,yy+h,x,yy+h,r);ctx.arcTo(x,yy+h,x,yy,r);ctx.arcTo(x,yy,x+w,yy,r);ctx.closePath();ctx.fillStyle='rgba(255,255,255,.08)';ctx.fill('evenodd');ctx.restore()}
     function drawMorning(t){
       var m=SS.morning;if(!m){SS.mAt=null;return}if(SS.mAt==null)SS.mAt=t;var k=Math.min(1,(t-SS.mAt)/1.2),F='-apple-system,Inter,system-ui,sans-serif';k=1-Math.pow(1-k,3);
       var w=300*u,pad=16*u,x=28*u,y=64*u-(1-k)*14*u,rowH=22*u,evs=m.ev.length?m.ev.slice(0,5):[null],h=pad*2+16*u+(m.wx?64*u:0)+(m.wx?10*u:0)+evs.length*rowH+12*u+(m.pr?40*u:0);
       var ms=.74,fx=Math.sin(t*.5)*5*u,fy=Math.sin(t*.7+1)*4*u;ctx.save();ctx.translate(x+fx,y+fy);ctx.scale(ms,ms);ctx.translate(-x,-y);
-      ctx.save();ctx.globalAlpha=k;ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=22*u;ctx.fillStyle='rgba(51,45,64,.66)';rr(x,y,w,h,18*u);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(241,233,238,.2)';ctx.lineWidth=1;rr(x,y,w,h,18*u);ctx.stroke();
+      ctx.save();ctx.globalAlpha=k;ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=22*u;ctx.fillStyle='rgba(51,45,64,.66)';rr(x,y,w,h,18*u);ctx.fill();ctx.shadowBlur=0;topEdge(x,y,w,h,18*u);
       var cy=y+pad;ctx.textAlign='left';ctx.textBaseline='alphabetic';
       ctx.fillStyle='rgba(255,255,255,.62)';ctx.font='700 '+Math.round(10.5*u)+'px '+F;line(('Labas rytas · '+m.date).toUpperCase(),x+pad,cy+10*u,w-pad*2,Math.round(10.5*u),t);cy+=22*u;
       if(m.wx){ctx.fillStyle='#fff';ctx.font='300 '+Math.round(46*u)+'px '+F;ctx.fillText(m.wx.t,x+pad,cy+40*u);var tw=ctx.measureText(m.wx.t).width;
@@ -1463,8 +1465,8 @@ function ssStart(){
       ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.translate(-x,-y);ctx.globalAlpha=Math.min(1,sc*1.4);
       if(part==='L'){var ax=x<wx?wx:x>wx+w?wx+w:x,ay=y<wy?wy:y>wy+h?wy+h:y;
       ctx.strokeStyle='rgba('+col+',.9)';ctx.lineWidth=1.8*u;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ax,ay);ctx.stroke();ctx.fillStyle='rgba('+col+',1)';ctx.beginPath();ctx.arc(ax,ay,3*u,0,6.2832);ctx.fill();ctx.restore();return}
-      ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=14*u;ctx.fillStyle='rgba(51,45,64,.66)';rr(wx,wy,w,h,10*u);ctx.fill();ctx.shadowBlur=0;
-      ctx.strokeStyle=(lv||it.ok)?'rgba('+col+','+pul+')':'rgba(241,233,238,.2)';ctx.lineWidth=(lv||it.ok)?1.8*u:1;rr(wx,wy,w,h,10*u);ctx.stroke();
+      ctx.fillStyle='rgba(51,45,64,.66)';rr(wx,wy,w,h,10*u);ctx.fill();
+      if(lv||it.ok){ctx.strokeStyle='rgba('+col+','+pul+')';ctx.lineWidth=1.8*u;rr(wx,wy,w,h,10*u);ctx.stroke()}else{ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;rr(wx,wy,w,h,10*u);ctx.stroke()}
       ctx.textAlign='left';ctx.textBaseline='alphabetic';
       ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='700 '+Math.round(9*u)+'px '+FONT;
       line(String(it.lab||'').toUpperCase(),wx+pad+17*u,wy+pad+8*u,w-pad*2-18*u,Math.round(9*u),t);
