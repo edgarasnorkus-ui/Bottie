@@ -1998,6 +1998,16 @@ html.intro .ha-curve{animation:crIn 3.8s cubic-bezier(.3,.7,.2,1) calc(.3s + var
 #v-kc .kc-r{margin-top:8px}
 #v-kc .kc-th{margin-top:10px}#v-kc .kc-th i{width:48px;height:48px}
 #v-kc .kc-bar{margin-top:10px}#v-kc .kc-s{padding-top:6px}#v-kc .kc-l{margin-top:8px;gap:5px}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#v-kc .kc-fl .chip{position:relative;transition:background .25s,color .25s}
+#v-kc .kc-fl .chip.on{background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);box-shadow:none}
+#v-kc .kc-fl .chip::before,#v-kc .kc-fl .chip::after{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#v-kc .kc-fl .chip::before{background:var(--accent);opacity:0;transition:opacity .25s}
+#v-kc .kc-fl .chip.on::before{opacity:.8}
+#v-kc .kc-fl .chip::after{opacity:0}
+#v-kc .kc-fl .chip.go::after{background:conic-gradient(from var(--a),transparent 0 300deg,color-mix(in srgb,var(--accent) 45%,#fff) 338deg,#fff 352deg,transparent 360deg);animation:kcgl 1s cubic-bezier(.4,.1,.55,.9) var(--gd,0s) forwards}
+@keyframes kcgl{0%{--a:-30deg;opacity:0}8%{opacity:1}92%{opacity:1}100%{--a:330deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){#v-kc .kc-fl .chip.go::after{animation:none}}
 /* Daugiau-ark i samma språk som menyraden */
 #bmore .ib svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 #bmore .ib svg .d{fill:currentColor;stroke:none}
@@ -2146,7 +2156,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 437<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 438<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6613,7 +6623,7 @@ function renderKc0(){
   if(!kids.length){v.appendChild(mk('div','kempty','Nėra vaikų. Pridėkite vaikus nustatymuose.'));return}
   if(KC.kid&&!kids.some(function(k){return k.name===KC.kid}))KC.kid='';
   var chips=mk('div','chips kc-fl');
-  [''].concat(kids.map(function(k){return k.name})).forEach(function(n){var b=mk('button','chip'+(KC.kid===n?' on':''),n||'Visi');b.type='button';b.onclick=function(){KC.kid=n;renderKc()};chips.appendChild(b)});
+  [''].concat(kids.map(function(k){return k.name})).forEach(function(n){var b=mk('button','chip'+(KC.kid===n?' on':''),n||'Visi');b.type='button';if(KC.kid===n&&KC.gl&&KC.gl.k===n){var ag=(Date.now()-KC.gl.t)/1000;if(ag<1.1){b.classList.add('go');b.style.setProperty('--gd',(-ag)+'s')}}b.onclick=function(){KC.kid=n;KC.gl={k:n,t:Date.now()};renderKc()};chips.appendChild(b)});
   hd.appendChild(chips);
   var sel=KC.kid?kids.filter(function(k){return k.name===KC.kid}):kids;
   var g=mk('div','kc-g');
