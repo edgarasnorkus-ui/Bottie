@@ -652,15 +652,21 @@ header .ha-mini.hd .mn-c{flex:none;display:flex;align-items:center}
 #v-namai .mp-v input::-moz-range-track,#nmfull .nf-v input::-moz-range-track{height:3px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
 #v-namai .mp-v input::-moz-range-thumb,#nmfull .nf-v input::-moz-range-thumb{width:15px;height:15px;border-radius:3px;background:var(--accent);border:0}
 #nmfull .nf-disc{position:relative;width:min(74vw,42vh,340px);height:min(74vw,42vh,340px);margin:auto 0 24px;box-shadow:none;cursor:default}
-#nmfull .nf-sh>.nf-st{flex:none;margin:auto 0 24px;perspective:1100px}
+#nmfull .nf-sh>.nf-st{flex:none;margin:auto 0 36px;perspective:1100px}
 #nmfull .nf-st .nf-disc{margin:0}
-#nmfull .nf-st::before{content:'';position:absolute;left:8%;right:8%;bottom:8%;height:22%;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(18px);opacity:0;transition:opacity .7s}
-#nmfull .nf-st.idle::before{opacity:.8}
-#nmfull .nf-tl{position:relative;border-radius:50%;transition:transform .7s cubic-bezier(.3,.8,.3,1),box-shadow .7s;box-shadow:0 0 0 color-mix(in srgb,var(--accent) 34%,#0c0a11)}
-#nmfull .nf-st.idle .nf-tl{transform:rotateX(52deg) rotateZ(-24deg);box-shadow:5px 11px 0 color-mix(in srgb,var(--accent) 34%,#0c0a11)}
-#nmfull .nf-tl::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:3;pointer-events:none;opacity:0;transition:opacity .7s;background:conic-gradient(from 20deg,transparent 0 30deg,rgba(255,255,255,.2) 52deg,transparent 78deg 205deg,rgba(255,255,255,.14) 232deg,transparent 260deg)}
-#nmfull .nf-st.idle .nf-tl::after{opacity:1}
-@media (prefers-reduced-motion:reduce){#nmfull .nf-tl{transition:none}}
+#nmfull .nf-st{position:relative}
+#nmfull .nf-st::before{content:'';position:absolute;left:2%;right:2%;bottom:-3%;height:26%;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(18px);opacity:0;transition:opacity .7s}
+#nmfull .nf-st.idle::before{opacity:.85}
+#nmfull .nf-tl{transition:opacity .5s}
+#nmfull .nf-st.idle .nf-tl{opacity:0}
+#nmfull .nf-vin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(0deg);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .5s}
+#nmfull .nf-st.idle .nf-vin{transform:rotateX(22deg);opacity:1}
+#nmfull .nf-vin>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+#nmfull .nf-vin>.vp{inset:-4.6%;width:109.2%;height:109.2%}
+#nmfull .nf-vin>.vc{inset:31.5%;width:37%;height:37%;overflow:hidden;transform:translateZ(.8px)}
+#nmfull .nf-vin>.vc img{width:100%;height:100%;object-fit:cover;display:block}
+#nmfull .nf-vin>.vs{transform:translateZ(2px);background:conic-gradient(from 0deg,transparent 0 22deg,rgba(255,255,255,.04) 34deg,rgba(255,255,255,.2) 47deg,rgba(255,255,255,.04) 60deg,transparent 74deg 202deg,rgba(255,255,255,.03) 214deg,rgba(255,255,255,.15) 227deg,rgba(255,255,255,.03) 240deg,transparent 254deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 37%,#000 38% 97%,transparent 98%);mask:radial-gradient(circle closest-side,transparent 0 37%,#000 38% 97%,transparent 98%)}
+@media (prefers-reduced-motion:reduce){#nmfull .nf-vin,#nmfull .nf-tl{transition:none}}
 #nmfull .nf-pg{width:100%;max-width:440px;margin-top:20px}
 #nmfull .mp-dots.big .mp-dd{height:34px}#nmfull .mp-dots.big{flex-direction:column;align-items:stretch;gap:0}#nmfull .mp-dots.big .mp-dt{margin-top:4px;text-align:right;font-family:var(--font-mono,ui-monospace,monospace)}
 #nmfull .nf-r{margin-top:18px;align-self:center}
@@ -2185,7 +2191,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 457<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 458<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6147,7 +6153,18 @@ function nmVolEl(m){if(m.vol==null||isNaN(+m.vol))return null;var vw=haMk('label
 function nmSub(m){return m.st==='playing'?'spelar nu':m.st==='paused'?'pausad':m.st==='off'?'av':'vilar'}
 function nmPhase(el){try{el.style.animationDelay=(-((Date.now()/1000)%18)).toFixed(2)+'s'}catch(e){}}
 var NMTILT={};
-function nmStage(disc,e,pl){var st=haMk('div','nf-st'),tl=haMk('div','nf-tl'),was=NMTILT[e];NMTILT[e]=!pl;tl.appendChild(disc);st.appendChild(tl);
+function nmVinyl(img){var v=haMk('div','nf-vin'),h='',z,k,a,r;v.setAttribute('aria-hidden','true');
+  for(z=-40;z<=-9;z+=1.6)h+='<div class="vp" style="background:'+(z<-30?'#3f3a4c':'#5d576b')+';transform:translateZ('+z.toFixed(1)+'px)"></div>';
+  h+='<div class="vp" style="background:#8a8499;transform:translateZ(-8px)"></div><svg class="vp" viewBox="0 0 284 284" style="transform:translateZ(-7px)">';
+  for(k=0;k<90;k++){a=k*4*Math.PI/180;h+='<circle cx="'+(142+137*Math.cos(a)).toFixed(1)+'" cy="'+(142+137*Math.sin(a)).toFixed(1)+'" r="1.5" fill="#332D40"/>'}
+  h+='</svg>';
+  for(z=-7;z<0;z+=.7)h+='<div style="background:'+(z<-4?'#0b0910':'#4a4458')+';transform:translateZ('+z.toFixed(1)+'px)"></div>';
+  h+='<svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="130" fill="#17141f"/><circle cx="130" cy="130" r="128.6" fill="none" stroke="#5a536b" stroke-width="1.4" opacity=".5"/>';
+  for(r=56;r<123;r+=1.6){if([74,96,111].some(function(x){return Math.abs(r-x)<1.2}))continue;h+='<circle cx="130" cy="130" r="'+r.toFixed(1)+'" fill="none" stroke="'+(Math.round(r)%3?'#060509':'#5a536b')+'" stroke-width=".6" opacity="'+(.25+((r*7)%10)/28).toFixed(2)+'"/>'}
+  h+='<circle cx="130" cy="130" r="48" style="fill:var(--accent)"/><circle cx="130" cy="130" r="44" fill="none" stroke="#3b2a2a" stroke-width=".8" opacity=".5"/><text x="130" y="113" text-anchor="middle" font-size="15" font-weight="600" fill="#3b2a2a">bottie</text><text x="130" y="154" text-anchor="middle" font-size="8" fill="#3b2a2a">Grotuvas</text></svg>';
+  h+='<span class="vc"></span><svg viewBox="0 0 260 260" style="transform:translateZ(1.5px)"><circle cx="130" cy="130" r="6" fill="#d9d4e0"/><circle cx="130" cy="130" r="4" fill="#7b7589"/><circle cx="129" cy="129" r="1.6" fill="#fff"/></svg><div class="vs"></div>';
+  v.innerHTML=h;if(img){var im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){im.remove()};im.src=img;v.querySelector('.vc').appendChild(im)}return v}
+function nmStage(disc,e,pl,img){var st=haMk('div','nf-st'),tl=haMk('div','nf-tl'),was=NMTILT[e];NMTILT[e]=!pl;tl.appendChild(disc);st.appendChild(tl);st.appendChild(nmVinyl(img));
   var idle=!pl;if(was!==undefined&&was!==idle){if(was)st.classList.add('idle');requestAnimationFrame(function(){requestAnimationFrame(function(){st.classList.toggle('idle',idle)})})}else if(idle)st.classList.add('idle');return st}
 function nmDots(m,ticks,n,big){if(!(m.dur>0&&m.pos!=null&&!isNaN(+m.pos)))return null;
   var w=haMk('div','mp-dots'+(big?' big':'')),d=haMk('div','mp-dd'),t=haMk('span','mp-dt'),els=[];
@@ -6178,7 +6195,7 @@ function nmFullRender(){var o=document.getElementById('nmfull');if(!o||!NMFULL)r
   if(m.img){var bg=document.createElement('img');bg.className='nf-bg';bg.alt='';bg.referrerPolicy='no-referrer';bg.src=m.img;bg.onerror=function(){bg.remove()};sh.appendChild(bg)}
   var tp=haMk('div','nf-top'),cl=haMk('button','nf-x');cl.type='button';cl.setAttribute('aria-label','Uždaryti');cl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';cl.onclick=nmFullClose;tp.appendChild(cl);tp.appendChild(haMk('span',null,'Grotuvas'));sh.appendChild(tp);
   if(all.length>1){var ch=haMk('div','nf-ch');all.forEach(function(x){var b=haMk('button','nf-c'+(x.e===NMFULL?' on':''),x.n||x.e);b.type='button';b.onclick=function(){NMFULL=x.e;try{localStorage.setItem('bottie-mtarget',x.e)}catch(e){}nmFullRender();try{if($('v-namai').classList.contains('on'))renderNamai()}catch(e){}};ch.appendChild(b)});sh.appendChild(ch);setTimeout(function(){var on=ch.querySelector('.on');if(on)ch.scrollLeft=on.offsetLeft-ch.clientWidth/2+on.offsetWidth/2},0)}
-  var fdc=nmCover(m,'nf-disc'+(pl?' spin':''));nmPhase(fdc);sh.appendChild(nmStage(fdc,m.e,pl));
+  var fdc=nmCover(m,'nf-disc'+(pl?' spin':''));nmPhase(fdc);sh.appendChild(nmStage(fdc,m.e,pl,m.img));
   sh.appendChild(haMk('div','nf-t',act?(m.title||'Groja'):'Nieko negroja'));sh.appendChild(haMk('div','nf-a',act?(m.artist||m.n||''):(m.n||'')));
   if(act){var pg=nmDots(m,NMFTICKS,32,true);if(pg){pg.classList.add('nf-pg');sh.appendChild(pg)}}
   var rw=haMk('div','nf-r');rw.appendChild(nmCtl(m,'prev','prev','Ankstesnis'));rw.appendChild(nmCtl(m,pl?'pause':'play','play_pause',pl?'Pauzė':'Groti',true));rw.appendChild(nmCtl(m,'next','next','Kitas'));if(act)rw.appendChild(nmCtl(m,'stop','stop','Sustabdyti'));sh.appendChild(rw);
