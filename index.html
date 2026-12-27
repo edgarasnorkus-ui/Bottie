@@ -2176,7 +2176,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 453<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 454<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6470,8 +6470,8 @@ function renderHomeA(){
     kring.setAttribute('role','img');kring.setAttribute('aria-label','Benzinas '+(kf!=null?fuelL(kf)+' litrai':''));
     var kr2=haMk('div','ha-carrow');kr2.appendChild(kring);
     var KF=[];
-    if(kf!=null)KF.push(['Kuro likutis',fuelL(kf)+' l','<path d="M14 11h1a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0v-7l-3-3"/><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M3 20h12"/><path d="M4 11h10"/>',kl?'warn':'']);
     if(kr!=null)KF.push(['Atstumas',Math.round(kr)+' km','<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7H12"/>']);
+    if(kf!=null)KF.push(['Kuro likutis',fuelL(kf)+' l','<path d="M14 11h1a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0v-7l-3-3"/><path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M3 20h12"/><path d="M4 11h10"/>',kl?'warn':'']);
     if(ko!=null)KF.push(['Rida',Math.round(ko).toLocaleString('sv-SE').replace(/\s/g,' ')+' km','<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>']);
     if(KD.unlocked!=null)KF.push(['Durelės',KD.unlocked?'Neužrakinta':'Užrakinta',KD.unlocked?'<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 11V6a4 4 0 0 1 8 0"/>':'<path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/>',KD.unlocked?'warn':'']);
     var kg=haMk('div','ha-cfacts');KF.forEach(function(f){var c=haMk('div','ha-cf');c.appendChild(haMk('small',null,f[0]));var v=haMk('span',f[3]||'');v.appendChild(icoSvg(f[2]));v.appendChild(document.createTextNode(f[1]));c.appendChild(v);kg.appendChild(c)});
