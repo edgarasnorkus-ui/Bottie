@@ -2159,7 +2159,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 448<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 449<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5700,7 +5700,7 @@ function buildCar(){
     gauge:'<svg viewBox="0 0 24 24"><path d="M3.5 18a9.5 9.5 0 1 1 17 0M12 14l4-5"/></svg>'
   };
   var hasPos=c.lat!=null&&c.lon!=null&&isFinite(c.lat)&&isFinite(c.lon);
-  var M=hasPos?mapHtml(homeSnap(c)):null;
+  var M=hasPos?(homeSave(c),mapHtml(homeSnap(c))):null;
   var abtn=function(ic,t,id,on,dis){return '<button class="abtn'+(on?' on':'')+(dis?' dis':'')+'" data-a="'+id+'">'+I[ic]+'<span>'+t+'</span></button>'};
   var cpop='<div class="cpop'+(D.cpop?' open':'')+'" id="cpop"><div class="cp"><div class="cpt">Klimato kontrolė</div>'+abtn('car','Salonas','clim',!!D.heat)+abtn('seat','Sėdynės','seat',!!(D.seat&&(D.seat[0]>0||D.seat[1]>0)))+abtn('defr','Atitirpdyti','defr',!!D.defrost)+'</div></div>';
   var batIc=function(v){return '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.4"/><path d="M22 10.5v3"/><rect x="4" y="9" width="'+(13*Math.max(0,Math.min(100,v))/100).toFixed(2)+'" height="6" rx="1" fill="currentColor" stroke="none"/></svg>'};
