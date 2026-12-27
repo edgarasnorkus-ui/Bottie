@@ -2159,7 +2159,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 449<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 450<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5639,6 +5639,9 @@ function fmtDur(ms){var m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h
   if(d>=1)return d+' d. '+(h%24)+' val.';if(h>=1)return h+' val. '+(m%60)+' min.';return m+' min.'}
 function homeSave(o){try{if(o&&o.place==='Namie'&&o.lat!=null&&o.lon!=null&&isFinite(+o.lat)&&isFinite(+o.lon)&&!localStorage.getItem('bottie-homepos-k'))localStorage.setItem('bottie-homepos-k',JSON.stringify({lat:+o.lat,lon:+o.lon}))}catch(e){}}
 function homeSnap(o){try{if(!o||o.place!=='Namie'||o.lat==null||o.lon==null)return o;var hp=JSON.parse(localStorage.getItem('bottie-homepos-k')||'null');if(!hp||!isFinite(hp.lat)||!isFinite(hp.lon))return o;var r={};for(var k in o)r[k]=o[k];r.lat=hp.lat;r.lon=hp.lon;return r}catch(e){return o}}
+var MAPC={k:'',n:null};
+function mapKeep(){try{var h=ROOT.querySelector('.hmap');if(!h)return;var t=h.querySelector('.tiles'),f=t&&t.querySelector('img'),k=t?(t.getAttribute('style')||'')+'|'+(f?f.getAttribute('data-u'):'')+'|'+h.offsetWidth:'';
+  if(MAPC.n&&MAPC.k===k&&MAPC.n!==h){MAPC.n.style.cssText=h.style.cssText;h.parentNode.replaceChild(MAPC.n,h)}else{MAPC.n=h;MAPC.k=k}}catch(e){}}
 function mapHtml(c){
   var z=16,S=1.5,n=Math.pow(2,z),la=c.lat*Math.PI/180;
   var x=(c.lon+180)/360*n,y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
@@ -5679,7 +5682,7 @@ function buildCar(){
       kodisBody='<div class="brow"><div class="p" style="color:'+(low?'var(--bad)':'var(--ink)')+'">'+ico.fuel+(fu!=null?fuelL(fu)+' l':'–')+'</div><div class="track"><div class="f" style="width:'+Math.max(2,fu||0)+'%;background-size:'+(10000/Math.max(2,fu||0))+'% 100%'+(low?';background:var(--bad)':'')+'"></div></div><div class="r">'+ico.dist+(kd.range!=null?Math.round(kd.range)+' km':'–')+'</div></div>';
     }else kodisBody='<div class="brow"><div class="p" style="color:var(--muted)">Duomenų dar nėra</div></div>';
     ROOT.innerHTML='<div class="cvc hero'+(kpos?' hm':'')+'">'+(kpos?KM.band+KM.chip:'')+'<div class="nm">'+carSw(c)+'</div>'+body+'<div class="carwrap"><div class="carimg'+(D.animIn?' in':'')+'" style="aspect-ratio:1100/509"><div class="gnd"></div><img src="kodis.png" alt=""></div></div>'+kodisBody+'</div>';
-    D.animIn=false;wireSw();if(kc)geoLookup(kc);placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);var kim=ROOT.querySelector('.carimg img');if(kim)kim.addEventListener('load',placeDot);return}
+    mapKeep();    D.animIn=false;wireSw();if(kc)geoLookup(kc);placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);var kim=ROOT.querySelector('.carimg img');if(kim)kim.addEventListener('load',placeDot);return}
   var tl=(D.locks||[]).filter(function(l){return /tesla/i.test(l.n)})[0];
   if(!c){ROOT.innerHTML='';return}
   var I={
@@ -5713,6 +5716,7 @@ function buildCar(){
    '<div class="brow"><div class="p" style="color:'+(c.soc<20&&!c.charging?'var(--bad)':c.charging?'var(--ok)':'var(--ink)')+'">'+batIc(c.soc)+c.soc+' %'+(c.kwh?'<small class="kwh">'+(Math.round(c.kwh*10)/10).toString().replace('.',',')+' kWh</small>':'')+((c.charging&&c.eta>0)?'<small class="kwh eta">· '+fmtEta(c.eta)+'</small>':'')+'</div>'+
    '<div class="track" id="trk"><div class="f'+(c.charging?' chg':'')+'" style="width:'+Math.max(2,c.soc)+'%;background-size:'+(10000/Math.max(2,c.soc))+'% 100%"></div>'+(c.limit!=null?'<div class="lim" style="left:calc('+c.limit+'% - .25cqh)"></div>':'')+'</div>'+
    '<div class="r">'+I.dist+c.range+' km</div></div>'+'</div>';
+  mapKeep();
   wireSw();wireCar(c,tl);if(D.cpop)centerPop();
   if(c.lat!=null&&c.lon!=null)geoLookup(c);
   placeDot();setTimeout(placeDot,150);setTimeout(placeDot,800);setTimeout(placeDot,1300);
