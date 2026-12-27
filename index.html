@@ -2176,7 +2176,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 452<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 453<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5842,6 +5842,10 @@ function placeDot(){
     if(PD.mt!=null&&PORT()){h.style.top=PD.mt+'px';h.style.height='auto'}else{h.style.top='';h.style.height=''}
     if(PD.g&&D.view!=='seats'){ci.style.setProperty('--gx',PD.g[0]+'px');ci.style.setProperty('--gy',PD.g[1]+'px');ci.style.setProperty('--gw',PD.g[2]+'px');ci.style.setProperty('--gh',PD.g[3]+'px')}
   }
+  if(PORT()&&D.view!=='seats'){try{var hero0=h.parentNode,hh0=hero0.getBoundingClientRect(),b0=br.getBoundingClientRect(),w0=im.offsetWidth||ci.offsetWidth;
+    if(hh0.height&&b0.top&&w0){var ib0=b0.top-.157*hh0.height,vh0=w0*509/1100,mt0=Math.max(0,Math.round(ib0-vh0*.3-hh0.top)),pc0=ROOT.querySelector('.hero.hm .pos'),bot0=b0.top;
+      if(pc0){var pr0=pc0.getBoundingClientRect();if(pr0.height&&pr0.top>ib0)bot0=Math.min(bot0,pr0.top)}
+      var hT0=hh0.top+mt0,hH0=hh0.height-mt0,y0=(ib0+bot0)/2-hT0;PD.mt=mt0;PD.my=Math.max(8,Math.min(hH0-8,y0))}}catch(e){}}
   // mäts bara i huvudvyn och när ingen animation pågår (transform förvränger mätningen)
   if(D.view==='seats'||ci.classList.contains('in')||ci.classList.contains('leave')){apply();return}
   var hr=h.getBoundingClientRect(),ir=im.getBoundingClientRect(),b=br.getBoundingClientRect();
@@ -5855,7 +5859,7 @@ function placeDot(){
   var hTop=mt!=null?hh.top+mt:hr.top,hHt=mt!=null?hh.height-mt:hr.height;
   var y=(top+bot)/2-hTop;
   var tcb=irB-(ir.height-Math.min(ir.height,ir.width*457/1100))/2,skb=ib-(vh-ir.width*509/1100)/2;PD.ty=Math.max(0,Math.round(skb-tcb));
-  PD.mt=mt;PD.my=Math.max(8,Math.min(hHt-8,y));
+  if(!PORT()){PD.mt=mt;PD.my=Math.max(8,Math.min(hHt-8,y))}
   apply()}catch(e){}
 }
 
@@ -5918,9 +5922,7 @@ function renderNamai(auto){
   var media=hm.media||[],mPl=media.filter(function(m){return m.st==='playing'}).length;
   function chip(t,w){return haMk('span','nm-chip'+(w?' w':''),t)}
   var cr=haMk('div','nm-chips');
-  if(hm.lights||lt)cr.appendChild(chip(lOn?'Dega '+lOn+' '+(lOn===1?'šviesa':'šviesos'):'Šviesos išjungtos'));
   if(al)cr.appendChild(chip(asT,as==='triggered'));
-  if(dl.length)cr.appendChild(chip(du.length?du.length+' atrakinta':(dl.length===1?'Užrakinta':'Visos užrakintos'),du.length>0));
   if(cBad)cr.appendChild(chip(cBad+(cBad===1?' kamera neveikia':' kameros neveikia'),true));
   if(cr.children.length)v.appendChild(cr);
   var PN={};function cur0(){var c=null;try{c=localStorage.getItem('bottie-nmtab')}catch(x){}return c}
