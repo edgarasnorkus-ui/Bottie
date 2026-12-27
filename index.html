@@ -2018,6 +2018,18 @@ html[data-skin="d"] #bmore .sh{border-radius:32px 10px 32px 10px;box-shadow:var(
 html[data-skin="d"] #bmore .ib{border-radius:18px 6px 18px 6px;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)!important}
 html[data-skin="d"] #bmore .ib svg{stroke-width:1.7}
 html[data-skin="d"] #bmore .bl{font-weight:700}
+.tswrap{display:flex;justify-content:center;padding:14px 0 18px}
+.tsw{position:relative;width:128px;height:56px;border-radius:28px;border:0;padding:0;cursor:pointer;background:linear-gradient(#DCE5F5,#F4F8FF);box-shadow:inset 0 2px 6px rgba(20,33,58,.18),0 8px 18px rgba(20,33,58,.12);transition:background .5s,box-shadow .5s;-webkit-tap-highlight-color:transparent}
+.tsw.d{background:linear-gradient(#0E1830,#1B2B4D);box-shadow:inset 0 2px 8px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.3)}
+.tsw .tt{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:600 15px system-ui,sans-serif;transition:opacity .3s}
+.tsw .t1{right:20px;color:#6B7CA3}.tsw .t2{left:18px;color:#9FB0D6;opacity:0}
+.tsw.d .t1{opacity:0}.tsw.d .t2{opacity:1}
+.tsw .tk{position:absolute;top:-6px;left:-4px;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 16px rgba(20,33,58,.18),inset 0 0 10px rgba(255,255,255,.6);transition:transform .55s cubic-bezier(.3,1.35,.5,1),background .5s,box-shadow .5s;display:flex;align-items:center;justify-content:center}
+.tsw.d .tk{transform:translateX(68px);background:rgba(120,150,220,.12);border-color:rgba(180,200,255,.35);box-shadow:0 8px 16px rgba(0,0,0,.4),inset 0 0 10px rgba(130,160,230,.25)}
+.tsw .tk svg{position:absolute;width:26px;height:26px;transition:opacity .3s,transform .5s}
+.tsw .su{color:#F2A33A}.tsw .mo{color:#DDE7FF;opacity:0;transform:rotate(-40deg) scale(.6)}
+.tsw.d .su{opacity:0;transform:rotate(60deg) scale(.6)}.tsw.d .mo{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.tsw,.tsw .tk,.tsw .tk svg{transition-duration:.01s}}
 </style>
 </head>
 <body>
@@ -2149,6 +2161,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <select id="plook" class="inp" aria-label="Dizainas"><option value="">Dabartinis</option><option value="a">A · Mjuka kortai</option><option value="b">B · Lugn</option><option value="c">C · Dangus</option><option value="d">D · Prieblanda / Levanda</option></select>
       <div class="meta">Dizainas išsaugomas tik šiame įrenginyje.</div></div>
     <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Išvaizda</h3>
+      <div class="tswrap"><button type="button" id="tsw" class="tsw" role="switch" aria-checked="false" aria-label="Šviesi ar tamsi tema"><span class="tt t1">Šviesi</span><span class="tt t2">Tamsi</span><span class="tk"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div>
       <select id="pth" class="inp" aria-label="Tema">
         <option value="auto">Pagal pasirinktas valandas</option>
         <option value="light">Visada šviesi</option>
@@ -2159,7 +2172,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 450<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 451<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5423,7 +5436,10 @@ function applyTheme(){
     t=night?'dark':'light';
   }
   if(t)r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');
+  syncTsw();
 }
+function themeDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)}
+function syncTsw(){var b=document.getElementById('tsw');if(!b)return;var d=themeDark();b.classList.toggle('d',d);b.setAttribute('aria-checked',d?'true':'false')}
 function loadPrefUI(){
   var p=prefs();showSun();$('pth').value=p.theme;$('pfrom').value=p.from;$('pto').value=p.to;
 }
@@ -5438,6 +5454,7 @@ function readPrefUI(){
   applyTheme();showSun();
 }
 ['pth','pfrom','pto'].forEach(function(i){$(i).onchange=readPrefUI});
+$('tsw').onclick=function(){$('pth').value=themeDark()?'light':'dark';readPrefUI()};syncTsw();
 (function(){var e=$('plook');if(!e)return;try{var lk=localStorage.getItem('bottie-look');e.value=lk===null?'a':lk}catch(x){}e.onchange=function(){try{localStorage.setItem('bottie-look',e.value)}catch(x){}try{location.reload()}catch(x){}}})();
 
 applyTheme();setInterval(applyTheme,60000);
