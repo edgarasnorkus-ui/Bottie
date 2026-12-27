@@ -2156,7 +2156,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 442<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 445<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -7376,7 +7376,7 @@ function renderWallet(){
   }else{
     var em=document.createElement('div');em.className='kempty';em.textContent='Nustatykite tikslą (pvz. 300 kr), ir pamatysite kelią iki jo.';w.appendChild(em)}
   var bt=document.createElement('div');bt.className='wbtns';
-  [['+ Įdėti','dep'],['− Išimti','wd'],['🪙 Iš monetų','coin'],['🎯 Tikslas','goal']].forEach(function(a){var b=document.createElement('button');b.textContent=a[0];if(a[1]==='goal')b.className='soft';b.onclick=function(){walAct(a[1])};bt.appendChild(b)});
+  [['+ Įdėti','dep'],['− Išimti','wd'],['🪙 Iš monetų','coin'],['🎯 Tikslas','goal'],['↺ Nunulinti','reset']].forEach(function(a){var b=document.createElement('button');b.textContent=a[0];if(a[1]==='goal'||a[1]==='reset')b.className='soft';b.onclick=function(){walAct(a[1])};bt.appendChild(b)});
   w.appendChild(bt);
   var hi=document.createElement('div');hi.className='whist';
   var tx=(it.tx||[]).slice().sort(function(a,b){return b.ts-a.ts}).slice(0,12);
@@ -7384,14 +7384,18 @@ function renderWallet(){
     r.innerHTML='<div>'+(t.note?String(t.note).replace(/</g,'&lt;'):(t.amt>0?'Įdėta':'Išimta'))+'<small>'+galDate(t.ts)+'</small></div><div class="'+(t.amt>0?'pl':'mi')+'">'+(t.amt>0?'+':'−')+kr(Math.abs(t.amt))+'</div>';
     hi.appendChild(r)});w.appendChild(hi)}
   v.appendChild(w)}
+function walMax(it){var b=walBal(it),g=+(it&&it.goal)||0;return g>0?Math.max(0,Math.round((g-b)*100)/100):10000}
+function walOver(it,n){var mx=walMax(it),g=+(it&&it.goal)||0;if(mx<=0){toast('Tikslas jau pasiektas. Pakeiskite tikslą, jei norite įdėti daugiau.');return true}if(n>mx+0.001){toast(g>0?'Iki tikslo liko tik '+kr(mx):'Per didelė suma (daugiausia '+kr(mx)+')');return true}return false}
 function walAdd(kid,amt,note,src){var it=walItem(kid,true);it.tx.push({ts:Date.now(),amt:amt,note:note||'',src:src||'manual'});touch(it);save()}
 function walAct(a){
   var kid=WAL.kid,it=walItem(kid,false)||{rate:1,goal:0,goalName:'',theme:'plane'};
-  if(a==='dep')walAsk('Įdėti į piniginę — '+kid,[{k:'a',label:'Suma (kr)',type:'number',ph:'20'},{k:'n',label:'Pastaba (nebūtina)',ph:'Kišenpinigiai'}],'Įdėti',function(o){var n=walNum(o.a);if(n<=0){toast('Įveskite sumą');return false}walAdd(kid,n,o.n||'Įdėta');renderWallet()});
+  if(a==='dep')walAsk('Įdėti į piniginę — '+kid,[{k:'a',label:'Suma (kr)'+(+it.goal>0?', daugiausia '+kr(walMax(it)):''),type:'number',ph:'20'},{k:'n',label:'Pastaba (nebūtina)',ph:'Kišenpinigiai'}],'Įdėti',function(o){var n=walNum(o.a);if(!(n>0)||!isFinite(n)){toast('Įveskite sumą');return false}var it2=walItem(kid,false)||it;if(walOver(it2,n))return false;walAdd(kid,n,o.n||'Įdėta');renderWallet()});
   else if(a==='wd'){var bal=walBal(it);walAsk('Išimti iš piniginės — '+kid,[{k:'a',label:'Suma (kr), turima '+kr(bal),type:'number',ph:'20'},{k:'n',label:'Ką nupirko?',ph:'Ledai'}],'Išimti',function(o){var n=walNum(o.a);if(n<=0){toast('Įveskite sumą');return false}if(n>bal+0.001){toast('Piniginėje tik '+kr(bal));return false}walAdd(kid,-n,o.n||'Išimta');renderWallet()})}
+  else if(a==='reset'){var rb=walBal(it);if(Math.abs(rb)<0.005){toast('Piniginė jau tuščia');return}
+    walAsk('Nunulinti piniginę — '+kid,[],'Nunulinti',function(){var cur=walBal(walItem(kid,false)||it);if(Math.abs(cur)>=0.005)walAdd(kid,-cur,'Nunulinta','reset');WAL.pos[kid]=0;renderWallet()},'<p style="margin:6px 0 14px;line-height:1.4">Santaupos <b>'+kr(rb)+'</b> taps <b>0 kr</b>. Tikslas ir istorija lieka, o istorijoje atsiras įrašas „Nunulinta“.</p>')}
   else if(a==='coin'){var av=availPts(kid),rate=+it.rate||1;
     if(av<=0){toast('Nėra monetų, kurias galima iškeisti');return}
-    walAsk('Iškeisti monetas — '+kid,[{k:'a',label:'Kiek monetų (turima '+av+', 1 moneta = '+kr(rate)+')',type:'number',value:av}],'Iškeisti',function(o){var n=Math.floor(walNum(o.a));if(n<=0||n>av){toast('Galima 1–'+av+' monetų');return false}
+    walAsk('Iškeisti monetas — '+kid,[{k:'a',label:'Kiek monetų (turima '+av+', 1 moneta = '+kr(rate)+')',type:'number',value:av}],'Iškeisti',function(o){var n=Math.floor(walNum(o.a));if(!(n>0)||n>av){toast('Galima 1–'+av+' monetų');return false}var it3=walItem(kid,false)||it;if(walOver(it3,n*rate))return false;
       var sp=spentItem(kid,true);sp.log.push({t:'Į piniginę',e:'💰',cost:n,ts:Date.now()});touch(sp);
       walAdd(kid,n*rate,n+' monetų → pinigai','coins');renderWallet();try{renderChores();renderHome()}catch(e){}})}
   else if(a==='goal')walAsk('Tikslas — '+kid,[{k:'name',label:'Ko norite?',ph:'Lego rinkinys',value:it.goalName||''},{k:'goal',label:'Suma (kr)',type:'number',ph:'300',value:it.goal||''},{k:'theme',label:'Kaip rodyti kelią',type:'theme',value:it.theme||'plane'},{k:'rate',label:'Kiek kr vertas 1 moneta?',type:'number',value:it.rate||1}],'Išsaugoti',function(o){
