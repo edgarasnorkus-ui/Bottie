@@ -1473,11 +1473,11 @@ function ssStart(){
       list.sort(function(p,q){return p.sa-q.sa});
       list.forEach(function(o){if(!o.s.dead)satTrail(o.s,o.x,o.y,t)});
       list.forEach(function(o){drawSat(o.s,o.x,o.y,o.ang,easeB(o.ls),o.lv,t,o.sa)});
-      (function(){/* signalpuls från en satellit mot solen */
+      (function(){/* signalpuls från en satellit mot jorden */
         if(SS.pulNext==null)SS.pulNext=t+5;
         if(!SS.pul&&t>=SS.pulNext){var cd=list.filter(function(o){return !o.s.dead&&o.ls>=1&&o.s.it});if(cd.length)SS.pul={id:cd[Math.floor(Math.random()*cd.length)].s.id,t0:t};SS.pulNext=t+8+Math.random()*6}
         if(!SS.pul)return;var po=list.filter(function(o){return o.s.id===SS.pul.id})[0],pp=(t-SS.pul.t0)/1.7;if(!po||pp>1.3){SS.pul=null;return}
-        var ddx=po.x-cx,ddy=po.y-cy,dd=Math.hypot(ddx,ddy)||1,er=72*u,ex=cx+ddx/dd*er,ey=cy+ddy/dd*er,q=Math.min(1,pp),px=po.x+(ex-po.x)*q,py=po.y+(ey-po.y)*q;
+        var ea=(SS.phit||[]).filter(function(h){return h.n==='Jorden'})[0],tx=ea?ea.x:cx,ty=ea?ea.y:cy,tr0=ea?Math.max(ea.r,6)+5*u:72*u,ddx=po.x-tx,ddy=po.y-ty,dd=Math.hypot(ddx,ddy)||1,ex=tx+ddx/dd*tr0,ey=ty+ddy/dd*tr0,q=Math.min(1,pp),px=po.x+(ex-po.x)*q,py=po.y+(ey-po.y)*q;
         ctx.save();if(pp<=1){ctx.strokeStyle='rgba(130,225,255,'+(.75*(1-q*.4)).toFixed(2)+')';ctx.lineWidth=1.4*u;ctx.setLineDash([3*u,4*u]);ctx.beginPath();ctx.moveTo(po.x,po.y);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(180,240,255,.95)';ctx.beginPath();ctx.arc(px,py,2.4*u,0,6.2832);ctx.fill()}
         else{var rp=(pp-1)/.3;ctx.strokeStyle='rgba(130,225,255,'+(.7*(1-rp)).toFixed(2)+')';ctx.lineWidth=1.3*u;ctx.beginPath();ctx.arc(ex,ey,(3+rp*13)*u,0,6.2832);ctx.stroke()}
         ctx.restore()})();
