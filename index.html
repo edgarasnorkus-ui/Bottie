@@ -1946,6 +1946,21 @@ html[data-skin="d"] .bpill{will-change:transform}
 @keyframes rgIn{from{stroke-dasharray:0 999}}
 @keyframes fuIn{from{stroke-dashoffset:100}}
 @keyframes crIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes evBar{from{transform:scaleY(0)}}
+@keyframes evTx{from{opacity:0;transform:translateX(-10px)}}
+html.intro .ha-evs .ha-ev>i{transform-origin:top;animation:evBar .5s ease-out calc(.5s + var(--ed,0s) + var(--ia,0s)) both}
+html.intro .ha-evs .ha-ev>:not(i),html.intro .ha-evs>:not(.ha-ev){animation:evTx .7s ease-out calc(.75s + var(--ed,0s) + var(--ia,0s)) both}
+html.intro .ha-evs>:nth-child(2){--ed:0.2s}
+html.intro .ha-evs>:nth-child(3){--ed:0.4s}
+html.intro .ha-evs>:nth-child(4){--ed:0.6s}
+html.intro .ha-evs>:nth-child(5){--ed:0.8s}
+html.intro .ha-evs>:nth-child(6){--ed:1.0s}
+html.intro .ha-evs>:nth-child(7){--ed:1.2s}
+html.intro .ha-evs>:nth-child(8){--ed:1.4s}
+html.intro .ha-evs>:nth-child(9){--ed:1.6s}
+html.intro .ha-evs>:nth-child(10){--ed:1.8s}
+html.intro .ha-evs>:nth-child(11){--ed:2.0s}
+html.intro .ha-evs>:nth-child(n+12){--ed:2.2s}
 html.intro .tkc-rp{animation:tkIn 3.6s cubic-bezier(.3,.7,.2,1) calc(.5s + var(--ia,0s)) both}
 html.intro .ha-bx i{animation:bxIn 3s cubic-bezier(.3,.7,.2,1) calc(.4s + var(--ia,0s)) both}
 html.intro .ha-ring:not(.chg):not(.pump) svg circle:nth-child(2){animation:rgIn 3.4s cubic-bezier(.3,.7,.2,1) calc(.4s + var(--ia,0s)) both}
@@ -2194,7 +2209,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 463<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 464<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
