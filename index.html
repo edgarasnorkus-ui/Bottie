@@ -1349,6 +1349,7 @@ html[data-look="a"] #bmore.open{display:block;position:fixed;inset:0;z-index:70;
 .ha-bar{height:6px;border-radius:3px;background:rgba(43,92,158,.15);margin-top:8px}.ha-bar i{display:block;height:6px;border-radius:3px;background:#5B9BE3}
 .ha-el .ha-elrow{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}.ha-elbig{font-size:2.3rem;font-weight:800;line-height:1}.ha-elu{font-size:.85rem;font-weight:700;color:var(--muted)}
 .ha-sec span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ha-sec span svg.pxbars{width:17px;height:13px;flex:none;margin-right:6px;vertical-align:-1px}
 .ha-curvew{position:relative;height:64px;margin-top:6px;color:var(--ink)}.ha-curve{width:100%;height:100%;display:block;overflow:visible}
 .ha-nowdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--el-c,#5B9BE3);border:3px solid var(--card);box-sizing:content-box;transform:translate(-3px,-3px)}
 .ha-elax{display:flex;justify-content:space-between;font-size:.68rem;font-weight:700;color:var(--muted);margin-top:4px}
@@ -2045,6 +2046,14 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
 .tsw .su{color:#F2A33A}.tsw .mo{color:#DDE7FF;opacity:0;transform:rotate(-40deg) scale(.6)}
 .tsw.d .su{opacity:0;transform:rotate(60deg) scale(.6)}.tsw.d .mo{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.tsw,.tsw .tk,.tsw .tk svg{transition-duration:.01s}}
+header{position:relative;margin-bottom:34px}
+header>.tsw.mini{position:absolute;right:0;top:calc(50% + 31px);width:90px;height:30px;min-height:0;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,.2),inset 0 2px 6px rgba(20,33,58,.18)}
+header>.tsw.mini.d{box-shadow:0 4px 12px rgba(0,0,0,.26),inset 0 2px 6px rgba(0,0,0,.5)}
+header>.tsw.mini .tt{font-size:11.5px}header>.tsw.mini .t1{right:11px}header>.tsw.mini .t2{left:10px}
+header>.tsw.mini .tk{top:-3px;left:-2px;width:36px;height:36px}header>.tsw.mini.d .tk{transform:translateX(56px)}
+header>.tsw.mini .tk svg{width:17px;height:17px}
+body.disp header>.tsw{display:none}
+@media (max-width:600px){html[data-look] #v-home .ha-head .ha-hello{font-size:1.08rem}html[data-look] #v-home .ha-head .ha-clk b{font-size:1.75rem}html[data-look] #v-home .ha-head{height:auto;padding-bottom:4px;margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -2066,6 +2075,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
     <button id="updapp" type="button" aria-label="Atnaujinti programą" title="Atnaujinti programą"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     <button id="sleepb" type="button" aria-label="Viloläge" title="Viloläge"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button id="gear" type="button" aria-label="Nustatymai" title="Nustatymai"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button type="button" id="tsw" class="tsw mini" role="switch" aria-checked="false" aria-label="Šviesi ar tamsi tema"><span class="tt t1">Šviesi</span><span class="tt t2">Tamsi</span><span class="tk"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button>
   </header>
   <form id="vbox" hidden autocomplete="off"><input id="vin" type="text" enterkeyhint="send" placeholder="Rašyk arba diktuok (mikrofonas klaviatūroje)…" aria-label="Komanda Bottie"><button type="submit" aria-label="Siųsti">➤</button></form>
 
@@ -2180,7 +2190,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <select id="plook" class="inp" aria-label="Dizainas"><option value="">Dabartinis</option><option value="a">A · Mjuka kortai</option><option value="b">B · Lugn</option><option value="c">C · Dangus</option><option value="d">D · Prieblanda / Levanda</option></select>
       <div class="meta">Dizainas išsaugomas tik šiame įrenginyje.</div></div>
     <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Išvaizda</h3>
-      <div class="tswrap"><button type="button" id="tsw" class="tsw" role="switch" aria-checked="false" aria-label="Šviesi ar tamsi tema"><span class="tt t1">Šviesi</span><span class="tt t2">Tamsi</span><span class="tk"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div>
+      
       <select id="pth" class="inp" aria-label="Tema">
         <option value="auto">Pagal pasirinktas valandas</option>
         <option value="light">Visada šviesi</option>
@@ -2191,7 +2201,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 459<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 461<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4119,6 +4129,8 @@ refreshWeather();setInterval(refreshWeather,1800000);
 var TT='bottie-tibber-token',TC='bottie-tibber-cache';
 function getTok(){try{return (localStorage.getItem(TT)||'').replace(/[^\x21-\x7E]/g,'')}catch(e){return ''}}
 var PRICE=null;try{PRICE=JSON.parse(localStorage.getItem(TC)||'null')}catch(e){}
+function priceBars(lv,col){var n={VERY_CHEAP:1,CHEAP:1,NORMAL:2,EXPENSIVE:3,VERY_EXPENSIVE:4}[lv]||2,sv=document.createElementNS('http://www.w3.org/2000/svg','svg'),h='';sv.setAttribute('width','17');sv.setAttribute('height','13');sv.setAttribute('viewBox','0 0 17 13');sv.setAttribute('aria-hidden','true');sv.setAttribute('class','pxbars');
+  for(var k=0;k<4;k++){var y=4+k*3;h+='<rect x="'+(k*4.6)+'" y="'+(13-y)+'" width="3" height="'+y+'" rx="1.5" style="fill:'+(k<n?col:'color-mix(in srgb,var(--ink) 18%,transparent)')+'"/>'}sv.innerHTML=h;return sv}
 var LV={VERY_CHEAP:'Labai pigu',CHEAP:'Pigu',NORMAL:'Normalu',EXPENSIVE:'Brangu',VERY_EXPENSIVE:'Labai brangu'};
 var EXK='bottie-extra';
 function EX(){try{var v=parseFloat((localStorage.getItem(EXK)||'0').replace(',','.'));return isNaN(v)?0:v/100}catch(e){return 0}}
@@ -6413,7 +6425,7 @@ function renderHomeA(){
     var ec=haMk('button','ha-card ha-el'),scT=0;ec.type='button';ec.onclick=function(){if(Date.now()-scT<500)return;setView('price')};
     var es=haMk('div','ha-sec');es.appendChild(haMk('b',null,'Elektra'));
     var lvc={VERY_CHEAP:'#2FBF8F',CHEAP:'#5FD4B0',NORMAL:'#8FA3C8',EXPENSIVE:'#FFB84D',VERY_EXPENSIVE:'#FF6B6B'};
-    var pill=haMk('span',null,cs?(LV[cs.level]||''):'');if(cs&&pill.textContent){var dd=haMk('i');dd.style.background=lvc[cs.level]||'#8FA3C8';pill.insertBefore(dd,pill.firstChild)}ec.appendChild(es);
+    var pill=haMk('span',null,cs?(LV[cs.level]||''):'');if(cs&&pill.textContent){pill.insertBefore(priceBars(cs.level,lvc[cs.level]||'#8FA3C8'),pill.firstChild)}ec.appendChild(es);
     var row=haMk('div','ha-elrow');row.appendChild(haMk('div','ha-elbig',cs?String(ore(cs.total)):'–'));row.appendChild(haMk('div','ha-elu',cs?'öre/kWh':'Pridėk Tibber raktą'));
     var today=(PRICE&&PRICE.today)||[],tmr=(PRICE&&PRICE.tomorrow)||[],can2=today.length>3,has2=tmr.length>3,m2=false;try{m2=has2&&localStorage.getItem('bottie-dprange')==='2'}catch(e){}
     if(can2){var rs=document.createElement('select');rs.className='calf ha-elsel';rs.setAttribute('aria-label','Laikotarpis');
