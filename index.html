@@ -1962,6 +1962,37 @@ html[data-skin="d"] .bpill{will-change:transform}
 @keyframes rgIn{from{stroke-dasharray:0 999}}
 @keyframes fuIn{from{stroke-dashoffset:100}}
 @keyframes crIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.gsky{position:relative;margin-top:14px;min-height:72vh;border-radius:22px 8px 22px 8px;overflow:hidden;isolation:isolate;background:linear-gradient(#141B3C 0%,#2F3A6E 22%,#7A659A 46%,#D98A8A 68%,#F6B77E 82%,#FBDCA0 100%)}
+.gst,.gcl,.gsun,.gland{position:absolute;pointer-events:none;z-index:-1}
+.gst{width:2px;height:2px;border-radius:50%;background:#fff}
+.gcl{height:16px;border-radius:50%;filter:blur(8px);opacity:.55}
+.gsun{right:16%;bottom:92px;width:44px;height:44px;border-radius:50%;background:#FFEDB8;box-shadow:0 0 34px 18px rgba(255,214,140,.6)}
+.gland{left:0;bottom:0}
+.gsg{display:flex;align-items:flex-start;gap:14px;padding:18px 12px 160px}
+.gsc{flex:1 1 0;min-width:0}.gsc:nth-child(even){padding-top:36px}
+.gcard{display:block;width:100%;margin:0 0 22px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;font:inherit;text-align:center}
+.gup,.gfl,.gpc,.gpc b,.gpc small{display:block}
+.gb{display:block;width:68%;max-width:136px;margin:0 auto}
+.gpc{background:#FBF8F3;color:#2B2638;padding:5px;border-radius:3px;box-shadow:0 14px 20px rgba(15,10,35,.45);margin-top:-1px;line-height:1.35}
+.gpc img{display:block;width:100%;height:auto}
+.gpc b{font-size:.85rem;font-weight:600;padding-top:5px;overflow-wrap:anywhere}
+.gpc small{font-size:.7rem;color:#5B536B;padding-bottom:2px}
+.gw{opacity:.15}
+@media (prefers-reduced-motion:no-preference){
+.gst{animation:gtw 3s ease-in-out infinite}
+.gcl{animation:gdr 24s ease-in-out infinite alternate}
+.gfl{animation:gfl var(--t) ease-in-out infinite alternate}
+.gw{animation:ggw var(--t) ease-in-out infinite}
+.gfm{transform-box:fill-box;transform-origin:50% 100%;animation:gfm var(--t) ease-in-out infinite}
+.gin .gup{animation:gup 2.6s cubic-bezier(.2,.7,.2,1) calc(var(--d) + var(--ia,0s)) both}
+.gcard.off .gfl,.gcard.off .gw,.gcard.off .gfm{animation-play-state:paused}
+}
+@keyframes gtw{50%{opacity:.15}}
+@keyframes gdr{to{transform:translateX(50px)}}
+@keyframes gfl{from{transform:translate(-2px,3px) rotate(-1.2deg)}to{transform:translate(2px,-7px) rotate(1.2deg)}}
+@keyframes ggw{0%,55%,100%{opacity:.15}65%,75%{opacity:.9}}
+@keyframes gfm{0%,55%,100%{transform:scale(.6,.5)}65%,75%{transform:scale(1.2,1.4)}}
+@keyframes gup{from{opacity:0;transform:translateY(160px) scale(.25)}30%{opacity:1}}
 @keyframes evBar{from{transform:scaleY(0)}}
 @keyframes evTx{from{opacity:0;transform:translateX(-10px)}}
 html.intro .ha-evs .ha-ev>i{transform-origin:top;animation:evBar .5s ease-out calc(.5s + var(--ed,0s) + var(--ia,0s)) both}
@@ -2225,7 +2256,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 466<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 468<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -4012,7 +4043,7 @@ function setView(v){
   if(v==='namai')renderNamai();
   try{var kb=$('kcback');if(kb)kb.hidden=!(v==='kids'||v==='tasks'||v==='wallet'||v==='school')}catch(e){}
   if(v==='kc')renderKc();
-  if(v==='kids'){GAL.setOpen=false;renderKids()}
+  if(v==='kids'){GAL.setOpen=false;GAL.introNext=true;renderKids()}
   if(v==='wallet')renderWallet();
   if(v==='school'){renderSchool();loadSchool(false);loadCanvas(false)}
   if(v==='set'){try{window.setOv&&window.setOv()}catch(e){}renderSet()}
@@ -6818,21 +6849,44 @@ function renderKids0(){
   if(!GAL.items){galLoad(false);return}
   var its=GAL.items.filter(function(x){return !GAL.kid||x.kid===GAL.kid});
   if(!its.length){var m=document.createElement('div');m.className='kempty';m.textContent='Dar nėra piešinių. Nufotografuokite pirmąjį!';v.appendChild(m);return}
-  var g=document.createElement('div');g.className='kgrid';
+  var sky=document.createElement('div');sky.className='gsky';sky.innerHTML=gskyScene();
+  var g=document.createElement('div');g.className='gsg';
   var nc=window.innerWidth>=1100?4:window.innerWidth>=700?3:2,cols=[],hs=[];
-  for(var k=0;k<nc;k++){var cc=document.createElement('div');cc.className='gcol';g.appendChild(cc);cols.push(cc);hs.push(0)}
-  v.appendChild(g);
-  var cards=its.map(function(x,i){var c=document.createElement('button');c.className='kcard';
-    var im=document.createElement('img');im.src=x.t;im.alt=x.title||'Piešinys';c.appendChild(im);
-    var t=document.createElement('div');t.className='kt';var b=document.createElement('b');b.textContent=x.title||'Piešinys';var sp=document.createElement('span');sp.textContent=(x.kid?x.kid+' · ':'')+galDate(x.ts);t.appendChild(b);t.appendChild(sp);c.appendChild(t);
+  for(var k=0;k<nc;k++){var cc=document.createElement('div');cc.className='gsc';g.appendChild(cc);cols.push(cc);hs.push(0)}
+  sky.appendChild(g);v.appendChild(sky);
+  if(gskyIO)gskyIO.disconnect();
+  gskyIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'80px'}):null;
+  var cards=its.map(function(x,i){var c=document.createElement('button');c.className='gcard';c.type='button';
+    var col=GSKY_C[i%GSKY_C.length];
+    var up=document.createElement('span');up.className='gup';up.style.setProperty('--d',(Math.min(i,7)*.22)+'s');
+    var fl=document.createElement('span');fl.className='gfl';fl.style.setProperty('--t',(3.8+(i%4)*.6)+'s');fl.innerHTML=gskyBal(col[0],col[1]);
+    var pc=document.createElement('span');pc.className='gpc';var im=document.createElement('img');im.src=x.t;im.alt=x.title||'Piešinys';pc.appendChild(im);
+    var b=document.createElement('b');b.textContent=x.title||'Piešinys';var sm=document.createElement('small');sm.textContent=(x.kid?x.kid+' · ':'')+galDate(x.ts);pc.appendChild(b);pc.appendChild(sm);
+    fl.appendChild(pc);up.appendChild(fl);c.appendChild(up);
     c.onclick=function(){galView(its,i)};return c});
   var ratios=[],left=its.length,done=false;
   function place(){if(done)return;done=true;if(!g.isConnected)return;
-    cards.forEach(function(c,i){var m=0;for(var k=1;k<nc;k++)if(hs[k]<hs[m]-0.001)m=k;cols[m].appendChild(c);hs[m]+=(ratios[i]||1)+0.04})}
+    if(GAL.introNext){GAL.introNext=false;GAL.introT=Date.now()}
+    var age=(Date.now()-(GAL.introT||0))/1000;if(age<4.5){sky.classList.add('gin');sky.style.setProperty('--ia',(-age)+'s')}
+    cards.forEach(function(c,i){var m=0;for(var k=1;k<nc;k++)if(hs[k]<hs[m]-0.001)m=k;cols[m].appendChild(c);hs[m]+=(ratios[i]||1)+1.9;if(gskyIO)gskyIO.observe(c)})}
   its.forEach(function(x,i){var pi=new Image();var f=function(){ratios[i]=pi.naturalWidth?pi.naturalHeight/pi.naturalWidth:1;if(--left===0)place()};pi.onload=f;pi.onerror=f;pi.src=x.t});
   setTimeout(place,1500);
 }
 
+/* ===== Galerija: oro balionų dangus ===== */
+var GSKY_C=[['#B8323F','#F6E3B4'],['#1F6F80','#F2EAD8'],['#5B2F6B','#EE9B3A'],['#2E4C8A','#F0A78C'],['#3F6B3A','#F3D27A'],['#9A3D66','#CFE4EE']];
+var GSKY_P=[[4,8],[6,28],[18,44],[34,53],[54,56],[74,52],[92,42],[108,27],[124,14]],gskyIO=null,gskyN=0;
+function gskyBal(c1,c2){
+  var i=++gskyN,g='',seam='',n=10,k;
+  function line(t){return GSKY_P.map(function(p){return (60+p[1]*Math.sin(t)).toFixed(1)+' '+p[0]})}
+  for(k=0;k<n;k++){var a=-Math.PI/2+Math.PI*k/n,b=a+Math.PI/n;g+='<path d="M'+line(a).join('L')+'L'+line(b).reverse().join('L')+'z" fill="'+(k%2?c2:c1)+'"/>';if(k)seam+='<path d="M'+line(a).join('L')+'"/>'}
+  var all='M'+line(-Math.PI/2).join('L')+'L'+line(Math.PI/2).reverse().join('L')+'z';
+  function band(y,w,h,c){return '<path d="M'+(60-w)+' '+y+'Q60 '+(y+13)+' '+(60+w)+' '+y+'v'+h+'Q60 '+(y+13+h)+' '+(60-w)+' '+(y+h)+'z" fill="'+c+'"/>'}
+  return '<svg class="gb" viewBox="0 0 120 190" aria-hidden="true"><defs><clipPath id="gbc'+i+'"><path d="'+all+'"/></clipPath><linearGradient id="gbh'+i+'"><stop offset="0" stop-color="#160c2c" stop-opacity=".55"/><stop offset=".3" stop-color="#160c2c" stop-opacity=".12"/><stop offset=".62" stop-color="#fff" stop-opacity=".12"/><stop offset=".8" stop-color="#FFD9A0" stop-opacity=".25"/><stop offset="1" stop-color="#160c2c" stop-opacity=".35"/></linearGradient><linearGradient id="gbv'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#160c2c" stop-opacity=".35"/></linearGradient><radialGradient id="gbf'+i+'"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#gbc'+i+')">'+g+band(62,58,7,c2)+band(72,58,3,c1)+'<rect width="120" height="130" fill="url(#gbh'+i+')"/><rect width="120" height="130" fill="url(#gbv'+i+')"/><g fill="none" stroke="#1d1430" stroke-opacity=".35" stroke-width=".6">'+seam+'</g><ellipse class="gw" cx="60" cy="122" rx="42" ry="40" fill="url(#gbf'+i+')"/></g><ellipse cx="60" cy="5" rx="9" ry="2" fill="#2b2040" opacity=".5"/><path d="M46 123.5h28l-4 9H50z" fill="'+c1+'"/><ellipse cx="60" cy="132.5" rx="10" ry="2" fill="#1d1430"/><g stroke="#2F2838" stroke-width=".7" fill="none"><path d="M50 132L47 161M70 132l3 29M55 133l-1 28M65 133l1 28M56 147v14M64 147v14"/></g><rect x="52" y="144" width="16" height="5" rx="1" fill="#8B8798"/><path class="gfm" d="M60 132c5 5 4 11 0 12-4-1-5-7 0-12z" fill="#FFC14D"/><path d="M45 161h30l-3 19H48z" fill="#96653A"/><path d="M46 165h28M46 169h28M47 173h26M48 177h24M51 161v19M56 161v19M61 161v19M66 161v19M71 161v19" stroke="#5A3A1E" stroke-width=".8" fill="none"/><path d="M45 161h30l-3 19H48z" fill="url(#gbh'+i+')"/><rect x="43" y="158" width="34" height="5" rx="2.5" fill="#5E3D22"/><path d="M50 180L24 192M70 180l26 12" stroke="#2F2838" stroke-width=".8"/></svg>'}
+function gskyScene(){
+  var d='',k;for(k=0;k<26;k++)d+='<i class="gst" style="left:'+((k*47)%100)+'%;top:'+((k*29)%150)+'px;animation-delay:'+(k%7)*.4+'s"></i>';
+  [[5,30,110,'#F4B8B0'],[55,45,150,'#FFD2B0'],[20,66,130,'#FFE2C0']].forEach(function(c){d+='<i class="gcl" style="left:'+c[0]+'%;top:'+c[1]+'%;width:'+c[2]+'px;background:'+c[3]+'"></i>'});
+  return d+'<i class="gsun"></i><svg class="gland" width="100%" height="170" viewBox="0 0 300 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78L35 48 62 70 108 26 150 66 188 44 232 80 268 52 300 72V170H0z" fill="#8E6F9E" opacity=".75"/><rect y="70" width="300" height="24" fill="#F3C3A8" opacity=".3"/><path d="M0 100Q40 72 78 96T160 90Q205 68 248 98T300 88V170H0z" fill="#56497A"/><path d="M0 118h300v52H0z" fill="#8C6D8C"/><path d="M186 124h52M196 132h34M180 141h44M200 151h22M190 161h30" stroke="#FCE0A8" stroke-width="2" stroke-linecap="round" opacity=".75"/><path d="M0 118Q30 108 62 118T118 120L104 127Q60 134 0 140zM300 116Q272 106 238 120l18 6q22 4 44 16z" fill="#2B2A4A"/><path d="M0 156Q70 140 120 170H0zM300 148Q240 144 214 170h86z" fill="#1C1B33"/></svg>'}
 /* ===== Vaikų taupyklė (plånbok) ===== */
 var WAL={kid:'',pos:{}};
 function walItem(child,create){
@@ -7586,15 +7640,57 @@ function galPick(file){
   im.onerror=function(){URL.revokeObjectURL(url);toast('Nepavyko atidaryti nuotraukos')};
   im.src=url;
 }
+/* randa popieriaus kampus: spalva, besiskirianti nuo nuotraukos kraštų, arba šviesumas; grąžina 4 taškus (src koordinatėmis) arba null */
+function galDetect(src){
+  try{
+    var s=Math.min(1,420/Math.max(src.width,src.height)),w=Math.round(src.width*s),h=Math.round(src.height*s),c=galCv(w,h),x=c.getContext('2d');x.drawImage(src,0,0,w,h);
+    var d=x.getImageData(0,0,w,h).data,n=w*h,i,X,Y,bw=Math.max(2,Math.round(Math.min(w,h)*.03)),R=[],G=[],B=[];
+    for(Y=0;Y<h;Y++)for(X=0;X<w;X++)if(X<bw||Y<bw||X>=w-bw||Y>=h-bw){i=(Y*w+X)*4;R.push(d[i]);G.push(d[i+1]);B.push(d[i+2])}
+    function med(a){a.sort(function(p,q){return p-q});return a[a.length>>1]}
+    var br=med(R),bg=med(G),bb=med(B),maps=[new Uint8Array(n),new Uint8Array(n),new Uint8Array(n)];
+    for(i=0;i<n;i++){var r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      maps[0][i]=Math.min(255,Math.round(Math.sqrt((r-br)*(r-br)+(g-bg)*(g-bg)+(b-bb)*(b-bb))));
+      maps[1][i]=(r*3+g*6+b)/10|0;
+      maps[2][i]=Math.max(0,mx-(mx-mn)*2)}
+    function otsu(m){var H=new Array(256).fill(0),k,sum=0,sb=0,wb=0,best=0,t=127;for(k=0;k<n;k++)H[m[k]]++;for(k=0;k<256;k++)sum+=k*H[k];
+      for(k=0;k<256;k++){wb+=H[k];if(!wb)continue;var wf=n-wb;if(!wf)break;sb+=k*H[k];var v=wb*wf*Math.pow(sb/wb-(sum-sb)/wf,2);if(v>best){best=v;t=k}}return t}
+    function morph(m,grow){var o=new Uint8Array(n),X,Y,i;for(Y=0;Y<h;Y++)for(X=0;X<w;X++){i=Y*w+X;var a=m[i],l=X?m[i-1]:a,rr=X<w-1?m[i+1]:a,u=Y?m[i-w]:a,dn=Y<h-1?m[i+w]:a;o[i]=grow?(a|l|rr|u|dn):(a&l&rr&u&dn)}return o}
+    var best=null,bestScore=0;
+    maps.forEach(function(m){
+      var t=otsu(m),mask=new Uint8Array(n),k;for(k=0;k<n;k++)mask[k]=m[k]>t?1:0;
+      mask=morph(morph(mask,false),true);
+      var seen=new Uint8Array(n),st=new Int32Array(n);
+      for(var s0=0;s0<n;s0++){
+        if(!mask[s0]||seen[s0])continue;
+        var sp=0,area=0,holes=0,mins=1e9,maxs=-1e9,mind=1e9,maxd=-1e9,tl,brp,bl,tr,rows={};st[sp++]=s0;seen[s0]=1;
+        while(sp){var p=st[--sp],px=p%w,py=(p/w)|0,su=px+py,df=px-py;area++;
+          var rw=rows[py]||(rows[py]=[px,px]);if(px<rw[0])rw[0]=px;if(px>rw[1])rw[1]=px;
+          if(su<mins){mins=su;tl=[px,py]}if(su>maxs){maxs=su;brp=[px,py]}if(df>maxd){maxd=df;tr=[px,py]}if(df<mind){mind=df;bl=[px,py]}
+          if(px>0&&mask[p-1]&&!seen[p-1]){seen[p-1]=1;st[sp++]=p-1}if(px<w-1&&mask[p+1]&&!seen[p+1]){seen[p+1]=1;st[sp++]=p+1}
+          if(py>0&&mask[p-w]&&!seen[p-w]){seen[p-w]=1;st[sp++]=p-w}if(py<h-1&&mask[p+w]&&!seen[p+w]){seen[p+w]=1;st[sp++]=p+w}}
+        var filled=0;for(var ry in rows)filled+=rows[ry][1]-rows[ry][0]+1;
+        var Q=[tl,tr,brp,bl],qa=0,convex=true;
+        for(var q=0;q<4;q++){var a=Q[q],b=Q[(q+1)%4],cc=Q[(q+2)%4];qa+=a[0]*b[1]-b[0]*a[1];if((b[0]-a[0])*(cc[1]-b[1])-(b[1]-a[1])*(cc[0]-b[0])<=0)convex=false}
+        qa=Math.abs(qa)/2;var share=qa/n;
+        if(!convex||share<.15||share>.97)continue;
+        var fit=Math.min(filled,qa)/Math.max(filled,qa),solid=area/filled;
+        if(fit<.88||solid<.6)continue;
+        var score=Math.pow(fit,4)*Math.sqrt(share)*(.5+solid/2);
+        if(score>bestScore){bestScore=score;best=Q}
+      }
+    });
+    return best&&best.map(function(p){return [p[0]/s,p[1]/s]});
+  }catch(e){return null}
+}
 function galCrop(src,done){
   var ov=document.createElement('div');ov.className='kov';var bx=document.createElement('div');bx.className='kbox';
-  var tip=document.createElement('div');tip.style.cssText='margin-bottom:8px;color:var(--muted);font-size:.95rem';tip.textContent='Patempkite kampus ant popieriaus kraštų.';bx.appendChild(tip);
+  var tip=document.createElement('div');tip.style.cssText='margin-bottom:8px;color:var(--muted);font-size:.95rem';var found=galDetect(src);tip.textContent=found?'Kraštai rasti. Jei reikia, patempkite kampus.':'Kraštų rasti nepavyko. Patempkite kampus patys.';bx.appendChild(tip);
   var maxW=Math.min(window.innerWidth-60,500),sc=Math.min(maxW/src.width,(window.innerHeight*.55)/src.height),pw=Math.round(src.width*sc),ph=Math.round(src.height*sc);
   var wrap=document.createElement('div');wrap.style.cssText='position:relative;width:'+pw+'px;height:'+ph+'px;margin:0 auto;touch-action:none';
   var pv=galCv(pw,ph);pv.getContext('2d').drawImage(src,0,0,pw,ph);pv.style.cssText='display:block;width:'+pw+'px;height:'+ph+'px;border-radius:6px';wrap.appendChild(pv);
   var NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('width',pw);sv.setAttribute('height',ph);sv.style.cssText='position:absolute;left:0;top:0;pointer-events:none';
   var pg=document.createElementNS(NS,'polygon');pg.setAttribute('fill','rgba(31,143,122,.18)');pg.setAttribute('stroke','#5FD4B0');pg.setAttribute('stroke-width','2');sv.appendChild(pg);wrap.appendChild(sv);
-  var mg=Math.round(Math.min(pw,ph)*.05),P=[[mg,mg],[pw-mg,mg],[pw-mg,ph-mg],[mg,ph-mg]],hs=[];
+  var mg=Math.round(Math.min(pw,ph)*.05),P=found?found.map(function(p){return [Math.max(0,Math.min(pw,p[0]*sc)),Math.max(0,Math.min(ph,p[1]*sc))]}):[[mg,mg],[pw-mg,mg],[pw-mg,ph-mg],[mg,ph-mg]],hs=[];
   function paint(){pg.setAttribute('points',P.map(function(p){return p[0]+','+p[1]}).join(' '));hs.forEach(function(h,i){h.style.left=(P[i][0]-18)+'px';h.style.top=(P[i][1]-18)+'px'})}
   P.forEach(function(p,i){var h=document.createElement('div');h.style.cssText='position:absolute;width:36px;height:36px;border-radius:50%;background:rgba(95,212,176,.85);border:3px solid #fff;touch-action:none;box-sizing:border-box';
     h.onpointerdown=function(e){e.preventDefault();h.setPointerCapture(e.pointerId);h._d=1};
@@ -7609,7 +7705,9 @@ function galCrop(src,done){
   cn.onclick=function(){ov.remove()};
   ok.onclick=function(){ok.disabled=true;ok.textContent='Apdorojama…';setTimeout(function(){var q=P.map(function(p){return [p[0]/sc,p[1]/sc]});var cv=galWarp(src,q,1400);ov.remove();done(cv)},30)};
   sk.onclick=function(){var s2=Math.min(1,1400/Math.max(src.width,src.height)),c=galCv(src.width*s2,src.height*s2);c.getContext('2d').drawImage(src,0,0,c.width,c.height);ov.remove();done(c)};
-  row.appendChild(ok);row.appendChild(sk);row.appendChild(cn);bx.appendChild(row);ov.appendChild(bx);document.body.appendChild(ov);
+  var rt=document.createElement('button');rt.className='chip';rt.textContent='Pasukti';
+  rt.onclick=function(){var r=galCv(src.height,src.width),g=r.getContext('2d');g.translate(src.height,0);g.rotate(Math.PI/2);g.drawImage(src,0,0);ov.remove();galCrop(r,done)};
+  row.appendChild(ok);row.appendChild(rt);row.appendChild(sk);row.appendChild(cn);bx.appendChild(row);ov.appendChild(bx);document.body.appendChild(ov);
 }
 function galSheet(cvO,cvE){
   var ov=document.createElement('div');ov.className='kov';var bx=document.createElement('div');bx.className='kbox';
