@@ -2091,10 +2091,6 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
 </style>
 <style>
 /* v471: iPad gulsčiai – vaikų langeliai ir darbų sąrašas telpa kortelėje */
-@media (min-width:900px) and (orientation:landscape){
-html[data-look="a"] #v-home .ha-tl2 .tdmorew{top:auto;bottom:0;height:16px}
-html[data-look="a"] #v-home .ha-tl2 .tdmore{height:16px;margin-top:0;margin-bottom:0}
-}
 @media (min-width:900px) and (orientation:landscape) and (max-height:880px){
 html[data-look="a"] #v-home .ha-tk .tkc-g{margin-top:2px}
 html[data-look="a"] #v-home .ha-tk .tkc-t{padding:5px 10px;row-gap:0;line-height:1.15}
@@ -2256,7 +2252,7 @@ html[data-look="a"] #v-home .ha-tl2 .ha-li .ha-ib{height:26px;min-height:0}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 471<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 472<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6695,7 +6691,7 @@ function renderHomeA(){
       tlw.appendChild(r)});
     if(NUMD&&items.length){b.appendChild(tlw);
       if(items.length>3){var ar=haMk('button','tdmore');ar.type='button';ar.setAttribute('aria-label','Rodyti daugiau');ar.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';var aw=haMk('div','tdmorew');aw.appendChild(ar);b.appendChild(aw);
-        var upd=function(){ar.classList.toggle('off',tlw.scrollTop+tlw.clientHeight>=tlw.scrollHeight-4)},fit=function(){var rs=tlw.children;if(rs.length<4||!rs[3].offsetTop)return;var n=3;if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches&&b.clientHeight){var rh=rs[1].offsetTop-rs[0].offsetTop;if(rh>0)n=Math.max(1,Math.min(3,Math.floor((b.clientHeight-tlw.offsetTop-17)/rh)))}tlw.style.maxHeight=(rs[n].offsetTop-rs[0].offsetTop)+'px';upd()};
+        var upd=function(){ar.classList.toggle('off',tlw.scrollTop+tlw.clientHeight>=tlw.scrollHeight-4)},fit=function(){var rs=tlw.children;if(rs.length<4||!rs[3].offsetTop)return;var n=3;if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches&&b.clientHeight){var rh=rs[1].offsetTop-rs[0].offsetTop;if(rh>0)n=Math.max(1,Math.min(3,Math.floor((b.clientHeight-tlw.offsetTop-4)/rh)))}tlw.style.maxHeight=(rs[n].offsetTop-rs[0].offsetTop)+'px';upd()};
         if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(b);
         tlw.addEventListener('scroll',upd,{passive:true});ar.onclick=function(e){e.stopPropagation();tlw.scrollBy({top:Math.max(60,tlw.clientHeight-8),behavior:'smooth'})};requestAnimationFrame(fit);setTimeout(fit,150);setTimeout(fit,600)}}
     return b}
