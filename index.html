@@ -2225,7 +2225,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 465<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 466<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -5437,7 +5437,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(on){var f=fr&&(fr.requestFullscreen||fr.webkitRequestFullscreen);if(f){var r=f.call(fr);if(r&&r.catch)r.catch(function(){})}}
     else{var d=document.fullscreenElement||document.webkitFullscreenElement;if(d){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}}catch(e){}}
   var cu=null;
-  function stop(){if(cu){cu.remove();cu=null}if(fr){fr.remove();fr=null;blk=Date.now()+600}SSO.stop();dark(0);last=Date.now()}
+  function stop(){var was=!!fr;if(cu){cu.remove();cu=null}if(fr){fr.remove();fr=null;blk=Date.now()+600}if(was)setTimeout(introAgain,0);SSO.stop();dark(0);last=Date.now()}
   window.addEventListener('message',function(e){
     var m=e.data&&e.data.bottie;if(!m)return;
     if(m==='act')act();else if(m==='ssend')stop();
@@ -5456,6 +5456,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     me.addEventListener('load',function(){setTimeout(show,150)});setTimeout(show,3500);
     requestAnimationFrame(function(){requestAnimationFrame(function(){if(cu)cu.style.opacity='1'})})}
   window.bottieSleep=function(){last=Date.now();start(true)};
+  /* startanimationen igen efter skärmsläckaren eller när telefonen legat i vila minst en minut */
+  function introAgain(){try{if(fr||document.hidden||!$('v-home').classList.contains('on'))return;var h=document.documentElement;clearTimeout(window.__introTo);h.classList.remove('intro');h.style.removeProperty('--ia');void h.offsetWidth;window.__introDone=0;window.__introT=0;renderHomeA()}catch(e){}}
+  var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else{if(hidAt&&Date.now()-hidAt>60000)introAgain();hidAt=0}});
   setInterval(function(){if(!fr&&Date.now()-last>IDLE)start()},5000);
 })();
 (function(){var b=document.getElementById('sleepb');if(b)b.addEventListener('click',function(){try{window.bottieSleep()}catch(e){}})})();
@@ -6375,7 +6378,7 @@ function callSheet(fn,full,num){
 }
 function renderHomeA(){
   try{if(window.__introT)document.documentElement.style.setProperty('--ia',(-(Date.now()-window.__introT)/1000)+'s')}catch(e){}
-  if(!window.__introDone){window.__introDone=1;window.__introT=Date.now();var _ih=document.documentElement;if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){_ih.classList.add('intro');setTimeout(function(){_ih.classList.remove('intro');_ih.style.removeProperty('--ia')},5200)}}
+  if(!window.__introDone){window.__introDone=1;window.__introT=Date.now();var _ih=document.documentElement;if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){_ih.classList.add('intro');window.__introTo=setTimeout(function(){_ih.classList.remove('intro');_ih.style.removeProperty('--ia')},5200)}}
   var sk=document.documentElement.getAttribute('data-skin');if(sk==='b')return renderHomeB();if(sk==='c')return renderHomeC();
   try{Array.prototype.forEach.call(document.querySelectorAll('header .ha-mini'),function(e){e.remove()})}catch(e){}
   var H=$('v-home'),oev=H.querySelector('.ha-evs'),keepTop=oev?oev.scrollTop:(window.__evTop||0),h=document.createElement('div');
