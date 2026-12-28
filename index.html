@@ -1505,6 +1505,22 @@ html[data-skin="d"] .ha-date{letter-spacing:.02em;font-weight:500}
 html[data-skin="d"] .ha-clk span,html[data-skin="d"] .ha-clk span u{text-transform:none;letter-spacing:.02em}
 html[data-skin="d"] .ha-bx i{background:var(--ha-g)}html[data-skin="d"] .ha-bz{fill:var(--ha-g);stroke:var(--ha-g)}
 html[data-skin="d"] .ha-wx{background:var(--wxbg);color:var(--wxink);--ink:var(--wxink);--muted:var(--wxmut)}
+html[data-skin="d"][data-theme="light"] .ha-wx{background:var(--hacard);--wxink:#2B2638;--wxmut:#6D6580}
+html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi path[fill="#DDE7FF"]{fill:#5B4A9E}
+html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi g[fill="#EAF2FF"]{fill:#6A4A9A}
+html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi .wi-sun circle{fill:#E8961E;fill-opacity:1}html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi .wi-ray{stroke:#E8961E;stroke-opacity:1}
+html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi .wi-bolt{fill:#E8961E}
+html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi g[stroke="#8DB6FF"],html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi g[stroke="#A9C8FF"]{stroke:#2F6FB0}
+html[data-skin="d"][data-theme="light"] .ha-wx .ha-wi g[stroke="rgba(200,218,252,.7)"]{stroke:#7D7599}
+@media (prefers-color-scheme:light){
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx{background:var(--hacard);--wxink:#2B2638;--wxmut:#6D6580}
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi path[fill="#DDE7FF"]{fill:#5B4A9E}
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi g[fill="#EAF2FF"]{fill:#6A4A9A}
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi .wi-sun circle{fill:#E8961E;fill-opacity:1}html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi .wi-ray{stroke:#E8961E;stroke-opacity:1}
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi .wi-bolt{fill:#E8961E}
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi g[stroke="#8DB6FF"],html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi g[stroke="#A9C8FF"]{stroke:#2F6FB0}
+html[data-skin="d"]:not([data-theme="dark"]) .ha-wx .ha-wi g[stroke="rgba(200,218,252,.7)"]{stroke:#7D7599}
+}
 html[data-skin="d"][data-look="a"] #sheet #add,html[data-skin="d"][data-look="a"] #v-todo .tdgo,html[data-skin="d"][data-look="a"] #evform #evsave{color:var(--onaccent)}
 html[data-skin="d"][data-look="a"] #cal .dayrow.today{box-shadow:0 0 0 2px var(--ha-g),var(--ha-sh)}
 /* Darbų sąrašas */
@@ -2209,7 +2225,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 464<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 465<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
