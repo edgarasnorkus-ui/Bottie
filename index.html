@@ -2194,7 +2194,7 @@ html[data-skin="d"] #bmore .bl{font-weight:700}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 462<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 463<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6195,11 +6195,13 @@ function nmCardB(m,ticks){
   if(m.e){var cc=haMk('div','mp-k');cc.appendChild(nmCtl(m,'prev','prev','Ankstesnis'));cc.appendChild(nmCtl(m,pl?'pause':'play','play_pause',pl?'Pauzė':'Groti',true));cc.appendChild(nmCtl(m,'next','next','Kitas'));box.appendChild(cc);
     var vl=nmVolEl(m);if(vl){vl.classList.add('mp-v');box.appendChild(vl)}}
   return box}
-function nmFullOpen(e){NMFULL=e;var o=document.getElementById('nmfull');
+function nmFullOpen(e){NMFULL=e;var o=document.getElementById('nmfull');if(o)clearTimeout(o._clr);
   if(!o){o=document.createElement('div');o.id='nmfull';o.innerHTML='<div class="nf-bd"></div><div class="nf-sh" role="dialog" aria-label="Grotuvas"></div>';document.body.appendChild(o);
     o.querySelector('.nf-bd').onclick=nmFullClose;document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&NMFULL)nmFullClose()})}
   nmFullRender();requestAnimationFrame(function(){o.classList.add('on')})}
-function nmFullClose(){NMFULL=null;NMFTICKS=[];var o=document.getElementById('nmfull');if(o){o.classList.remove('on')}}
+function nmFullClose(){NMFULL=null;NMFTICKS=[];var o=document.getElementById('nmfull');if(o){o.classList.remove('on');clearTimeout(o._clr);
+  // iPad: išvalom sluoksnius ir priverčiam perpiešti, kad antraštėje neliktų šešėlių
+  o._clr=setTimeout(function(){if(NMFULL)return;var sh=o.querySelector('.nf-sh');if(sh)sh.innerHTML='';var els=document.querySelectorAll('header,main');Array.prototype.forEach.call(els,function(x){x.style.opacity='.999'});requestAnimationFrame(function(){requestAnimationFrame(function(){Array.prototype.forEach.call(els,function(x){x.style.opacity=''})})})},600)}}
 function nmFullRender(){var o=document.getElementById('nmfull');if(!o||!NMFULL)return;var all=nmMedia().filter(function(x){return x.e}),m=all.filter(function(x){return x.e===NMFULL})[0];
   if(!m){nmFullClose();return}
   var sh=o.querySelector('.nf-sh');sh.innerHTML='';NMFTICKS=[];var pl=m.st==='playing',act=pl||m.st==='paused';
