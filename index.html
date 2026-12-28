@@ -2252,7 +2252,7 @@ html[data-look="a"] #v-home .ha-tl2 .ha-li .ha-ib{height:26px;min-height:0}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 473<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 474<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6206,9 +6206,13 @@ function nmMedia(){return nmStopApply((HAHOME&&HAHOME.media)||[])}
 var NMLAST={};
 function nmHold(list){var now=Date.now();(list||[]).forEach(function(m){if(!m||!m.e)return;if(NMSTOP[m.e]){delete NMLAST[m.e];return}
   var h=NMLAST[m.e],on=m.st==='playing'||m.st==='paused',clip=h&&h.m.artist&&!m.artist&&m.dur>0&&m.dur<=30;
-  if(on&&m.title&&!clip){NMLAST[m.e]={t:now,m:{title:m.title,artist:m.artist,img:m.img,dur:m.dur,pos:m.pos}};return}
+  if(on&&m.title&&!clip){NMLAST[m.e]={t:now,m:{title:m.title,artist:m.artist,img:m.img,dur:m.dur,pos:m.pos},full:Object.assign({},m)};return}
   if(!h)return;if(now-h.t>90000){delete NMLAST[m.e];return}
-  m.st='paused';for(var k in h.m)m[k]=h.m[k]});return list}
+  m.st='paused';for(var k in h.m)m[k]=h.m[k]});
+  // HA praleidžia grotuvą, kai jis akimirką būna kitoje būsenoje (buffering, standby) – tada įdedam paskutinį žinomą
+  if(list)Object.keys(NMLAST).forEach(function(e){var h=NMLAST[e];if(NMSTOP[e]||now-h.t>90000){delete NMLAST[e];return}
+    if(!list.some(function(m){return m&&m.e===e}))list.unshift(Object.assign({},h.full,{st:'paused'}))});
+  return list}
 function nmCur(m){var p=+m.pos;if(m.st==='playing')p+=Date.now()/1000-(m.upd||(HAHOME&&HAHOME.at?HAHOME.at/1000:Date.now()/1000));return Math.max(0,Math.min(+m.dur,p))}
 var NMIMGC={};
 function nmCover(m,cls){var cv=haMk('span',cls);if(!(m.img&&NMIMGC[m.img]))cv.appendChild(nmIc('note'));if(m.img){var im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';if(NMIMGC[m.img]){cv.appendChild(im)}else{im.onload=function(){NMIMGC[m.img]=1;cv.innerHTML='';cv.appendChild(im)}}im.src=m.img}return cv}
