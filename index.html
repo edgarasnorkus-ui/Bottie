@@ -411,7 +411,7 @@ html[data-look="a"] #sheet .duep{top:50%;transform:translateY(-50%)}
 
 .ha-cf span{display:flex;align-items:center;gap:6px}.ha-cf span .ha-pi{width:16px;height:16px;margin:0;color:var(--ha-g,#1F8F7A);flex:none}.ha-cf span.warn .ha-pi{color:inherit}
 .ha-ring b{font-weight:800}
-.tdlist{flex:none;position:relative;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tdlist::-webkit-scrollbar{display:none}
+.tdlist{flex:none;position:relative;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tdlist::-webkit-scrollbar{display:none}.tdlist{touch-action:none}
 .tdn{flex:none;min-width:15px;text-align:left;font-weight:800;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .tdlist .ha-li{gap:6px}.tdlist .ha-lead{margin-right:0}.tdlist .ha-li:first-of-type{border-top:1px solid color-mix(in srgb,var(--line,#888) 25%,transparent)}
 .tdmorew{position:absolute;right:26px;top:100%;width:64px;height:32px;overflow:hidden;pointer-events:none;z-index:2}
@@ -2112,7 +2112,7 @@ html[data-look="a"] #v-home .ha-tl2 .ha-li .ha-ib{height:26px;min-height:0}
 .nx.open{box-shadow:14px 18px 44px rgba(0,0,0,.45),0 0 0 1px var(--ha-ln,rgba(150,170,210,.25))}
 .nx-h{position:absolute;left:16px;right:64px;top:14px;height:34px;display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap}
 .nx-h b{font-size:1rem}.nx-st{font-size:.84rem;color:var(--accent)}
-.nx-x{all:unset;box-sizing:border-box;position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 7%,var(--card));color:var(--ink);box-shadow:0 5px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px var(--ha-ln,rgba(150,170,210,.2));cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .3s,transform .45s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
+.nx-x{all:unset;box-sizing:border-box;position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 7%,var(--card));color:var(--ink);border:0;box-shadow:var(--sh,0 2px 6px rgba(0,0,0,.18));cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .3s,transform .45s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
 .nx-x svg{width:19px;height:19px}
 .nx.open .nx-x{opacity:1;transform:none;transition-delay:.4s}
 .nx.open .nx-x:active{transform:scale(.88);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);transition-delay:0s}
@@ -2275,7 +2275,7 @@ html[data-look="a"] #v-home .ha-tl2 .ha-li .ha-ib{height:26px;min-height:0}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 476<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 477<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6757,7 +6757,12 @@ function renderHomeA(){
       if(items.length>3){var ar=haMk('button','tdmore');ar.type='button';ar.setAttribute('aria-label','Rodyti daugiau');ar.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';var aw=haMk('div','tdmorew');aw.appendChild(ar);b.appendChild(aw);
         var upd=function(){ar.classList.toggle('off',tlw.scrollTop+tlw.clientHeight>=tlw.scrollHeight-4)},fit=function(){var rs=tlw.children;if(rs.length<4||!rs[3].offsetTop)return;var n=3,hg=0;if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches&&b.clientHeight){var rh=rs[1].offsetTop-rs[0].offsetTop;if(rh>0){n=Math.max(1,Math.min(4,rs.length,Math.floor((b.clientHeight-tlw.offsetTop+2)/rh)));hg=rh}}tlw.style.maxHeight=(rs[n]?rs[n].offsetTop-rs[0].offsetTop:hg*n+1)+'px';upd()};
         if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(b);
-        tlw.addEventListener('scroll',upd,{passive:true});['pointerdown','pointerup','pointerleave','pointercancel'].forEach(function(t){ar.addEventListener(t,function(){if(t==='pointerdown')ar.classList.add('pr');else setTimeout(function(){ar.classList.remove('pr')},140)})});
+        tlw.addEventListener('scroll',upd,{passive:true});
+        // tempimas pirštu: sąrašą slenkam patys, kad veiktų į abi puses
+        var ty=0,ts=0,dr=0;tlw.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;ts=tlw.scrollTop;dr=0},{passive:true});
+        tlw.addEventListener('touchmove',function(e){if(tlw.scrollHeight<=tlw.clientHeight+2)return;var dy=e.touches[0].clientY-ty;if(!dr&&Math.abs(dy)<6)return;dr=1;e.preventDefault();e.stopPropagation();tlw.scrollTop=ts-dy;upd()},{passive:false});
+        tlw.addEventListener('touchend',function(e){if(dr&&e.cancelable)e.preventDefault()},{passive:false});
+['pointerdown','pointerup','pointerleave','pointercancel'].forEach(function(t){ar.addEventListener(t,function(){if(t==='pointerdown')ar.classList.add('pr');else setTimeout(function(){ar.classList.remove('pr')},140)})});
         ar.onclick=function(e){e.stopPropagation();tlw.scrollBy({top:Math.max(60,tlw.clientHeight-8),behavior:'smooth'})};requestAnimationFrame(fit);setTimeout(fit,150);setTimeout(fit,600)}}
     return b}
   try{var tdo=todoList().filter(function(n){return !n.done}),rem=live().slice().sort(function(a,b){var ad=a.due||1e15,bd=b.due||1e15;return ad-bd||(b.id||0)-(a.id||0)});
