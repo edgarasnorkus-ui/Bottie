@@ -2395,7 +2395,7 @@ html[data-look="a"] #v-home .ha-tl2 .tdlist .tdn{font-size:.8rem}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 483<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 484<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6314,6 +6314,15 @@ function haMk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=
 
 var NMTICKS=[],NMTT=null,NMPT=null,NMED=false;
 var NMVH={};
+var NMPOLL=0;
+setInterval(function(){try{
+  if(document.hidden||!($('v-home').classList.contains('on')||$('v-namai').classList.contains('on')||NMFULL))return;
+  var now=Date.now(),m=(HAHOME&&HAHOME.media)||[],pl=m.filter(function(x){return x.st==='playing'});
+  var held=Object.keys(NMLAST).some(function(e){return now-NMLAST[e].t<90000});
+  if(!pl.length&&!held)return;
+  var ended=pl.some(function(x){return x.dur>0&&x.pos!=null&&nmCur(x)>=x.dur-.5});
+  if(now-NMPOLL>=(ended?3000:8000)){NMPOLL=now;famFetch()}
+}catch(e){}},1000);
 function nmAfter(){setTimeout(famFetch,2200);setTimeout(famFetch,5500)}
 function nmFmt(x){x=Math.max(0,Math.round(x));var m=Math.floor(x/60),s=x%60;return m+':'+(s<10?'0':'')+s}
 var NMI={stop:'<rect x="6" y="6" width="12" height="12" rx="2.5"/>',prev:'<path d="M6 5v14M19 5L9 12l10 7z"/>',next:'<path d="M18 5v14M5 5l10 7-10 7z"/>',play:'<path d="M7 4.500l13 7.500-13 7.500z"/>',pause:'<path d="M8 5v14M16 5v14"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6"/>',note:'<path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M13 17a3 3 0 1 0 6 0a3 3 0 0 0-6 0M9 17V4h10v13M9 8h10"/>'};
@@ -6985,9 +6994,12 @@ function renderHomeA(){
           if(off)ar.animate([{transform:'translateY(0) scaleY(1)'},{transform:'translateY(0) scaleY(1.22)',offset:.36},{transform:'translateY(0) scaleY(1.2)',offset:.52},{transform:'translateY(-130%) scaleY(1)'}],{duration:1150,easing:'ease-in-out'});
           else ar.animate([{transform:'translateY(-130%)'},{transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.3,.7,.3,1)'})},
           run=0,toEnd=function(){tlw.scrollTo({top:mx(),behavior:'smooth'});clearTimeout(run);run=setTimeout(function(){run=0;upd()},900)},
-          fit=function(){var rs=tlw.children;if(rs.length<4||!rs[3].offsetTop)return;var n=3,hg=0;if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches&&b.clientHeight){var rh=rs[1].offsetTop-rs[0].offsetTop;if(rh>0){n=Math.max(1,Math.min(4,rs.length,Math.floor((b.clientHeight-tlw.offsetTop+2)/rh)));hg=rh}}tlw.style.maxHeight=(rs[n]?rs[n].offsetTop-rs[0].offsetTop:hg*n+1)+'px';upd()};
+          fit=function(){var rs=tlw.children;if(rs.length<4||!rs[3].offsetTop)return;var n=3,hg=0;if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches&&b.clientHeight){var rh=rs[1].offsetTop-rs[0].offsetTop;if(rh>0){n=Math.max(1,Math.min(4,rs.length,Math.floor((b.clientHeight-tlw.offsetTop+2)/rh)));hg=rh}}tlw.style.maxHeight=(rs[n]?rs[n].offsetTop-rs[0].offsetTop:hg*n+1)+'px';if(!tlw.__r&&tlw.isConnected&&tlw.clientHeight){tlw.__r=1;if(window.__tdTop>0){tlw.scrollTop=window.__tdTop;if(tlw.scrollTop>=mx()-4)ar.classList.add('off')}}upd()};
         if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(b);
-        tlw.addEventListener('scroll',upd,{passive:true});
+        var busy=function(ms){window.__tdBusy=Date.now()+ms};
+        tlw.addEventListener('scroll',function(){window.__tdTop=tlw.scrollTop;busy(900);upd()},{passive:true});
+        tlw.addEventListener('touchstart',function(){busy(8000)},{passive:true});
+        ['touchend','touchcancel'].forEach(function(t){tlw.addEventListener(t,function(){busy(1200)},{passive:true})});
 ['pointerdown','pointerup','pointerleave','pointercancel'].forEach(function(t){ar.addEventListener(t,function(){if(t==='pointerdown')ar.classList.add('pr');else setTimeout(function(){ar.classList.remove('pr')},140)})});
         ar.onclick=function(e){e.stopPropagation();toEnd();setOff(true)};requestAnimationFrame(fit);setTimeout(fit,150);setTimeout(fit,600)}}
     return b}
@@ -7002,6 +7014,8 @@ function renderHomeA(){
   try{Array.prototype.forEach.call(h.querySelectorAll('.ha-sec>span'),function(sp){for(var q=0;q<sp.childNodes.length;q++){var nd=sp.childNodes[q];if(nd.nodeType===3&&nd.nodeValue.trim()){nd.nodeValue=nd.nodeValue.replace(/\S/,function(c){return c.toUpperCase()});break}}})}catch(e){}
   var sg=h.innerHTML.replace(/animation-delay:[^;"]*;?/g,'');
   if(H.__sg===sg&&H.firstChild)return;
+  /* kol pirštas sąraše ar jis dar rieda, puslapio nekeičiam */
+  if(H.firstChild&&window.__tdBusy>Date.now()){clearTimeout(window.__tdRt);window.__tdRt=setTimeout(renderHomeA,window.__tdBusy-Date.now()+50);return}
   H.__sg=sg;H.innerHTML='';while(h.firstChild)H.appendChild(h.firstChild);window.__haNew=true;NX.refresh();
   try{var ne=H.querySelector('.ha-evs');if(ne)ne.scrollTop=keepTop}catch(e){}
 }
