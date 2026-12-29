@@ -2395,7 +2395,7 @@ html[data-look="a"] #v-home .ha-tl2 .tdlist .tdn{font-size:.8rem}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 484<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 485<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6754,7 +6754,7 @@ function renderHomeA(){
       var s2=haMk('div','ha-ps',st);s2.style.color=home?'var(--ha-g2,#1F8F7A)':near?'var(--ha-w,#9A6A00)':'var(--muted)';
       var fn=String(p.n||'').split(' ')[0],nr=haMk('div','ha-pnr');nr.appendChild(haMk('div','ha-pn',fn));
       var me=''; try{me=(myName()||'').split(' ')[0].toLowerCase()}catch(e){}
-      if(fn&&fn.toLowerCase()!==me){var tb=haMk('button','ha-tel');tb.type='button';tb.setAttribute('aria-label','FaceTime: '+fn);tb.title='FaceTime';tb.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+      if(!home&&fn&&fn.toLowerCase()!==me){var tb=haMk('button','ha-tel');tb.type='button';tb.setAttribute('aria-label','FaceTime: '+fn);tb.title='FaceTime';tb.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
         var tk='bottie-tel-'+fn.toLowerCase(),lp=0,did=false;
         function askTel(){var cur='';try{cur=localStorage.getItem(tk)||''}catch(e){}var v=prompt('FaceTime numeris arba el. paštas: '+fn+' (paliktas tik šiame įrenginyje)',cur);if(v===null)return null;v=v.trim();try{if(v)localStorage.setItem(tk,v);else localStorage.removeItem(tk)}catch(e){}return v}
         function call(){var v='';try{v=localStorage.getItem(tk)||''}catch(e){}if(!v){v=askTel();if(!v)return}callSheet(fn,p.n,v.replace(/\s+/g,''))}
