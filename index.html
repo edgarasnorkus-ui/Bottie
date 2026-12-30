@@ -618,9 +618,17 @@ header .ha-mini .mn-b.ink,#v-home .ha-mini .mn-b.ink{color:var(--accent);animati
 .mn-b .ink-r rect{stroke-dasharray:1;stroke-dashoffset:1;animation:inkdraw .9s cubic-bezier(.45,0,.35,1) forwards}
 .ha-li.dn .ha-ib.ha-ckb{position:relative;background:transparent;box-shadow:none;color:color-mix(in srgb,var(--accent) 55%,transparent)}
 .ha-li.dn .ha-ckb:not(.ink):before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:8px}
-.mn-b.ink svg:not(.ink-r) path{stroke-dasharray:1;animation:inkdraw 1.2s cubic-bezier(.45,0,.35,1) both}
+.mn-b svg.go{overflow:visible}
+.mn-b svg.go .dr{stroke-dasharray:1;animation:inkdraw 1.2s cubic-bezier(.45,0,.2,1) both}
+.mn-b svg.go .ln{stroke-dasharray:1;animation:inkdraw .6s cubic-bezier(.45,0,.2,1) both}
+.mn-b svg.go .tr{animation:mnin .9s cubic-bezier(.45,0,.2,1) .35s both}
+.mn-b svg.go .gr{transform-box:view-box;transform-origin:20px 12px;animation:mngrow 1s cubic-bezier(.45,0,.2,1) both}
+.mn-b svg.go.p .tr{--dx:14px}.mn-b svg.go.n .tr{--dx:-14px}
+@keyframes mnin{from{transform:translateX(var(--dx));opacity:0}to{transform:none;opacity:1}}
+@keyframes mngrow{from{transform:scale(0)}to{transform:scale(1)}}
+header .ha-mini .mn-num{left:auto;right:calc(100% + 44px)}
 @keyframes mnspin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.ha-mini .mn-lp.spin,.mn-b.ink,.mn-b .ink-r rect,.mn-b.ink svg path{animation-duration:.01s!important;animation-iteration-count:1!important}.ha-mini .mn-in{transition:none}}
+@media (prefers-reduced-motion:reduce){.ha-mini .mn-lp.spin,.mn-b.ink,.mn-b .ink-r rect,.mn-b svg.go *{animation-duration:.01s!important;animation-iteration-count:1!important}.ha-mini .mn-in{transition:none}}
 header #talk,header #sleepb{transition:transform .12s,box-shadow .12s,color .12s;-webkit-tap-highlight-color:transparent}
 #v-home .ha-mini.hd{background:none;box-shadow:none;border:0;border-radius:0;backdrop-filter:none;padding:0;margin:0;grid-column:auto;gap:8px;min-width:0}
 #v-home .ha-mini.hd .mn-m{gap:10px}
@@ -2430,7 +2438,7 @@ html[data-look="a"] #v-home .ha-tl2 .tdlist .tdn{font-size:.8rem}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 506<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 507<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6429,7 +6437,7 @@ function nmKnob(c,d,main,m){
   var arc=sv.lastChild,num=haMk('span','mn-num');main.appendChild(num);
   var hasVol=m.vol!=null&&!isNaN(+m.vol),vol=hasVol?Math.round(Math.max(0,Math.min(1,+m.vol))*100):0,on=false,down=false,sx,sy,cx,cy,last,hold=0,vt=0,eat=false;
   function paint(){var p=null,q=live();if(on)p=vol;else if(q.dur>0&&q.pos!=null&&!isNaN(+q.pos))p=nmCur(q)/q.dur*100;
-    arc.style.visibility=p>0?'visible':'hidden';arc.setAttribute('stroke-dasharray',(p||0)+' 100');num.textContent=Math.round(vol)}
+    arc.style.visibility=p>0?'visible':'hidden';arc.setAttribute('stroke-dasharray',(p||0)+' 100');num.textContent=Math.round(vol)+'%'}
   /* žiedas juda tolygiai (kiekvieną kadrą), ne sekundėmis */
   var seen=false,born=Date.now();(function run(){if(d.isConnected){seen=true;paint()}else if(seen||Date.now()-born>10000)return;requestAnimationFrame(run)})();
   if(!hasVol||!m.e)return;
@@ -6446,7 +6454,12 @@ function nmKnob(c,d,main,m){
   d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);d.addEventListener('lostpointercapture',up);
   d.addEventListener('contextmenu',function(e){e.preventDefault()});
   d.addEventListener('click',function(e){if(eat){e.stopPropagation();eat=false}});
-  d.addEventListener('keydown',function(e){var st=e.key==='ArrowUp'||e.key==='ArrowRight'?5:e.key==='ArrowDown'||e.key==='ArrowLeft'?-5:0;if(!st)return;e.preventDefault();vol=Math.max(0,Math.min(100,vol+st));paint();num.textContent=vol;d.setAttribute('aria-valuenow',vol);send()})}
+  d.addEventListener('keydown',function(e){var st=e.key==='ArrowUp'||e.key==='ArrowRight'?5:e.key==='ArrowDown'||e.key==='ArrowLeft'?-5:0;if(!st)return;e.preventDefault();vol=Math.max(0,Math.min(100,vol+st));paint();num.textContent=Math.round(vol)+'%';d.setAttribute('aria-valuenow',vol);send()})}
+/* mygtukų simboliai dalimis, kad kiekvienas pasirodytų savaip */
+var NMPARTS={prev:'<path class="ln" pathLength="1" d="M6 5v14"/><path class="tr" d="M19 5L9 12l10 7z"/>',next:'<path class="ln" pathLength="1" d="M18 5v14"/><path class="tr" d="M5 5l10 7-10 7z"/>',
+  play:'<path class="gr" d="M7 4.500l13 7.500-13 7.500z"/>',pause:'<path class="dr" pathLength="1" d="M8 5v14"/><path class="dr" pathLength="1" d="M16 5v14"/>',
+  stop:'<path class="dr" pathLength="1" d="M8.500 6h7a2.500 2.500 0 0 1 2.500 2.500v7a2.500 2.500 0 0 1-2.500 2.500h-7a2.500 2.500 0 0 1-2.500-2.500v-7a2.500 2.500 0 0 1 2.500-2.500z"/>'};
+function nmBtIc(k){var v=nmIc(k);v.innerHTML=NMPARTS[k];if(k==='prev')v.classList.add('p');if(k==='next')v.classList.add('n');return v}
 function nmMini(media,inside){
   nmStopApply(media);
   var m=(media||[]).filter(function(x){return x.e&&x.st==='playing'})[0]||(media||[]).filter(function(x){return x.e&&x.st==='paused'})[0];
@@ -6458,20 +6471,20 @@ function nmMini(media,inside){
   var main=haMk('div','mn-m');main.appendChild(cv);main.appendChild(tx);main.onclick=function(){nmFullOpen(m.e)};
   nmKnob(c,cv,main,m);c.__key=[m.e,m.title,m.artist,m.img,m.st,m.n,m.vol==null].join('|');
   var ct=haMk('div','mn-c');
-  function bt(k,cmd,lab,mainb){var b=haMk('button','mn-b'+(mainb?' main':''));b.type='button';b.setAttribute('aria-label',lab);b.appendChild(nmIc(k));
+  function bt(k,cmd,lab,mainb){var b=haMk('button','mn-b'+(mainb?' main':''));b.type='button';b.setAttribute('aria-label',lab);b.appendChild(nmBtIc(k));
     b.onclick=function(ev){ev.stopPropagation();if(b.disabled)return;b.disabled=true;setTimeout(function(){b.disabled=false},700);
       window.__haAnim=Date.now()+1700;
       if(cmd!=='stop')nmStopSet(m.e,false);
       if(!b.classList.contains('ink'))fx();
       var q=((HAHOME&&HAHOME.media)||[]).filter(function(x){return x.e===m.e})[0]||m,was=cmd==='play_pause'&&b.dataset.pl==='1';
-      if(cmd==='play_pause'){nmFreeze(q);q.st=m.st=was?'paused':'playing';m.pos=q.pos;m.upd=q.upd;nmPsSet(m.e,q.st,q);nmSave(HAHOME&&HAHOME.media||[m]);b.dataset.pl=was?'0':'1';b.setAttribute('aria-label',was?'Groti':'Pauzė');b.replaceChild(nmIc(was?'play':'pause'),b.firstChild);b.firstChild.querySelector('path').setAttribute('pathLength','1');lp.classList.toggle('spin',!was);var kk=c.__key.split('|');kk[4]=q.st;c.__key=kk.join('|')}
+      if(cmd==='play_pause'){nmFreeze(q);q.st=m.st=was?'paused':'playing';m.pos=q.pos;m.upd=q.upd;nmPsSet(m.e,q.st,q);nmSave(HAHOME&&HAHOME.media||[m]);b.dataset.pl=was?'0':'1';b.setAttribute('aria-label',was?'Groti':'Pauzė');b.replaceChild(nmBtIc(was?'play':'pause'),b.firstChild);b.firstChild.classList.add('go');lp.classList.toggle('spin',!was);var kk=c.__key.split('|');kk[4]=q.st;c.__key=kk.join('|')}
       if(cmd!=='play_pause')delete NMPS[m.e];
       if(cmd==='stop')lp.classList.remove('spin');
       mediaSend(m.e,cmd).then(function(ok){
         if(cmd==='stop'){if(ok){nmStopSet(m.e,true);m.st='idle';nmSave(HAHOME&&HAHOME.media||[m]);setTimeout(function(){window.__haAnim=0;renderHome();nmRefresh()},1400);nmAfter()}return}
         if(ok)nmAfter();else if(cmd==='play_pause'){delete NMPS[m.e];q.st=m.st=was?'playing':'paused';renderHome()}})};
     if(cmd==='play_pause')b.dataset.pl=pl?'1':'0';
-    if(k==='stop')b.firstChild.innerHTML='<path d="M8.500 6h7a2.500 2.500 0 0 1 2.500 2.500v7a2.500 2.500 0 0 1-2.500 2.500h-7a2.500 2.500 0 0 1-2.500-2.500v-7a2.500 2.500 0 0 1 2.500-2.500z"/>';function fx(){clearTimeout(b.__ik);var o=b.querySelector('.ink-r');if(o)o.remove();b.classList.remove('ink');void b.offsetWidth;window.__haAnim=Date.now()+1700;inkBtn(b);b.__ik=setTimeout(function(){b.classList.remove('ink');var i=b.querySelector('.ink-r');if(i)i.remove()},1500)}
+    function fx(){clearTimeout(b.__ik);var o=b.querySelector('.ink-r');if(o)o.remove();b.classList.remove('ink');b.firstChild.classList.remove('go');void b.offsetWidth;window.__haAnim=Date.now()+1700;inkBtn(b);if(cmd!=='play_pause')b.firstChild.classList.add('go');b.__ik=setTimeout(function(){b.classList.remove('ink');b.firstChild.classList.remove('go');var i=b.querySelector('.ink-r');if(i)i.remove()},1500)}
     b.addEventListener('pointerdown',function(){if(!b.disabled)fx()});return b}
   ct.appendChild(bt('prev','prev','Ankstesnis'));ct.appendChild(bt(pl?'pause':'play','play_pause',pl?'Pauzė':'Groti',true));ct.appendChild(bt('stop','stop','Sustabdyti'));ct.appendChild(bt('next','next','Kitas'));
   c.appendChild(main);c.appendChild(ct);return c}
