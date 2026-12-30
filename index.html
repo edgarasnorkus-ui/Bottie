@@ -2398,7 +2398,7 @@ html[data-look="a"] #v-home .ha-tl2 .tdlist .tdn{font-size:.8rem}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 491<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 492<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -6718,8 +6718,11 @@ var EVDR=(function(){var on=null;
         if(k&&k!==dk){var z=s2.querySelector('[data-dk="'+k+'"]');if(z)z.classList.add('ev-over')}
         var r=dest.getBoundingClientRect(),to=function(dy,sx,sy){return 'translate3d('+r.left+'px,'+(r.top+dy)+'px,0) scale('+sx+','+sy+')'};
         var from=f.style.transform;f.classList.add('go');f.style.width=r.width+'px';f.style.opacity='1';f.classList.remove('up');f.style.transform=to(0,1,1);
-        if(f.animate)f.animate([{transform:from,easing:'cubic-bezier(.25,.6,.35,1)'},{transform:to(-24,1.07,1.07),offset:.44,easing:'cubic-bezier(.55,0,.85,.45)'},{transform:to(3,1.03,.86),offset:.68,easing:'ease-out'},{transform:to(-7,.985,1.05),offset:.83,easing:'ease-in'},{transform:to(0,1,1)}],{duration:600});
-        s2.classList.remove('in');setTimeout(function(){window.__haAnim=0;f.remove();s2.remove();clearSlot();row.classList.remove('ev-src');[].forEach.call(document.querySelectorAll('.ev-over'),function(n){n.classList.remove('ev-over')});end();if(k&&k!==dk){move(ev.id,dk,k);var nr=document.querySelector('#v-home .ha-ev[data-id="'+ev.id+'"][data-dk="'+k+'"]');if(nr)nr.classList.add('ev-landed')}},600)}
+        /* magnetas: pakimba virš vietos, eilutės prasiskiria, įslysta ir aplink švelnus žiedas */
+        var mvd=!!(k&&k!==dk),dur=mvd?1500:800,no='0 0 0 0 rgba(0,0,0,0)',hi='0 16px 30px 0 rgba(0,0,0,.32)',ac=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#F2B99B';
+        if(f.animate){if(mvd&&slot)slot.animate([{height:Math.round(fh*.25)+'px'},{height:Math.round(fh*.25)+'px',offset:.15},{height:fh+'px',offset:.65},{height:fh+'px'}],{duration:dur,easing:'cubic-bezier(.4,0,.2,1)'});
+          f.animate([{transform:from,boxShadow:hi},{transform:to(-30,1.07,1.07),boxShadow:hi,offset:.3},{transform:to(0,1,1),boxShadow:'0 0 0 2px '+ac,offset:.75},{transform:to(0,1,1),boxShadow:'0 0 0 10px transparent'}],{duration:dur,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})}
+        s2.classList.remove('in');setTimeout(function(){window.__haAnim=0;f.remove();s2.remove();clearSlot();row.classList.remove('ev-src');[].forEach.call(document.querySelectorAll('.ev-over'),function(n){n.classList.remove('ev-over')});end();if(mvd){window.__haStill=true;try{move(ev.id,dk,k)}finally{window.__haStill=false}}},dur)}
       function swallow(){var f=function(e){e.stopPropagation();e.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(function(){document.removeEventListener('click',f,true)},400)}
       function pu(){if(p.pointerType!=='touch')up(false)}function pc(){if(p.pointerType!=='touch')up(true)}
       function te(){up(false)}function tc(){up(true)}
@@ -6758,7 +6761,7 @@ var HAR=(function(){var DUR=2200,EASE='cubic-bezier(.45,0,.2,1)';
       if(q.e.closest('.ha-prg'))setTimeout(go,40);else go()});
     Object.keys(now.t).forEach(function(k){var p=old.t[k],q=now.t[k];if(!p||p.v===q.v)return;
       if(/\d/.test(q.v)&&p.v.replace(/\d+/g,'#')===q.v.replace(/\d+/g,'#'))roll(q.n,p.v,q.v);else if(q.n.parentNode)fade(q.n.parentNode)});
-    Object.keys(now.r).forEach(function(k){var p=old.r[k],q=now.r[k];if(!p){q.e.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:1400,easing:EASE});return}
+    if(!window.__haStill)Object.keys(now.r).forEach(function(k){var p=old.r[k],q=now.r[k];if(!p){q.e.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:1400,easing:EASE});return}
       var d=p.y-q.y;if(Math.abs(d)>1)q.e.animate([{transform:'translateY('+d+'px)'},{transform:'none'}],{duration:1400,easing:EASE})})}
   return {clock:function(tn,a,b){try{if(!calm()&&Element.prototype.animate)roll(tn,a,b,true)}catch(e){}},snap:function(H){return H.firstChild&&H.offsetParent&&!calm()?read(H):null},play:function(H,o){try{play(H,o)}catch(e){}}}})();
 function renderHomeA(){
