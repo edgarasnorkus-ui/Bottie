@@ -2474,7 +2474,7 @@ html #v-home .ha-clk b .bck i::after{top:auto;bottom:0}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 519<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 520<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3199,6 +3199,24 @@ function haSay(text,done,fail){
       FC.decodeAudioData(u.buffer,function(b){HATTS.buf[text]=b;HATTS.keys.push(text);if(HATTS.keys.length>20)delete HATTS.buf[HATTS.keys.shift()];play(b)},function(){no(600000)})
     }).catch(function(){no(60000)});
   return true}
+/* skaitymas skärmsläckarens planetkortelėms: tas pats balsas, be burbulo */
+var SSSAY=0;
+function ssHush(){SSSAY++;haStop();try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}}
+function ssKidText(x){
+  var k=x.kid,num=function(n,f,a,b,c){n=Math.floor(Math.abs(n));return ltCard(n,f)+' '+ltPlw(n,a,b,c)},kr=function(v){var e=Math.round((v-Math.floor(v))*100),t=num(v,true,'krona','kronos','kronų');return e?t+' ir '+num(e,true,'erė','erės','erių'):t};
+  var t=k.n+', taupymo planeta. '+(k.gn?'Tikslas: '+k.gn+'. ':'')+'Sutaupyta: '+kr(k.bal)+'. ';
+  if(k.goal)t+='Tikslo suma: '+kr(k.goal)+'. '+(k.done?'Tikslas pasiektas! ':'Liko: '+kr(Math.max(0,k.goal-k.bal))+'. ')+'Pažanga: '+num(Math.round(k.p*100),false,'procentas','procentai','procentų')+'. ';
+  if(k.last>0)t+='Paskutinis įnašas: '+kr(k.last)+'. ';
+  return t+(k.done?'':x.fact)}
+window.ssSay=function(what,done){
+  ssHush();var my=SSSAY,over=false,end=function(){if(over||my!==SSSAY)return;over=true;done()};
+  try{
+    var sp=speakable(typeof what==='string'?what:ssKidText(what));
+    var dev=function(){if(my!==SSSAY)return;var ss=window.speechSynthesis;if(!ss)return end();loadVoices();if(!REC)audSess('playback');
+      var parts=sp.match(/[^.!?]+[.!?]*/g)||[sp];parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.lang='lt-LT';u.rate=.94;if(LTV)u.voice=LTV;if(i===parts.length-1)u.onend=u.onerror=end;ss.speak(u)})};
+    if(!haSay(sp,end,dev))dev();
+  }catch(e){end()}
+};
 function botSay(text,speak,cheer,spoken){
   var sayL=SAYLANG;SAYLANG='lt';
   var b=$('bubble');b.style.pointerEvents='';window.__keepB=0;b.textContent=text;b.classList.add('show');clearTimeout(botBubbleT);
@@ -5772,7 +5790,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(on){var f=fr&&(fr.requestFullscreen||fr.webkitRequestFullscreen);if(f){var r=f.call(fr);if(r&&r.catch)r.catch(function(){})}}
     else{var d=document.fullscreenElement||document.webkitFullscreenElement;if(d){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}}catch(e){}}
   var cu=null;
-  function stop(){var was=!!fr;if(cu){cu.remove();cu=null}if(fr){fr.remove();fr=null;blk=Date.now()+600}if(was)setTimeout(introAgain,0);SSO.stop();dark(0);last=Date.now()}
+  function stop(){var was=!!fr;if(cu){cu.remove();cu=null}if(fr){ssHush();fr.remove();fr=null;blk=Date.now()+600}if(was)setTimeout(introAgain,0);SSO.stop();dark(0);last=Date.now()}
   window.addEventListener('message',function(e){
     var m=e.data&&e.data.bottie;if(!m)return;
     if(m==='act')act();else if(m==='ssend')stop();
