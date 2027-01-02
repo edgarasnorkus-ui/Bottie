@@ -2474,7 +2474,7 @@ html #v-home .ha-clk b .bck i::after{top:auto;bottom:0}
       <div class="meta" id="sunnfo" aria-live="polite"></div>
       <div class="row"><span>Tamsi tema nuo</span><input type="number" min="0" max="23" id="pfrom" class="inp" style="width:84px;flex:none" aria-label="Nuo valandos"><span>iki</span><input type="number" min="0" max="23" id="pto" class="inp" style="width:84px;flex:none" aria-label="Iki valandos"><span>val.</span></div>
       </div>
-    <div id="verset">Versija 520<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
+    <div id="verset">Versija 523<small id="famms" style="display:block;font-size:.75rem;font-weight:400;margin-top:4px"></small></div>
     <div style="color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.8">Orų duomenys: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a> (CC BY 4.0)</div>
   </section>
   <section class="view" id="v-notes"><div id="list"></div></section>
@@ -3176,28 +3176,55 @@ function ltSpeak(t){
 }
 function speakable(t){return ltSpeak(t)}
 /* Ingutė: balsas iš Home Assistant (Piper) per Apps Script; nepavykus kalba įrenginio balsas */
-var HATTS={off:0,id:0,src:null,ac:null,buf:{},keys:[]};
-function haStop(){HATTS.id++;if(HATTS.ac){try{HATTS.ac.abort()}catch(e){}HATTS.ac=null}if(HATTS.src){try{HATTS.src.onended=null;HATTS.src.stop()}catch(e){}HATTS.src=null}}
-function haSay(text,done,fail){
-  var c=null;try{c=schoolCfg()}catch(e){}
+var HATTS={off:0,id:0,src:null,buf:{},keys:[],get:{}};
+function haStop(){HATTS.id++;if(HATTS.src){try{HATTS.src.onended=null;HATTS.src.stop()}catch(e){}HATTS.src=null}}
+function haCfg(){var c=null;try{c=schoolCfg()}catch(e){}return (c&&c.url&&c.key&&window.fetch&&Date.now()>=HATTS.off)?c:null}
+/* pirmas sakinys atskirai, kad balsas pradėtų kalbėti greičiau; likutis ruošiamas tuo pat metu */
+function ttsChunks(t){
+  t=String(t).trim();if(t.length<=90)return [t];
+  var p=t.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]*)/g)||[t],first='';
+  while(p.length&&first.length<25)first+=p.shift();
+  var rest=p.join('').trim();return rest?[first.trim(),rest]:[t]}
+/* nekintantys tekstai (planetos) lieka įrenginyje: kitą kartą skamba iš karto */
+function ttsKey(t){var a=5381,b=52711,i,c;for(i=0;i<t.length;i++){c=t.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return './__tts/'+a.toString(36)+'-'+b.toString(36)+'-'+t.length}
+function ttsStore(){try{return window.caches?caches.open('bottie-tts').catch(function(){return null}):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
+function ttsBytes(text,keep){
+  if(HATTS.get[text])return HATTS.get[text];
+  var c=haCfg(),key=ttsKey(text);
+  var pr=(keep?ttsStore().then(function(st){return st?st.match(key).then(function(m){return m?m.arrayBuffer():null}):null}).catch(function(){return null}):Promise.resolve(null)).then(function(hit){
+    if(hit)return hit;
+    if(!c)throw {off:0};
+    return fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op:'tts',key:c.key,text:text})})
+      .then(function(r){return r.json()},function(){throw {off:60000}}).then(function(j){
+        if(!j||!j.audio)throw {off:600000};
+        var raw=atob(j.audio),u=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
+        if(keep){var copy=u.buffer.slice(0);ttsStore().then(function(st){if(st)return st.put(key,new Response(copy,{headers:{'Content-Type':j.mime||'audio/wav'}}))}).catch(function(){})}
+        return u.buffer},function(e){throw (e&&e.off!==undefined)?e:{off:600000}})});
+  HATTS.get[text]=pr;
+  var free=function(){if(HATTS.get[text]===pr)delete HATTS.get[text]};pr.then(free,free);
+  return pr}
+function ttsAudio(text,keep){
+  if(HATTS.buf[text])return Promise.resolve(HATTS.buf[text]);
+  return ttsBytes(text,keep).then(function(ab){return new Promise(function(ok,bad){FC.decodeAudioData(ab.slice(0),function(b){
+    if(!HATTS.buf[text]){HATTS.buf[text]=b;HATTS.keys.push(text);if(HATTS.keys.length>30)delete HATTS.buf[HATTS.keys.shift()]}ok(b)},function(){bad({off:600000})})})})}
+function haPrep(text,keep){if(!haCfg())return;ttsChunks(text).forEach(function(t){if(!HATTS.buf[t])ttsBytes(t,keep).catch(function(){})})}
+function haSay(text,done,fail,keep){
   fcUnlock();
-  if(!c||!c.url||!c.key||!FC||!window.fetch||Date.now()<HATTS.off)return false;
-  var my=HATTS.id,over=false,tmo=0,ac=window.AbortController?new AbortController():null;HATTS.ac=ac;
-  function no(off){if(over)return;over=true;clearTimeout(tmo);if(ac)try{ac.abort()}catch(e){}if(off)HATTS.off=Date.now()+off;if(my===HATTS.id)fail()}
-  function play(b){if(over||my!==HATTS.id)return;
-    if(!REC)audSess('playback');fcUnlock();
-    Promise.resolve(FC.state==='running'?0:FC.resume()).catch(function(){});
-    setTimeout(function(){if(over||my!==HATTS.id)return;if(FC.state!=='running')return no(0);over=true;clearTimeout(tmo);
-      var src=FC.createBufferSource();src.buffer=b;src.connect(FC.destination);HATTS.src=src;
-      src.onended=function(){if(HATTS.src===src)HATTS.src=null;done()};src.start()},FC.state==='running'?0:250)}
-  tmo=setTimeout(function(){no(0)},9000);
-  if(HATTS.buf[text]){play(HATTS.buf[text]);return true}
-  fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},signal:ac?ac.signal:undefined,body:JSON.stringify({op:'tts',key:c.key,text:text})})
-    .then(function(r){return r.json()}).then(function(j){
-      if(!j||!j.audio)return no(600000);
-      var raw=atob(j.audio),u=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
-      FC.decodeAudioData(u.buffer,function(b){HATTS.buf[text]=b;HATTS.keys.push(text);if(HATTS.keys.length>20)delete HATTS.buf[HATTS.keys.shift()];play(b)},function(){no(600000)})
-    }).catch(function(){no(60000)});
+  if(!haCfg()||!FC)return false;
+  var my=HATTS.id,parts=ttsChunks(text),got=parts.map(function(t){var p=ttsAudio(t,keep);p.catch(function(){});return p});
+  function step(i){
+    var over=false,tmo=setTimeout(function(){no(0)},Math.min(25000,9000+parts[i].length*30));
+    /* jei nepavyksta pradžia, kalba įrenginio balsas; jei likutis, nebekartojam iš naujo */
+    function no(off){if(over)return;over=true;clearTimeout(tmo);if(off)HATTS.off=Date.now()+off;if(my===HATTS.id)(i?done:fail)()}
+    got[i].then(function(b){
+      if(over||my!==HATTS.id){clearTimeout(tmo);return}
+      if(!REC)audSess('playback');fcUnlock();
+      Promise.resolve(FC.state==='running'?0:FC.resume()).catch(function(){});
+      setTimeout(function(){if(over||my!==HATTS.id){clearTimeout(tmo);return}if(FC.state!=='running')return no(0);over=true;clearTimeout(tmo);
+        var src=FC.createBufferSource();src.buffer=b;src.connect(FC.destination);HATTS.src=src;
+        src.onended=function(){if(HATTS.src===src)HATTS.src=null;if(my!==HATTS.id)return;if(i+1<parts.length)step(i+1);else done()};src.start()},FC.state==='running'?0:250)
+    },function(e){no(e&&e.off||0)})}
+  step(0);
   return true}
 /* skaitymas skärmsläckarens planetkortelėms: tas pats balsas, be burbulo */
 var SSSAY=0;
@@ -3208,13 +3235,14 @@ function ssKidText(x){
   if(k.goal)t+='Tikslo suma: '+kr(k.goal)+'. '+(k.done?'Tikslas pasiektas! ':'Liko: '+kr(Math.max(0,k.goal-k.bal))+'. ')+'Pažanga: '+num(Math.round(k.p*100),false,'procentas','procentai','procentų')+'. ';
   if(k.last>0)t+='Paskutinis įnašas: '+kr(k.last)+'. ';
   return t+(k.done?'':x.fact)}
+window.ssPrep=function(what){try{haPrep(speakable(typeof what==='string'?what:ssKidText(what)),typeof what==='string')}catch(e){}};
 window.ssSay=function(what,done){
   ssHush();var my=SSSAY,over=false,end=function(){if(over||my!==SSSAY)return;over=true;done()};
   try{
     var sp=speakable(typeof what==='string'?what:ssKidText(what));
     var dev=function(){if(my!==SSSAY)return;var ss=window.speechSynthesis;if(!ss)return end();loadVoices();if(!REC)audSess('playback');
       var parts=sp.match(/[^.!?]+[.!?]*/g)||[sp];parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.lang='lt-LT';u.rate=.94;if(LTV)u.voice=LTV;if(i===parts.length-1)u.onend=u.onerror=end;ss.speak(u)})};
-    if(!haSay(sp,end,dev))dev();
+    if(!haSay(sp,end,dev,typeof what==='string'))dev();
   }catch(e){end()}
 };
 function botSay(text,speak,cheer,spoken){
